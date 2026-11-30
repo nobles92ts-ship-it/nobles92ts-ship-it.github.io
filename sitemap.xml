@@ -5367,6 +5367,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aitryed.com/en/teardowns/qa/judge-before-action/"/>
   </url>
   <url>
+    <loc>https://aitryed.com/en/teardowns/qa/optimizer-duck/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aitryed.com/en/teardowns/qa/optimizer-duck/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aitryed.com/ko/teardowns/qa/optimizer-duck/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aitryed.com/en/teardowns/qa/optimizer-duck/"/>
+  </url>
+  <url>
+    <loc>https://aitryed.com/ko/teardowns/qa/optimizer-duck/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aitryed.com/en/teardowns/qa/optimizer-duck/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aitryed.com/ko/teardowns/qa/optimizer-duck/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aitryed.com/en/teardowns/qa/optimizer-duck/"/>
+  </url>
+  <url>
     <loc>https://aitryed.com/en/teardowns/qa/phone-harness/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://aitryed.com/en/teardowns/qa/phone-harness/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://aitryed.com/ko/teardowns/qa/phone-harness/"/>

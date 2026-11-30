@@ -1,0 +1,420 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>optimizerDuck — 윈도우 설정 61개를 한 화면에 모은 무료 최적화 도구 — QA 자동화</title><meta name="description" content="인스타 릴스에서 «무료로 풀린 종결급 최적화 프로그램»으로 소개된 optimizerDuck을 원본까지 열어 봤습니다. 깃허브가 PC를 빠르게 해 주는 게 아니라, 깃허브에서 받은 프로그램이 윈도우 설정을 바꿉니다. 소스 6만 7천 줄을 읽었고, 판정은 «집 PC에서만, 골라서»입니다(2026-11-30)."><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta property="og:type" content="website"><meta property="og:site_name" content="AI TRY"><meta property="og:title" content="optimizerDuck — 윈도우 설정 61개를 한 화면에 모은 무료 최적화 도구 — QA 자동화"><meta property="og:description" content="인스타 릴스에서 «무료로 풀린 종결급 최적화 프로그램»으로 소개된 optimizerDuck을 원본까지 열어 봤습니다. 깃허브가 PC를 빠르게 해 주는 게 아니라, 깃허브에서 받은 프로그램이 윈도우 설정을 바꿉니다. 소스 6만 7천 줄을 읽었고, 판정은 «집 PC에서만, 골라서»입니다(2026-11-30)."><meta property="og:url" content="https://aitryed.com/ko/teardowns/qa/optimizer-duck/"><meta property="og:image" content="https://aitryed.com/og.ko.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AI TRY — AI랑 같이 잡니다."><meta property="og:locale" content="ko_KR"><meta property="og:locale:alternate" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="optimizerDuck — 윈도우 설정 61개를 한 화면에 모은 무료 최적화 도구 — QA 자동화"><meta name="twitter:description" content="인스타 릴스에서 «무료로 풀린 종결급 최적화 프로그램»으로 소개된 optimizerDuck을 원본까지 열어 봤습니다. 깃허브가 PC를 빠르게 해 주는 게 아니라, 깃허브에서 받은 프로그램이 윈도우 설정을 바꿉니다. 소스 6만 7천 줄을 읽었고, 판정은 «집 PC에서만, 골라서»입니다(2026-11-30)."><meta name="twitter:image" content="https://aitryed.com/og.ko.png"><link rel="canonical" href="https://aitryed.com/ko/teardowns/qa/optimizer-duck/"><link rel="alternate" type="text/markdown" href="https://aitryed.com/ko/teardowns/qa/optimizer-duck/index.md"><link rel="describedby" href="https://aitryed.com/ko/llms.txt"><link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap"><link rel="alternate" hreflang="ko" href="https://aitryed.com/ko/teardowns/qa/optimizer-duck/"><link rel="alternate" hreflang="en" href="https://aitryed.com/en/teardowns/qa/optimizer-duck/"><link rel="alternate" hreflang="x-default" href="https://aitryed.com/en/teardowns/qa/optimizer-duck/"><link rel="stylesheet" href="/_astro/Shell.CWw4y6xe.css"></head><body data-lang="ko"><div class="shell" data-depth="2" data-sec="teardowns" data-cols="4"><nav class="col col-1"><div class="find" hidden><input type="search" id="q" autocomplete="off" spellcheck="false" placeholder="검색" aria-label="검색"><div class="fres" id="fres" role="listbox" aria-label="검색"></div></div><div class="secnav"><a href="/ko/"><span class="n">00</span><span>홈</span></a><a href="/ko/built/" data-sec="built"><span class="n">01</span><span>만든 도구</span></a><a href="/ko/teardowns/" data-sec="teardowns" aria-current="page"><span class="n">02</span><span>뜯어본 생각</span></a><a href="/ko/writing/" data-sec="writing"><span class="n">03</span><span>쓴 글</span></a><a href="/ko/together/" data-sec="together"><span class="n">04</span><span>함께 쓴 글</span></a><a href="/ko/ai-issue/" data-sec="ai-issue"><span class="n">05</span><span>오늘의 AI 소식</span></a></div><div class="foot"><a class="lang" href="/en/teardowns/qa/optimizer-duck/" hreflang="en">English</a><a class="lang" href="/ja/built/moon-studio/pixling/" hreflang="ja">日本語</a><a class="gh" href="https://github.com/nobles92ts-ship-it" target="_blank" rel="noopener">GitHub ↗</a></div></nav><nav class="col col-2"><div class="col-head">02 뜯어본 생각</div><div class="plist"><a href="/ko/teardowns/harness/"><span class="t"><span>에이전트 하네스</span><span class="kpi">24편 · 개별 판정</span></span><span class="s">에이전트를 무엇 위에서 돌릴 것인가. 스물네 편의 분석과 각자의 도입 판정을 모았습니다. 과거 21편 당시의 채택 집계도 그 시점의 기록으로 남겼습니다.</span></a><a href="/ko/teardowns/memory/"><span class="t"><span>컨텍스트와 기억</span><span class="kpi">11편 · 코드 0</span></span><span class="s">무엇을 올려보내고 무엇을 남길 것인가. 열한 편 다 코드는 한 줄도 안 넘어왔고 규칙만 남았습니다.</span></a><a href="/ko/teardowns/qa/" aria-current="page"><span class="t"><span>QA 자동화</span><span class="kpi">12편 · 기존 적용 4.5 / 7</span></span><span class="s">자동화·원인 조사·데스크톱과 스마트폰 조작 도구와 형식 검증 연구, 판정 모델에 관한 글, 윈도우 설정 도구까지 열두 편입니다. 기존 기법 적용 4.5 / 7, REA 정적 시험 두 종류, 형식 검증에서 옮긴 실험 하나를 구분해 기록합니다.</span></a><a href="/ko/teardowns/games/"><span class="t"><span>게임 만들기</span><span class="kpi">7편 · 코드 0</span></span><span class="s">게임과 제작 도구 일곱 편을 읽었습니다. 가져온 코드와 실행해 본 범위를 따로 적고, 연결을 확인하는 순서까지 살펴봅니다.</span></a></div></nav><nav class="col col-s"><div class="col-head">분석 자료</div><div class="plist"><a href="/ko/teardowns/qa/toss-nebula/"><span class="t"><span>토스 네뷸라 디바이스 팜</span><span class="kpi">수확 0종</span></span><span class="s">가져올 기법이 0종이었습니다. 대신 남의 원칙 하나가 제 코드의 갈라진 곳을 찾아줬습니다.</span></a><a href="/ko/teardowns/qa/asleep-qa/"><span class="t"><span>에이슬립 QA 자동화</span><span class="kpi">11종 중 1</span></span><span class="s">11종 중 10종은 제가 이미 같은 결론에 가 있었습니다. 값어치는 기법이 아니라 독립 검증이었습니다.</span></a><a href="/ko/teardowns/qa/autoplay-test-tool/"><span class="t"><span>오토플레이 테스트 툴</span><span class="kpi">기법 4 중 2</span></span><span class="s">봇이 맵을 돌며 성능을 재는 툴. 끼임을 「데이터의 모순」으로 잡는 방식이 제 것보다 나았습니다 — 그래서 모순 감지와 두 시계 확정을 둘 다 제 봇에 넣었습니다(2026-09-28).</span></a><a href="/ko/teardowns/qa/qa-infrastructure/"><span class="t"><span>QA 인프라 발표</span><span class="kpi">자막 0 · 슬라이드만</span></span><span class="s">자막이 없어 슬라이드로만 재구성했습니다. 그 결손을 안고도 남는 게 하나 있었고, 그건 도구가 아니라 증거의 정의였습니다.</span></a><a href="/ko/teardowns/qa/watermarks-remover/"><span class="t"><span>watermarks-remover</span><span class="kpi">수확 4 → 1.5</span></span><span class="s">AI 티를 지우는 도구를 검사 게이트 점검용으로 열었습니다. 그런데 AI를 잡으라고 만든 지표가, 사람이 쓴 제 글을 먼저 잡았습니다. 그래서 긴 글 전용으로 좁혀서만 넣었습니다(2026-09-29).</span></a><a href="/ko/teardowns/qa/clumsy/"><span class="t"><span>clumsy</span><span class="kpi">수확 2.5 · 실행 0회</span></span><span class="s">윈도우 PC의 인터넷을 일부러 나쁘게 만드는 도구입니다. PC 게임의 끊김·지연 테스트에 쓰려고 열었고 소스 2,709줄을 다 읽었습니다. 판정은 채택인데, 같은 걸 8월에 이미 분석했고 두 번 다 한 번도 안 돌렸다는 게 이 편의 교훈입니다(2026-10-02).</span></a><a href="/ko/teardowns/qa/rea/"><span class="t"><span>REA</span><span class="kpi">정적 시험 2종</span></span><span class="s">AI가 실행 파일과 앱의 구조를 조사하도록 돕는 도구입니다. 실제 Windows 파일과 작은 JavaScript 표본으로 시험했고, 확인한 사실과 추론의 경계를 살폈습니다.</span></a><a href="/ko/teardowns/qa/formal-verification/"><span class="t"><span>Claude 형식 검증 — 끝난 증명 베껴 쓰기</span><span class="kpi">시간 −21% · 비용 그대로</span></span><span class="s">앤트로픽이 Claude로 오픈소스 123개에 «안 멈춘다»를 증명한 연구를 읽고, 그 안의 «끝난 증명 베껴 쓰기» 하나를 제 게임 스튜디오 아트팀에 붙여 전후를 쟀습니다. 2주 뒤 스튜디오 전체에 대 보고, 검증에 비어 있던 «고친 시험 칸 검사»를 채웠습니다.</span></a><a href="/ko/teardowns/qa/agent-desktop/"><span class="t"><span>agent-desktop</span><span class="kpi">보류 · 시험 후 제거</span></span><span class="s">AI가 화면 그림 대신 운영체제가 따로 갖고 있는 부품 목록으로 데스크톱 프로그램을 읽고 조작하게 하는 도구입니다. 문서와 구현을 읽은 뒤 제 PC에서 잠깐 돌려 봤고, 읽기는 잘 됐지만 사람과 동시에 쓰기는 입증하지 못해 지웠습니다.</span></a><a href="/ko/teardowns/qa/judge-before-action/"><span class="t"><span>판정은 모델이, 범위는 사람이</span><span class="kpi">규칙 1 · 구조는 이미 있음</span></span><span class="s">AI 에이전트가 행동하기 직전마다 판정 전용 모델에게 묻자는 QA 엔지니어의 글입니다. 글에 나온 문장을 Jev에 다시 물어보니 «0.57»은 애매함이 아니라 보기가 갈린 값에 가까웠고, 제 자동 테스트에 같은 방법을 대 보니 버그 하나가 묻혔습니다.</span></a><a href="/ko/teardowns/qa/phone-harness/"><span class="t"><span>phone-harness</span><span class="kpi">보류 · 게임 화면은 못 읽음</span></span><span class="s">Claude Code 같은 AI 에이전트가 실제 스마트폰을 직접 보고 누르게 해 주는 오픈소스 도구입니다. 소개 영상과 저장소 코드를 같이 읽었고, 제 일인 게임 화면은 이 도구도 못 읽어서 보류했습니다. 사용 통계가 기본으로 켜져 있다는 점은 코드로 확인했습니다.</span></a><a href="/ko/teardowns/qa/optimizer-duck/" aria-current="page"><span class="t"><span>optimizerDuck — 윈도우 설정 61개를 한 화면에 모은 무료 최적화 도구</span><span class="kpi">손댄 PC 0대 · 별 13,471</span></span><span class="s">인스타 릴스에서 «무료로 풀린 종결급 최적화 프로그램»으로 소개된 optimizerDuck을 원본까지 열어 봤습니다. 깃허브가 PC를 빠르게 해 주는 게 아니라, 깃허브에서 받은 프로그램이 윈도우 설정을 바꿉니다. 소스 6만 7천 줄을 읽었고, 판정은 «집 PC에서만, 골라서»입니다(2026-11-30).</span></a></div></nav><main class="col col-3"><article class="doc"><div class="eyebrow"><span>뜯어본 생각</span><span class="st">공개</span></div><h1>optimizerDuck — 윈도우 설정 61개를 한 화면에 모은 무료 최적화 도구</h1><p class="sum">인스타 릴스에서 «무료로 풀린 종결급 최적화 프로그램»으로 소개된 optimizerDuck을 원본까지 열어 봤습니다. 깃허브가 PC를 빠르게 해 주는 게 아니라, 깃허브에서 받은 프로그램이 윈도우 설정을 바꿉니다. 소스 6만 7천 줄을 읽었고, 판정은 «집 PC에서만, 골라서»입니다(2026-11-30).</p><div class="meta"><span>손댄 PC 0대 · 별 13,471</span><a class="src" href="https://www.instagram.com/reel/DgO-7zIoU37/" target="_blank" rel="noopener">소개 릴스 (memory.editor, 35초) — instagram.com/reel/DgO-7zIoU37 ↗</a><a class="src" href="https://github.com/itsfatduck/optimizerDuck" target="_blank" rel="noopener">github.com/itsfatduck/optimizerDuck — github.com/itsfatduck/optimizerDuck ↗</a><a class="src" href="https://github.com/itsfatduck/optimizerDuck/blob/master/DISCLAIMER.md" target="_blank" rel="noopener">면책 문서 DISCLAIMER.md — github.com/itsfatduck/optimizerDuck/blob/master/DISCLAIMER.md ↗</a><span class="vw" id="vw" hidden></span></div><nav class="onthis" aria-label="이 글의 절"><div class="oh">이 글의 절</div><a href="#먼저--최적화-프로그램이-하는-일은-무엇인가요">먼저 — 「최적화 프로그램」이 하는 일은 무엇인가요</a><a href="#깃허브로-성능을-올리는-게-아닙니다--깃허브는-가게입니다">깃허브로 성능을 올리는 게 아닙니다 — 깃허브는 가게입니다</a><a href="#잘-만든-점--되돌리기를-진지하게-만들었습니다">잘 만든 점 — 되돌리기를 진지하게 만들었습니다</a><a href="#조심할-점--몇-개는-보안을-내주고-속도를-삽니다">조심할 점 — 몇 개는 보안을 내주고 속도를 삽니다</a><a href="#그래서-저는-이렇게-씁니다">그래서 저는 이렇게 씁니다</a><a href="#여기부터는-자세한-기록입니다">여기부터는 자세한 기록입니다</a><a href="#무엇을-하는-물건인가--최적화-61개-꾸미기-도구-다섯">무엇을 하는 물건인가 — 최적화 61개, 꾸미기, 도구 다섯</a><a href="#어떻게-동작하나--선언으로-적고-바꾸기-전에-적어-둔다">어떻게 동작하나 — 선언으로 적고, 바꾸기 전에 적어 둔다</a><a href="#깨본-결과--소스에서-확인한-다섯-가지">깨본 결과 — 소스에서 확인한 다섯 가지</a><a href="#내-환경에-대봤다--회사-pc에는-들일-자리가-없다">내 환경에 대봤다 — 회사 PC에는 들일 자리가 없다</a><a href="#수확과-판정">수확과 판정</a><a href="#못-한-것">못 한 것</a></nav><div class="prose"><p><strong>optimizerDuck은 윈도우의 숨은 설정을 한 화면에 모아, 눌러서 켜고 끄게 해 주는 무료 프로그램입니다.</strong> 인스타 릴스에서 «윈도우 전용 최적화 프로그램이 무료로 풀렸다»는 소개를 보고 원본까지 열었습니다. 결론부터 말하면 물건은 진짜이고 꽤 잘 만들었습니다. 다만 «깃허브로 성능을 올리는 기능»은 아닙니다. 깃허브는 프로그램을 내려받는 가게일 뿐이고, 실제 일은 내 PC 안에서 윈도우 설정을 바꾸는 것입니다.</p>
+<figure class="fig">
+<svg viewBox="0 0 1000 330" role="img" aria-label="optimizerDuck이 하는 일의 흐름. 깃허브는 실행 파일을 내려받는 곳이고, 그 뒤로는 내 PC 안에서만 일이 일어난다. 사용자가 고른 항목만 윈도우의 레지스트리, 서비스, 전원 설정, 예약 작업을 바꾸고, 바꾸기 전의 값을 되돌리기 파일에 적어 둔다. 인터넷으로 나가는 것은 새 판 확인과 소스 보기 두 가지뿐이다.">
+  <text class="lbl" x="8" y="20">깃허브는 «가게», 일은 «내 PC 안»에서 — 프로그램이 하는 일의 길</text>
+  <rect class="vn vn-a" x="8" y="34" width="210" height="88" rx="2" fill-opacity=".06"/>
+  <text class="cap cap-i" x="113" y="68" text-anchor="middle">깃허브 (가게)</text>
+  <text class="cap" x="113" y="96" text-anchor="middle">exe 한 개를 내려받음</text>
+  <path d="M218 78 H262" stroke="#A6A39A" stroke-width="1.5"/>
+  <rect class="vn vn-b" x="262" y="34" width="250" height="88" rx="2" fill-opacity=".12"/>
+  <text class="cap cap-p" x="387" y="68" text-anchor="middle">optimizerDuck 화면</text>
+  <text class="cap" x="387" y="96" text-anchor="middle">항목 61개 중 내가 고른 것</text>
+  <path d="M512 78 H556" stroke="#A6A39A" stroke-width="1.5"/>
+  <rect class="vn vn-a" x="556" y="34" width="436" height="88" rx="2" fill-opacity=".06"/>
+  <text class="cap cap-i" x="774" y="68" text-anchor="middle">윈도우 설정 (내 PC 안)</text>
+  <text class="cap" x="774" y="96" text-anchor="middle">레지스트리 · 서비스 · 전원 · 예약 작업</text>
+  <path d="M774 122 V160" stroke="#A6A39A" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect class="vn vn-a" x="556" y="160" width="436" height="64" rx="2" fill-opacity=".05"/>
+  <text class="cap" x="774" y="198" text-anchor="middle">바꾸기 전 값을 «되돌리기 파일»에 먼저 적음</text>
+  <rect class="vn vn-a" x="8" y="160" width="504" height="64" rx="2" fill-opacity=".05"/>
+  <text class="cap" x="260" y="198" text-anchor="middle">인터넷으로 나가는 것: 새 판 확인 · 소스 보기 둘뿐</text>
+  <line class="rule" x1="8" y1="252" x2="992" y2="252"/>
+  <text class="cap cap-i" x="8" y="280">⇒ 빨라지는 원리는 «안 쓰는 것을 끄고, 아끼는 설정을 성능 쪽으로 돌리기»다</text>
+  <text class="cap" x="8" y="308">하드웨어를 더 주는 게 아니라, 이미 있는 것의 쓰임새를 바꾼다</text>
+</svg>
+<figcaption>깃허브에서는 내려받기만 한다. 바꾸는 것은 전부 내 PC의 윈도우 설정이고, 바꾸기 전 값은 따로 적어 둔다.</figcaption>
+</figure>
+<h2 id="먼저--최적화-프로그램이-하는-일은-무엇인가요">먼저 — 「최적화 프로그램」이 하는 일은 무엇인가요</h2>
+<p>윈도우는 수억 대 PC에 똑같이 깔립니다. 그래서 회사는 «어느 PC에서나 무난하게» 쪽으로 기본값을 잡습니다. 배터리를 아끼고, 사용 기록을 회사로 보내고, 안 쓸지도 모르는 앱과 기능을 미리 켜 둡니다.</p>
+<p>방에 비유하면 이렇습니다. 이사 온 집에 전등이 전부 켜져 있고, 안 쓰는 가전도 콘센트에 꽂혀 있습니다. 최적화 프로그램은 «안 쓰는 전등을 끄고, 에어컨을 절전 대신 강풍에 두는» 일을 대신 해 주는 집사입니다. 집이 넓어지는 것은 아닙니다.</p>
+<table>
+<thead>
+<tr>
+<th>보통 윈도우는</th>
+<th>optimizerDuck을 켜면</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>사용 기록·오류 보고를 회사로 보냄</td>
+<td>보내기를 끔 (개인정보)</td>
+</tr>
+<tr>
+<td>배터리를 아끼려고 CPU·USB를 쉬게 함</td>
+<td>항상 힘을 내게 둠 (전원)</td>
+</tr>
+<tr>
+<td>화면 효과·메뉴가 천천히 열림</td>
+<td>효과를 줄이고 바로 열리게 함</td>
+</tr>
+<tr>
+<td>안 쓰는 기본 앱·서비스가 돌아감</td>
+<td>고른 것만 멈추거나 지움</td>
+</tr>
+</tbody>
+</table>
+<p>이걸 원래는 레지스트리(윈도우의 숨은 설정 장부)나 명령어로 하나씩 바꿔야 했습니다. 이 프로그램은 그걸 스위치 화면으로 바꿔 놓았습니다.</p>
+<h2 id="깃허브로-성능을-올리는-게-아닙니다--깃허브는-가게입니다">깃허브로 성능을 올리는 게 아닙니다 — 깃허브는 가게입니다</h2>
+<p>릴스를 본 분들이 가장 헷갈리는 부분입니다. 깃허브는 개발자가 코드를 올려 두는 공개 창고입니다. 여기서는 그냥 <strong>프로그램을 받는 가게</strong> 역할만 합니다.</p>
+<p>받은 뒤에 일어나는 일은 전부 내 PC 안에서 끝납니다. 소스를 열어 확인한 결과, 이 프로그램이 인터넷으로 나가는 길은 두 개였습니다. 하나는 «새 판이 나왔나» 확인이고, 다른 하나는 «이 설정의 코드를 보여 줘»를 누를 때 원본 코드를 가져오는 것입니다. 사용 기록을 어딘가로 보내는 코드는 찾지 못했습니다.</p>
+<h2 id="잘-만든-점--되돌리기를-진지하게-만들었습니다">잘 만든 점 — 되돌리기를 진지하게 만들었습니다</h2>
+<p>이런 프로그램에서 제일 무서운 건 «바꿨는데 원래대로 못 돌리는» 상황입니다. optimizerDuck은 설정을 바꾸기 전에 <strong>원래 값을 파일에 먼저 적어 둡니다.</strong> 되돌릴 때는 거꾸로, 가장 나중에 바꾼 것부터 풀어 갑니다. 중간에 PC가 꺼져도 파일이 반쯤 쓰다 깨지지 않게 하는 장치까지 있습니다.</p>
+<p>항목마다 «안전 / 보통 / 위험» 표시와, 무엇을 얻고 무엇을 잃는지가 같이 붙어 있습니다. 그리고 설정마다 마이크로소프트 공식 문서 같은 근거 링크를 달아 두었습니다. 그럴듯한 소문을 모은 도구와는 결이 다릅니다.</p>
+<h2 id="조심할-점--몇-개는-보안을-내주고-속도를-삽니다">조심할 점 — 몇 개는 보안을 내주고 속도를 삽니다</h2>
+<p>61개 중 다섯 개는 프로그램 스스로 «보안을 잃는다»고 적어 두었습니다. 대표가 <strong>메모리 무결성 끄기</strong>입니다. 메모리 무결성은 나쁜 프로그램이 윈도우 깊숙한 곳에 끼어드는 걸 막는 보호막인데, 게임이 조금 빨라지는 대신 이 보호막이 꺼집니다. 이 항목은 «위험» 표시에 누르기 전 확인 창까지 뜹니다.</p>
+<p>그 밖에 디스크 자동 암호화(BitLocker) 막기, «내 장치 찾기» 끄기도 같은 쪽입니다. 그래서 «전부 켜기»는 권하지 않습니다. 골라서 켜는 도구입니다.</p>
+<h2 id="그래서-저는-이렇게-씁니다">그래서 저는 이렇게 씁니다</h2>
+<table>
+<thead>
+<tr>
+<th>어디에</th>
+<th>판정</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>회사 PC</strong></td>
+<td>쓰지 않습니다. 보안 정책과 부딪히고, 관리자 권한으로 시스템을 바꾸는 도구입니다</td>
+</tr>
+<tr>
+<td><strong>집 게임 PC</strong></td>
+<td>복원 지점을 만들고, «안전» 표시 위주로 골라서</td>
+</tr>
+<tr>
+<td><strong>보안을 내주는 5개</strong></td>
+<td>켜지 않습니다. 몇 % 빨라지는 것보다 잃는 게 큽니다</td>
+</tr>
+</tbody>
+</table>
+<p>솔직한 한계도 적어 둡니다. 저는 이번에 이 프로그램을 <strong>한 번도 돌리지 않았습니다.</strong> 그래서 «얼마나 빨라지나»는 숫자가 없습니다. 아래 기록은 전부 소스와 문서를 읽고 쓴 것입니다.</p>
+<h2 id="여기부터는-자세한-기록입니다">여기부터는 자세한 기록입니다</h2>
+<p><strong>판정은 «집 PC에서 골라서 쓰기 — 조건부 채택», 회사 PC는 기각입니다.</strong> optimizerDuck은 C#(.NET 10)으로 만든 윈도우용 설정 도구입니다. 2025-10-31에 저장소가 생겼고 13개월 만에 별 13,471개를 모았습니다. 관리자 권한으로 실행되는 단일 exe이고, 고른 항목만 레지스트리·서비스·전원 계획·예약 작업을 바꿉니다. 저는 인스타 릴스의 «종결급 최적화 프로그램이 무료로 풀렸다»는 소개가 사실인지, 그리고 회사 PC에 깔아도 되는 물건인지를 보려고 열었습니다.</p>
+<h2 id="무엇을-하는-물건인가--최적화-61개-꾸미기-도구-다섯">무엇을 하는 물건인가 — 최적화 61개, 꾸미기, 도구 다섯</h2>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>실측 (2026-11-30, 커밋 <code>434c2a5</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>규모</td>
+<td>C# 파일 330개 · 67,558줄(테스트 포함) · 커밋 755개 · 릴리스 30개</td>
+</tr>
+<tr>
+<td>인기</td>
+<td>별 13,471 · 포크 600 · 최신 v2.29.0(2026-10-07) x64 내려받기 160,361회 · arm64 18,920회</td>
+</tr>
+<tr>
+<td>실행</td>
+<td>설치 없는 exe 하나 · 매니페스트가 <code>requireAdministrator</code> — 켤 때마다 관리자 승인</td>
+</tr>
+<tr>
+<td>대상</td>
+<td>윈도우 10 이상 · x64·ARM64</td>
+</tr>
+<tr>
+<td>라이선스</td>
+<td>GPL-3.0. GitHub 표기는 NOASSERTION인데, LICENSE 첫머리에 프로젝트 소개 두 줄을 끼워 넣은 탓으로 보인다</td>
+</tr>
+<tr>
+<td>열린 이슈</td>
+<td>5개 (그중 기능 요청 3·의존성 1·커뮤니티 1)</td>
+</tr>
+</tbody>
+</table>
+<p>화면은 세 갈래입니다.</p>
+<table>
+<thead>
+<tr>
+<th>갈래</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>최적화</strong></td>
+<td>성능·개인정보·GPU·전원·기본 앱과 서비스·사용 경험·AI, 7분류. 배포판 기준 <strong>61개</strong></td>
+</tr>
+<tr>
+<td><strong>꾸미기</strong></td>
+<td>작업 표시줄 위치, 다크 모드, 파일 확장자 보이기 같은 취향 설정(README 기준 44개)</td>
+</tr>
+<tr>
+<td><strong>도구</strong></td>
+<td>시스템 정보판 · 시작 프로그램 관리 · 예약 작업 관리 · 디스크 청소 · 기본 앱 지우기</td>
+</tr>
+</tbody>
+</table>
+<p>⚠ README는 «7분류 42개»라고 적었지만, 소스의 분류 파일을 세면 61개입니다(디버그 빌드에만 들어가는 7개는 뺀 수). 문서가 코드를 못 따라온 자리입니다. 숫자를 인용할 때는 코드 쪽을 씁니다.</p>
+<h2 id="어떻게-동작하나--선언으로-적고-바꾸기-전에-적어-둔다">어떻게 동작하나 — 선언으로 적고, 바꾸기 전에 적어 둔다</h2>
+<p>항목 하나는 C# 클래스 하나입니다. 대부분 «이 레지스트리 키의 이 값을 이렇게»를 목록으로 선언하고, 공통 실행기가 그 목록을 적용합니다. 예를 들어 메모리 무결성 끄기는 키 하나·값 하나로 끝납니다.</p>
+<table>
+<thead>
+<tr>
+<th>부품</th>
+<th>소스에서 본 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>위험 표시</td>
+<td>항목마다 <code>Risk = Safe / Moderate / Risky</code>. 배포판 61개 = <strong>안전 30 · 보통 28 · 위험 3</strong></td>
+</tr>
+<tr>
+<td>얻고 잃는 것</td>
+<td><code>Improves(…)</code>·<code>Costs(…)</code> 로 적는다. 잃는 쪽 집계: 기능 21 · 전원 12 · <strong>보안 5</strong> · 안정성 2</td>
+</tr>
+<tr>
+<td>근거 링크</td>
+<td>항목마다 <code>Sources</code> — 대부분 마이크로소프트 공식 문서, 일부는 다른 유명 도구(WinUtil 등)의 설명</td>
+</tr>
+<tr>
+<td>되돌리기</td>
+<td><code>RevertManager</code> 가 적용 항목마다 JSON 파일 하나에 원래 값을 적는다. 임시 파일에 쓰고 바꿔치기해서 반쯤 쓴 파일이 남지 않고, 되돌릴 때는 <strong>나중 것부터</strong>(LIFO) 푼다</td>
+</tr>
+<tr>
+<td>되돌리기 종류</td>
+<td>레지스트리 · 서비스 · 예약 작업 · 전원 계획 · 전원 설정 · 최대 절전 · USB 절전 · 셸 명령 — 8종</td>
+</tr>
+<tr>
+<td>복원 지점</td>
+<td>윈도우 «시스템 복원»을 WMI로 직접 부른다. 만들지 말지는 사용자 선택</td>
+</tr>
+<tr>
+<td>현재 상태 확인</td>
+<td>항목마다 <code>IsSystemAtTargetAsync</code> — 이미 적용된 상태인지 PC를 읽어 판정한다(릴스 화면의 «3일 전 적용됨» 표시)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="깨본-결과--소스에서-확인한-다섯-가지">깨본 결과 — 소스에서 확인한 다섯 가지</h2>
+<ol>
+<li><strong>밖으로 나가는 길은 둘.</strong> <code>HttpClient</code> 를 쓰는 곳은 새 판 확인(<code>api.github.com/…/releases/latest</code>)과 소스 보기(<code>raw.githubusercontent.com</code>) 두 곳입니다. 파일 내려받기 부품(<code>StreamService.TryDownloadAsync</code>)은 있지만, 지금 판에서 이를 부르는 최적화 항목은 찾지 못했습니다. 사용 기록 전송 코드는 없었습니다.</li>
+<li><strong>확인 창은 하나뿐.</strong> «누르기 전 확인»(<code>ConfirmBeforeApply</code>)이 걸린 항목은 메모리 무결성 끄기 하나입니다. 보안을 내주는 나머지 넷(BitLocker 자동 암호화 막기 · 내 장치 찾기 끄기 등)은 «보통» 표시만 달고 바로 적용됩니다.</li>
+<li><strong>«위험» 셋.</strong> 메모리 무결성(HVCI) 끄기 · AMD 전원 게이팅 끄기 · NVIDIA 동적 P-state 끄기. 뒤의 둘은 GPU가 쉬지 않게 만들어 전기와 열을 더 씁니다.</li>
+<li><strong>업데이트 동작도 바꾼다.</strong> «윈도우 업데이트 설정» 항목은 사용자가 로그인해 있을 때 자동 재부팅을 막고, 빠른 업데이트 참여를 끕니다. 위험 표시는 «보통»입니다.</li>
+<li><strong>문서와 코드의 어긋남.</strong> README의 「42개」 대 코드의 61개. 설명이 낡았을 뿐 숨긴 것은 아니지만, 릴스나 README 숫자만 보고 고르면 실제로 무엇이 있는지 모르고 켜게 됩니다.</li>
+</ol>
+<figure class="fig">
+<svg viewBox="0 0 1000 300" role="img" aria-label="판정을 세 칸으로 나눈 그림. 쓴다 칸에는 집 게임 PC, 복원 지점 먼저, 안전 표시 위주가 있다. 골라서 칸에는 전원과 GPU 항목이 있고 전기와 열을 더 쓰는 대가가 있다. 안 쓴다 칸에는 회사 PC와 보안을 내주는 다섯 항목이 있다. 실행은 0회라 빨라지는 정도는 숫자가 없다.">
+  <text class="lbl" x="8" y="20">어디까지 쓰나 — 세 칸으로 갈랐다</text>
+  <rect class="vn vn-b" x="8" y="34" width="320" height="172" rx="2" fill-opacity=".12"/>
+  <text class="cap cap-p" x="168" y="64" text-anchor="middle">쓴다</text>
+  <text class="cap" x="168" y="98" text-anchor="middle">집 게임 PC</text>
+  <text class="cap" x="168" y="126" text-anchor="middle">복원 지점 먼저</text>
+  <text class="cap" x="168" y="154" text-anchor="middle">«안전» 표시 위주</text>
+  <rect class="vn vn-a" x="340" y="34" width="320" height="172" rx="2" fill-opacity=".06"/>
+  <text class="cap cap-i" x="500" y="64" text-anchor="middle">골라서</text>
+  <text class="cap" x="500" y="98" text-anchor="middle">전원 · GPU 항목</text>
+  <text class="cap" x="500" y="126" text-anchor="middle">대가: 전기와 열을 더 씀</text>
+  <text class="cap" x="500" y="154" text-anchor="middle">노트북이면 배터리가 준다</text>
+  <rect class="vn vn-a" x="672" y="34" width="320" height="172" rx="2" fill-opacity=".03"/>
+  <text class="cap cap-i" x="832" y="64" text-anchor="middle">안 쓴다</text>
+  <text class="cap" x="832" y="98" text-anchor="middle">회사 PC</text>
+  <text class="cap" x="832" y="126" text-anchor="middle">보안을 내주는 5개</text>
+  <text class="cap" x="832" y="154" text-anchor="middle">(메모리 무결성 끄기 등)</text>
+  <line class="rule" x1="8" y1="232" x2="992" y2="232"/>
+  <text class="cap cap-i" x="8" y="260">⇒ 실행은 0회 — «얼마나 빨라지나»는 아직 숫자가 없다</text>
+  <text class="cap" x="8" y="286">판정은 소스와 문서만으로 내렸다</text>
+</svg>
+<figcaption>물건은 믿을 만하지만, 켜는 항목은 고른다. 회사 PC와 보안을 내주는 항목은 뺀다.</figcaption>
+</figure>
+<h2 id="내-환경에-대봤다--회사-pc에는-들일-자리가-없다">내 환경에 대봤다 — 회사 PC에는 들일 자리가 없다</h2>
+<p>제가 쓰는 PC는 둘입니다. 회사 PC는 게임 QA를 하는 자리이고, 보안 프로그램과 사내 정책이 걸려 있습니다. 여기서 관리자 권한으로 서비스와 보안 설정을 바꾸는 도구를 돌리는 것은 성능 문제가 아니라 정책 문제입니다. 게다가 QA 결과가 «평범한 사용자 PC»와 달라집니다. 테스트 PC를 남과 다르게 튜닝하면, 제 PC에서만 안 나는 버그가 생깁니다.</p>
+<p>집 PC는 다릅니다. 게임용이고, 되돌리기 장치와 복원 지점이 있으니 해 보는 비용이 낮습니다.</p>
+<table>
+<thead>
+<tr>
+<th>대안</th>
+<th>optimizerDuck과의 관계</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>윈도우 설정 앱에서 손으로</td>
+<td>같은 일을 하나씩. 느리지만 무엇을 바꿨는지 확실히 안다</td>
+</tr>
+<tr>
+<td>다른 유명 도구(WinUtil 등)</td>
+<td>겹친다. optimizerDuck도 일부 항목의 근거로 이런 도구를 인용한다</td>
+</tr>
+<tr>
+<td>하드웨어 업그레이드</td>
+<td>README도 «가장 빠른 길은 하드웨어»라고 먼저 인정한다</td>
+</tr>
+</tbody>
+</table>
+<h2 id="수확과-판정">수확과 판정</h2>
+<table>
+<thead>
+<tr>
+<th>기법</th>
+<th>판정</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>집 PC에서 «안전» 항목 골라 쓰기</td>
+<td>✅ <strong>조건부 채택</strong> — 복원 지점을 먼저 만든다</td>
+</tr>
+<tr>
+<td>전원·GPU 항목</td>
+<td>⏸ <strong>보류</strong> — 실측 없이 전기·열 비용만 확실하다</td>
+</tr>
+<tr>
+<td>보안을 내주는 5개</td>
+<td>⛔ <strong>기각</strong> — 메모리 무결성·BitLocker·내 장치 찾기</td>
+</tr>
+<tr>
+<td>회사 PC</td>
+<td>⛔ <strong>기각</strong> — 사내 정책 · QA 환경을 평균 PC와 다르게 만든다</td>
+</tr>
+<tr>
+<td>설계 기법: «바꾸기 전에 원래 값을 적고, 나중 것부터 되돌린다»</td>
+<td>✅ <strong>배울 것</strong> — 제 자동화가 설정을 건드릴 때도 같은 순서를 쓴다</td>
+</tr>
+</tbody>
+</table>
+<p>되돌리기 비용이 낮다는 점이 판정을 받칩니다. 다만 멈출 선도 정해 둡니다. 복원 지점 만들기가 실패하면(시스템 복원이 꺼져 있으면 이 프로그램이 알려 줍니다) 그날은 적용하지 않습니다.</p>
+<h2 id="못-한-것">못 한 것</h2>
+<ul>
+<li><strong>실행 0회.</strong> 관리자 권한으로 시스템을 바꾸는 도구라 회사 PC에서는 돌리지 않았습니다. 빨라진 정도는 숫자가 없습니다.</li>
+<li><strong>배포 exe와 소스가 같은지 확인 안 함.</strong> 받은 exe를 직접 빌드한 것과 대조하지 않았습니다.</li>
+<li><strong>릴스의 소리는 못 들었습니다.</strong> 시청 제한이 걸린 영상이라 화면 자막만 확인했습니다.</li>
+<li><strong>꾸미기 항목은 세지 않았습니다.</strong> 44개는 README 숫자 그대로입니다.</li>
+</ul>
+</div></article><footer class="pagefoot"><span>© 2026 AI TRY</span><a href="/ko/about/privacy/">개인정보처리방침</a><a href="mailto:moonstudio@aitryed.com">moonstudio@aitryed.com</a><span>aitryed.com</span></footer></main></div><script>(function(){const lang = "ko";
+const fb = "ko";
+const none = "없음";
+
+  // 색인은 첫 타이핑 때 한 번만 받는다 — 안 쓰는 사람에게 받게 하지 않는다
+  const box = document.querySelector('.find');
+  const q = document.getElementById('q');
+  const out = document.getElementById('fres');
+  if (box && q && out) {
+    box.hidden = false;
+    let idx = null, loading = null, active = -1;
+
+    // ⚠ 색인은 **언어마다 한 벌**이다. 합본을 받던 시절엔 한국어 독자가 영문 본문까지 받고
+    //   받자마자 절반을 버렸다(558.7KB → 340.2KB). 파일 이름은 robots.txt 와 함께 움직인다.
+    //   filter 는 남겨 둔다 — 옛 합본이 캐시에 남아 있어도 결과가 섞이지 않는다.
+    //   2026-11-02 부터 **두 쪽**(문서 · 소식+용어사전)이다. 받는 총량은 같고 파일당 크기만 줄었다.
+    const load = () => (loading ??= Promise.all([`/search-index-${fb}.json`, `/search-index-${fb}-feed.json`]
+      .map((u) => fetch(u).then((r) => r.json())))
+      .then((parts) => (idx = parts.flat().filter((x) => x.l === fb))));
+
+    // 부분 문자열로 맞춘다. 한국어는 형태소 분석 없이도 "전조"가 "전조가"에 걸린다.
+    // 제목 > 요약 > 본문 순으로 점수를 준다 — 제목에 있으면 그게 그 페이지의 주제다.
+    const score = (d, terms) => {
+      let s = 0;
+      for (const t of terms) {
+        const T = d.t.toLowerCase(), D = (d.d || '').toLowerCase(), B = d.b.toLowerCase();
+        if (T.includes(t)) s += 12;
+        else if (D.includes(t)) s += 5;
+        else if (B.includes(t)) s += 2;
+        else return 0;              // 한 낱말이라도 없으면 탈락 (AND)
+      }
+      return s;
+    };
+
+    const snip = (d, t) => {
+      const i = d.b.toLowerCase().indexOf(t);
+      if (i < 0) return d.d || '';
+      return (i > 24 ? '…' : '') + d.b.slice(Math.max(0, i - 24), i + 76).trim() + '…';
+    };
+
+    const render = () => {
+      const raw = q.value.trim().toLowerCase();
+      active = -1;
+      if (!raw) { out.innerHTML = ''; out.classList.remove('on'); return; }
+      if (!idx) { load().then(render); return; }
+      const terms = raw.split(/\s+/).filter(Boolean);
+      const hits = idx.map((d) => [score(d, terms), d]).filter(([s]) => s > 0)
+        .sort((a, b) => b[0] - a[0]).slice(0, 10);
+      out.classList.add('on');
+      out.innerHTML = hits.length
+        ? hits.map(([, d]) =>
+            `<a href="${d.u}"><span class="fs">${d.s}</span><span class="ft">${d.t}</span>` +
+            `<span class="fb">${snip(d, terms[0]).replace(/[<>&]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]))}</span></a>`).join('')
+        : `<p class="fnone">${none}</p>`;
+    };
+
+    q.addEventListener('focus', load, { once: true });
+    q.addEventListener('input', render);
+    q.addEventListener('keydown', (e) => {
+      const links = [...out.querySelectorAll('a')];
+      if (e.key === 'Escape') { q.value = ''; render(); q.blur(); return; }
+      if (!links.length) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        active = (active + (e.key === 'ArrowDown' ? 1 : -1) + links.length) % links.length;
+        links.forEach((a, i) => a.classList.toggle('sel', i === active));
+        links[active].scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); links[active].click(); }
+    });
+    // 어느 페이지에서든 / 로 검색창에 간다
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+    });
+    document.addEventListener('click', (e) => {
+      if (!box.contains(e.target)) { out.innerHTML = ''; out.classList.remove('on'); }
+    });
+  }
+})();</script><script>(function(){const ep = "https://aitry-views.vercel.app/api/views";
+const one = "조회 {n}";
+const all = "여기 있는 글이 지금까지 {n}번 열렸습니다.";
+const dl = "지금까지 {n}번 받았습니다";
+
+  (function () {
+    var nodes = document.querySelectorAll('.dl-n');
+    if (!ep || !nodes.length) return;
+    fetch(ep.replace(/views$/, 'downloads'), { mode: 'cors', credentials: 'omit' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || typeof d.total !== 'number') return;
+        var num = d.total.toLocaleString('en-US');
+        var label = dl.replace('{n}', num);
+        for (var i = 0; i < nodes.length; i++) {
+          var shown = Number((nodes[i].textContent || '').replace(/[^0-9]/g, ''));
+          if (!(d.total > shown)) continue;
+          nodes[i].textContent = num;
+          nodes[i].title = label;
+          nodes[i].setAttribute('aria-label', label);
+        }
+      })
+      .catch(function () {});
+  })();
+
+  (function () {
+    var el = document.getElementById('vw');
+    var elAll = document.getElementById('vwall');
+    if (!ep || (!el && !elAll)) return;
+
+    var path = location.pathname;
+    var key = 'vw:' + path;
+    var seen = false;
+    try { seen = sessionStorage.getItem(key) === '1'; } catch (e) { /* 사생활 모드 — 그냥 센다 */ }
+
+    var url = ep + '?p=' + encodeURIComponent(path) + (seen ? '&peek=1' : '');
+    fetch(url, { mode: 'cors', credentials: 'omit' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d) return;
+        try { sessionStorage.setItem(key, '1'); } catch (e) {}
+        var put = function (node, tmpl, n) {
+          if (!node || n === null || n === undefined) return;
+          var num = Number(n).toLocaleString();
+          var label = tmpl.replace('{n}', num);
+          node.textContent = num;
+          node.title = label;
+          node.setAttribute('role', 'img');
+          node.setAttribute('aria-label', label);
+          node.hidden = false;
+        };
+        put(el, one, d.page);
+        put(elAll, all, d.total);
+      })
+      .catch(function () { /* 카운터가 죽은 것뿐이다. 화면은 그대로 둔다. */ });
+  })();
+})();</script></body></html>

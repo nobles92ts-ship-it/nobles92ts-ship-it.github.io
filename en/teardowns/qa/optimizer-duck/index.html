@@ -1,0 +1,420 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>optimizerDuck — a free tool that puts 61 hidden Windows settings on one screen — QA automation</title><meta name="description" content="An Instagram reel sold optimizerDuck as &quot;the ultimate optimizer, now free&quot;. I opened the source. GitHub does not make your PC faster; the program you download from GitHub changes Windows settings. I read all 67k lines of C#, and the verdict is &quot;home PC only, and pick by hand&quot; (2026-11-30)."><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta property="og:type" content="website"><meta property="og:site_name" content="AI TRY"><meta property="og:title" content="optimizerDuck — a free tool that puts 61 hidden Windows settings on one screen — QA automation"><meta property="og:description" content="An Instagram reel sold optimizerDuck as &quot;the ultimate optimizer, now free&quot;. I opened the source. GitHub does not make your PC faster; the program you download from GitHub changes Windows settings. I read all 67k lines of C#, and the verdict is &quot;home PC only, and pick by hand&quot; (2026-11-30)."><meta property="og:url" content="https://aitryed.com/en/teardowns/qa/optimizer-duck/"><meta property="og:image" content="https://aitryed.com/og.en.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AI TRY — I'm in bed with an AI."><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ko_KR"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="optimizerDuck — a free tool that puts 61 hidden Windows settings on one screen — QA automation"><meta name="twitter:description" content="An Instagram reel sold optimizerDuck as &quot;the ultimate optimizer, now free&quot;. I opened the source. GitHub does not make your PC faster; the program you download from GitHub changes Windows settings. I read all 67k lines of C#, and the verdict is &quot;home PC only, and pick by hand&quot; (2026-11-30)."><meta name="twitter:image" content="https://aitryed.com/og.en.png"><link rel="canonical" href="https://aitryed.com/en/teardowns/qa/optimizer-duck/"><link rel="alternate" type="text/markdown" href="https://aitryed.com/en/teardowns/qa/optimizer-duck/index.md"><link rel="describedby" href="https://aitryed.com/en/llms.txt"><link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap"><link rel="alternate" hreflang="en" href="https://aitryed.com/en/teardowns/qa/optimizer-duck/"><link rel="alternate" hreflang="ko" href="https://aitryed.com/ko/teardowns/qa/optimizer-duck/"><link rel="alternate" hreflang="x-default" href="https://aitryed.com/en/teardowns/qa/optimizer-duck/"><link rel="stylesheet" href="/_astro/Shell.CWw4y6xe.css"></head><body data-lang="en"><div class="shell" data-depth="2" data-sec="teardowns" data-cols="4"><nav class="col col-1"><div class="find" hidden><input type="search" id="q" autocomplete="off" spellcheck="false" placeholder="Search" aria-label="Search"><div class="fres" id="fres" role="listbox" aria-label="Search"></div></div><div class="secnav"><a href="/en/"><span class="n">00</span><span>Home</span></a><a href="/en/built/" data-sec="built"><span class="n">01</span><span>My tools</span></a><a href="/en/teardowns/" data-sec="teardowns" aria-current="page"><span class="n">02</span><span>What I took apart</span></a><a href="/en/writing/" data-sec="writing"><span class="n">03</span><span>Things I wrote</span></a><a href="/en/together/" data-sec="together"><span class="n">04</span><span>Written together</span></a><a href="/en/ai-issue/" data-sec="ai-issue"><span class="n">05</span><span>AI news today</span></a></div><div class="foot"><a class="lang" href="/ko/teardowns/qa/optimizer-duck/" hreflang="ko">한국어</a><a class="lang" href="/ja/built/moon-studio/pixling/" hreflang="ja">日本語</a><a class="gh" href="https://github.com/nobles92ts-ship-it" target="_blank" rel="noopener">GitHub ↗</a></div></nav><nav class="col col-2"><div class="col-head">02 What I took apart</div><div class="plist"><a href="/en/teardowns/harness/"><span class="t"><span>Agent harnesses</span><span class="kpi">24 pieces · individual verdicts</span></span><span class="s">What to run an agent on top of. Twenty-three analyses with individual adoption decisions; the old twenty-one-piece adoption tally remains a historical record.</span></a><a href="/en/teardowns/memory/"><span class="t"><span>Context and memory</span><span class="kpi">11 written · 0 code</span></span><span class="s">What goes up to the model and what stays outside. Across all eleven, not one line of code crossed over — only rules did.</span></a><a href="/en/teardowns/qa/" aria-current="page"><span class="t"><span>QA automation</span><span class="kpi">12 pieces · prior 4.5 / 7</span></span><span class="s">Twelve investigations into automation, cause-analysis, desktop- and phone-control tools, one formal-verification study, an essay on judgment models and a Windows settings tool. The earlier adoption ledger stays separate from the REA static probes and the experiment borrowed from formal verification.</span></a><a href="/en/teardowns/games/"><span class="t"><span>Making games</span><span class="kpi">7 pieces · 0 code</span></span><span class="s">Seven investigations into games and their tools. Code adoption, executed checks, and proposed integrations are recorded separately.</span></a></div></nav><nav class="col col-s"><div class="col-head">Subjects</div><div class="plist"><a href="/en/teardowns/qa/toss-nebula/"><span class="t"><span>Toss Nebula device farm</span><span class="kpi">0 techniques taken</span></span><span class="s">Nothing transferred. What it gave me instead was a ruler — and held against my own code, it found a crack.</span></a><a href="/en/teardowns/qa/asleep-qa/"><span class="t"><span>Asleep&#39;s QA automation</span><span class="kpi">1 of 11</span></span><span class="s">Ten of the eleven decisions I had already arrived at. The value wasn&#39;t transfer — it was independent confirmation.</span></a><a href="/en/teardowns/qa/autoplay-test-tool/"><span class="t"><span>An autoplay test tool</span><span class="kpi">2 of 4 techniques</span></span><span class="s">A bot that walks the map measuring performance. Catching &quot;stuck&quot; as a contradiction in the data beats what I had — so both the contradiction check and the two-clocks confirmation went into my bot (2026-09-28).</span></a><a href="/en/teardowns/qa/qa-infrastructure/"><span class="t"><span>A talk on QA infrastructure</span><span class="kpi">0 captions · slides only</span></span><span class="s">There were no captions, so I reconstructed it from slides alone. Even carrying that gap, one thing survived — and it wasn&#39;t about tools, it was about the definition of evidence.</span></a><a href="/en/teardowns/qa/watermarks-remover/"><span class="t"><span>watermarks-remover</span><span class="kpi">4 takeaways → 1.5</span></span><span class="s">I opened a tool that erases AI fingerprints in order to audit my own publish gate. Then the metric built to catch AI caught something I had written by hand. So it went in only narrowed to long-form (2026-09-29).</span></a><a href="/en/teardowns/qa/clumsy/"><span class="t"><span>clumsy</span><span class="kpi">2.5 kept · 0 runs</span></span><span class="s">A free Windows tool that makes your own internet connection worse on purpose. I opened it to test how a PC game copes with drops and lag, and read all 2,709 lines. The verdict is adopt — and the lesson is that I had already analysed it in August and run it zero times, twice over (2026-10-02).</span></a><a href="/en/teardowns/qa/rea/"><span class="t"><span>REA</span><span class="kpi">2 static probes</span></span><span class="s">REA helps agents investigate executables and applications. I inspected its implementation and tried a Windows binary and a small JavaScript fixture, keeping static findings separate from runtime claims.</span></a><a href="/en/teardowns/qa/formal-verification/"><span class="t"><span>Claude formal verification — copying finished proofs</span><span class="kpi">time −21% · cost flat</span></span><span class="s">Anthropic had Claude prove that 239 fuzzing entry points in 123 open-source libraries never crash. I took one idea from it, letting agents copy each other&#39;s finished work, and measured it before and after in my game studio&#39;s art team. Two weeks later I checked the whole studio against it and filled the one gap, auditing tests that were edited to pass.</span></a><a href="/en/teardowns/qa/agent-desktop/"><span class="t"><span>agent-desktop</span><span class="kpi">on hold · tried, removed</span></span><span class="s">A tool that lets an AI read and operate desktop programs through the parts list the operating system already keeps, not through screenshots. I read the docs and code, then tried it briefly on my PC. Reading worked; sharing the PC with a person went unproven, so I removed it.</span></a><a href="/en/teardowns/qa/judge-before-action/"><span class="t"><span>Judged by the model, scoped by people</span><span class="kpi">1 rule · structure already here</span></span><span class="s">A QA engineer&#39;s essay proposing that an AI agent ask a judgment-only model before every action. Re-asking Jev the essay&#39;s own sentences suggested the famous 0.57 was a split between options, not doubt, and trying the same fix on my automated tests buried a bug.</span></a><a href="/en/teardowns/qa/phone-harness/"><span class="t"><span>phone-harness</span><span class="kpi">On hold · blind to game screens</span></span><span class="s">An open-source tool that lets an AI agent such as Claude Code look at and tap a real smartphone. I read an introduction video alongside the repository code. Game screens — my actual work — are invisible to it too, so I put it on hold. Usage telemetry is on by default, which I confirmed in the code.</span></a><a href="/en/teardowns/qa/optimizer-duck/" aria-current="page"><span class="t"><span>optimizerDuck — a free tool that puts 61 hidden Windows settings on one screen</span><span class="kpi">0 PCs touched · 13,471 stars</span></span><span class="s">An Instagram reel sold optimizerDuck as &quot;the ultimate optimizer, now free&quot;. I opened the source. GitHub does not make your PC faster; the program you download from GitHub changes Windows settings. I read all 67k lines of C#, and the verdict is &quot;home PC only, and pick by hand&quot; (2026-11-30).</span></a></div></nav><main class="col col-3"><article class="doc"><div class="eyebrow"><span>What I took apart</span><span class="st">public</span></div><h1>optimizerDuck — a free tool that puts 61 hidden Windows settings on one screen</h1><p class="sum">An Instagram reel sold optimizerDuck as &quot;the ultimate optimizer, now free&quot;. I opened the source. GitHub does not make your PC faster; the program you download from GitHub changes Windows settings. I read all 67k lines of C#, and the verdict is &quot;home PC only, and pick by hand&quot; (2026-11-30).</p><div class="meta"><span>0 PCs touched · 13,471 stars</span><a class="src" href="https://www.instagram.com/reel/DgO-7zIoU37/" target="_blank" rel="noopener">The reel that introduced it (memory.editor, 35 s) — instagram.com/reel/DgO-7zIoU37 ↗</a><a class="src" href="https://github.com/itsfatduck/optimizerDuck" target="_blank" rel="noopener">github.com/itsfatduck/optimizerDuck — github.com/itsfatduck/optimizerDuck ↗</a><a class="src" href="https://github.com/itsfatduck/optimizerDuck/blob/master/DISCLAIMER.md" target="_blank" rel="noopener">The disclaimer, DISCLAIMER.md — github.com/itsfatduck/optimizerDuck/blob/master/DISCLAIMER.md ↗</a><span class="vw" id="vw" hidden></span></div><nav class="onthis" aria-label="On this page"><div class="oh">On this page</div><a href="#first--what-does-an-optimizer-actually-do">First — what does an “optimizer” actually do?</a><a href="#github-doesnt-boost-anything--it-is-just-the-shop">GitHub doesn’t boost anything — it is just the shop</a><a href="#what-it-gets-right--undo-was-built-with-care">What it gets right — undo was built with care</a><a href="#what-to-watch--a-few-items-trade-security-for-speed">What to watch — a few items trade security for speed</a><a href="#how-id-use-it">How I’d use it</a><a href="#the-detailed-record-starts-here">The detailed record starts here</a><a href="#what-it-is--61-tweaks-a-settings-panel-five-tools">What it is — 61 tweaks, a settings panel, five tools</a><a href="#how-it-works--declare-the-change-record-the-old-value">How it works — declare the change, record the old value</a><a href="#what-the-source-confirmed--five-findings">What the source confirmed — five findings</a><a href="#against-my-own-setup--no-place-for-it-at-work">Against my own setup — no place for it at work</a><a href="#harvest-and-verdict">Harvest and verdict</a><a href="#what-i-did-not-do">What I did not do</a></nav><div class="prose"><p><strong>optimizerDuck is a free Windows program that gathers settings Windows normally buries and turns them into switches on one screen.</strong> I saw an Instagram reel announcing that “a Windows-only optimizer just went free”, and opened the original. Short version: the tool is real, and well built. It is not, though, “a GitHub feature that boosts performance”. GitHub is only the shop you download it from. The actual work happens inside your own PC, where it rewrites Windows settings.</p>
+<figure class="fig">
+<svg viewBox="0 0 1000 330" role="img" aria-label="How optimizerDuck works. GitHub is only where the program file is downloaded; everything after that happens inside your own PC. Only the items you pick change the Windows registry, services, power settings and scheduled tasks, and the old value is written to a revert file first. The only things that go out to the internet are an update check and a view-source button.">
+  <text class="lbl" x="8" y="20">GitHub is the shop; the work happens on your PC</text>
+  <rect class="vn vn-a" x="8" y="34" width="210" height="88" rx="2" fill-opacity=".06"/>
+  <text class="cap cap-i" x="113" y="68" text-anchor="middle">GitHub (the shop)</text>
+  <text class="cap" x="113" y="96" text-anchor="middle">download one .exe</text>
+  <path d="M218 78 H262" stroke="#A6A39A" stroke-width="1.5"/>
+  <rect class="vn vn-b" x="262" y="34" width="250" height="88" rx="2" fill-opacity=".12"/>
+  <text class="cap cap-p" x="387" y="68" text-anchor="middle">optimizerDuck window</text>
+  <text class="cap" x="387" y="96" text-anchor="middle">the items you pick, of 61</text>
+  <path d="M512 78 H556" stroke="#A6A39A" stroke-width="1.5"/>
+  <rect class="vn vn-a" x="556" y="34" width="436" height="88" rx="2" fill-opacity=".06"/>
+  <text class="cap cap-i" x="774" y="68" text-anchor="middle">Windows settings (on your PC)</text>
+  <text class="cap" x="774" y="96" text-anchor="middle">registry · services · power · tasks</text>
+  <path d="M774 122 V160" stroke="#A6A39A" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect class="vn vn-a" x="556" y="160" width="436" height="64" rx="2" fill-opacity=".05"/>
+  <text class="cap" x="774" y="198" text-anchor="middle">old value written to a revert file first</text>
+  <rect class="vn vn-a" x="8" y="160" width="504" height="64" rx="2" fill-opacity=".05"/>
+  <text class="cap" x="260" y="198" text-anchor="middle">online: an update check and view-source, nothing else</text>
+  <line class="rule" x1="8" y1="252" x2="992" y2="252"/>
+  <text class="cap cap-i" x="8" y="280">⇒ It speeds things up by switching off what you don't use and leaning settings toward performance</text>
+  <text class="cap" x="8" y="308">No new hardware — only a different use of what is already there</text>
+</svg>
+<figcaption>GitHub is only for the download. Everything it changes is a Windows setting on your machine, and the old value is saved before each change.</figcaption>
+</figure>
+<h2 id="first--what-does-an-optimizer-actually-do">First — what does an “optimizer” actually do?</h2>
+<p>Windows ships to hundreds of millions of PCs with identical defaults. So Microsoft picks settings that are “fine anywhere”: save battery, send usage data home, keep apps and features running in case you want them.</p>
+<p>Think of moving into a house where every light is on and every appliance is plugged in. An optimizer is a butler who turns off the lights you never use and sets the air conditioner to full blast instead of eco. The house does not get any bigger.</p>
+<table>
+<thead>
+<tr>
+<th>Stock Windows</th>
+<th>With optimizerDuck</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sends usage data and error reports to Microsoft</td>
+<td>Stops sending them (privacy)</td>
+</tr>
+<tr>
+<td>Lets the CPU and USB ports nap to save battery</td>
+<td>Keeps them awake (power)</td>
+</tr>
+<tr>
+<td>Animates menus and windows</td>
+<td>Trims the effects so things open at once</td>
+</tr>
+<tr>
+<td>Runs preinstalled apps and services you never touch</td>
+<td>Stops or removes only the ones you pick</td>
+</tr>
+</tbody>
+</table>
+<p>Before tools like this, each of those meant editing the registry (Windows’ hidden settings ledger) or typing commands. This program turns them into a screen of toggles.</p>
+<h2 id="github-doesnt-boost-anything--it-is-just-the-shop">GitHub doesn’t boost anything — it is just the shop</h2>
+<p>This is the part the reel blurs. GitHub is a public warehouse where developers keep code. Here it plays one role: <strong>the place you download the program from.</strong></p>
+<p>Everything after the download stays on your PC. Reading the source, I found two ways out to the internet. One asks “is there a newer version?”. The other fetches the original code when you press “show me the code for this setting”. I found no code that ships your usage anywhere.</p>
+<h2 id="what-it-gets-right--undo-was-built-with-care">What it gets right — undo was built with care</h2>
+<p>The scary case with tools like this is “I changed it and can’t change it back”. optimizerDuck <strong>writes down the original value before it changes anything.</strong> Reverting walks the list backwards, newest change first. It even guards against a half-written undo file if the PC dies mid-save.</p>
+<p>Each item carries a Safe / Moderate / Risky label and states what you gain and what you give up. Most items link to the Microsoft documentation that backs them. That sets it apart from tools that bundle forum folklore.</p>
+<h2 id="what-to-watch--a-few-items-trade-security-for-speed">What to watch — a few items trade security for speed</h2>
+<p>Five of the 61 items admit, in their own metadata, that they cost security. The headline one is <strong>turning off Memory Integrity</strong>. Memory Integrity is a shield that stops malicious code from wedging itself deep into Windows; switching it off buys a little game speed and drops the shield. That item is labelled Risky and asks for confirmation before it runs.</p>
+<p>Blocking automatic disk encryption (BitLocker) and turning off Find My Device sit on the same side. So “enable everything” is the wrong way to use it. It is a pick-and-choose tool.</p>
+<h2 id="how-id-use-it">How I’d use it</h2>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Call</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Work PC</strong></td>
+<td>Not at all. It runs as administrator and rewrites system policy, which collides with company security</td>
+</tr>
+<tr>
+<td><strong>Home gaming PC</strong></td>
+<td>Restore point first, then mostly items labelled Safe</td>
+</tr>
+<tr>
+<td><strong>The five security trade-offs</strong></td>
+<td>Leave off. A few percent of speed is not worth what they remove</td>
+</tr>
+</tbody>
+</table>
+<p>One honest gap: I <strong>never ran it</strong> this time. So there is no number for how much faster anything gets. Everything below comes from reading the code and the docs.</p>
+<h2 id="the-detailed-record-starts-here">The detailed record starts here</h2>
+<p><strong>Verdict: conditional yes on a home PC, picked by hand; no on a work PC.</strong> optimizerDuck is a Windows settings tool written in C# on .NET 10. The repository appeared on 2025-10-31 and gathered 13,471 stars in thirteen months. It is a single executable that runs elevated and, for the items you choose, edits the registry, services, power plans and scheduled tasks. I opened it to check two things: whether the reel’s claim held up, and whether it is something I could put on a work machine.</p>
+<h2 id="what-it-is--61-tweaks-a-settings-panel-five-tools">What it is — 61 tweaks, a settings panel, five tools</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Measured (2026-11-30, commit <code>434c2a5</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Size</td>
+<td>330 C# files · 67,558 lines including tests · 755 commits · 30 releases</td>
+</tr>
+<tr>
+<td>Reach</td>
+<td>13,471 stars · 600 forks · v2.29.0 (2026-10-07) downloaded 160,361 times for x64 and 18,920 for arm64</td>
+</tr>
+<tr>
+<td>Launch</td>
+<td>One portable exe · manifest asks for <code>requireAdministrator</code>, so every launch needs an admin prompt</td>
+</tr>
+<tr>
+<td>Targets</td>
+<td>Windows 10 and later · x64 and ARM64</td>
+</tr>
+<tr>
+<td>Licence</td>
+<td>GPL-3.0. GitHub reports NOASSERTION, most likely because the LICENSE file opens with a two-line project blurb</td>
+</tr>
+<tr>
+<td>Open issues</td>
+<td>5 — three feature requests, one dependency bump, one community thread</td>
+</tr>
+</tbody>
+</table>
+<p>The window has three parts.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Optimize</strong></td>
+<td>Seven categories — performance, privacy, GPU, power, bloatware and services, user experience, AI. <strong>61 items</strong> in a release build</td>
+</tr>
+<tr>
+<td><strong>Customize</strong></td>
+<td>Taste settings such as taskbar alignment, dark mode, file extensions (44, per the README)</td>
+</tr>
+<tr>
+<td><strong>Tools</strong></td>
+<td>System dashboard · startup manager · scheduled tasks · disk cleanup · bloatware remover</td>
+</tr>
+</tbody>
+</table>
+<p>⚠ The README says “42 tweaks across 7 categories”. Counting the category files in the source gives 61, after excluding seven that only compile into debug builds. The docs have fallen behind the code, so I quote the code’s number.</p>
+<h2 id="how-it-works--declare-the-change-record-the-old-value">How it works — declare the change, record the old value</h2>
+<p>Each item is one C# class. Most of them declare a list of “set this registry value to this”, and a shared runner applies the list. Turning off Memory Integrity, for example, is one key and one value.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What the source shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Risk label</td>
+<td><code>Risk = Safe / Moderate / Risky</code> per item. Release build: <strong>30 Safe · 28 Moderate · 3 Risky</strong></td>
+</tr>
+<tr>
+<td>Gains and costs</td>
+<td>Declared with <code>Improves(…)</code> and <code>Costs(…)</code>. Costs tally: features 21 · power 12 · <strong>security 5</strong> · stability 2</td>
+</tr>
+<tr>
+<td>Evidence links</td>
+<td>A <code>Sources</code> list per item — mostly Microsoft Learn or Support pages, a few pointing at other well-known tools such as WinUtil</td>
+</tr>
+<tr>
+<td>Revert</td>
+<td><code>RevertManager</code> keeps one JSON file per applied item with the original values. It writes to a temp file and swaps it in, so no half-written file survives a crash, and it undoes <strong>last in, first out</strong></td>
+</tr>
+<tr>
+<td>Revert kinds</td>
+<td>Registry · service · scheduled task · power plan · power setting · hibernation · USB power · shell command — eight in all</td>
+</tr>
+<tr>
+<td>Restore point</td>
+<td>Calls Windows System Restore directly over WMI. Creating one is the user’s choice</td>
+</tr>
+<tr>
+<td>State check</td>
+<td>Each item has <code>IsSystemAtTargetAsync</code>, which reads the PC to decide whether the change is already in place (the “applied 3 days ago” badge in the reel)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-the-source-confirmed--five-findings">What the source confirmed — five findings</h2>
+<ol>
+<li><strong>Two network paths.</strong> <code>HttpClient</code> is used for the update check (<code>api.github.com/…/releases/latest</code>) and for view-source (<code>raw.githubusercontent.com</code>). A download helper exists (<code>StreamService.TryDownloadAsync</code>), but no optimization in this version calls it. There is no telemetry code.</li>
+<li><strong>Only one confirmation prompt.</strong> <code>ConfirmBeforeApply</code> is set on a single item, the Memory Integrity switch. The other four security trade-offs — blocking BitLocker auto-encryption, disabling Find My Device and the rest — carry a Moderate label and apply straight away.</li>
+<li><strong>The three Risky items.</strong> Memory Integrity (HVCI) off · AMD power gating off · NVIDIA dynamic P-state off. The last two keep the GPU from idling, which costs power and heat.</li>
+<li><strong>It touches update behaviour too.</strong> The Windows Update item blocks automatic reboots while someone is logged in and opts out of early feature updates. It is labelled Moderate.</li>
+<li><strong>Docs and code disagree.</strong> “42” in the README against 61 in the code. Nothing is hidden — the description is just stale — but anyone choosing from the reel or the README is switching on things they have not seen listed.</li>
+</ol>
+<figure class="fig">
+<svg viewBox="0 0 1000 300" role="img" aria-label="The verdict in three boxes. Use: a home gaming PC, restore point first, mostly Safe items. Pick carefully: power and GPU items, which cost electricity and heat. Don't use: a work PC and the five items that give up security. It was run zero times, so there is no speed number yet.">
+  <text class="lbl" x="8" y="20">How far to trust it — three boxes</text>
+  <rect class="vn vn-b" x="8" y="34" width="320" height="172" rx="2" fill-opacity=".12"/>
+  <text class="cap cap-p" x="168" y="64" text-anchor="middle">Use</text>
+  <text class="cap" x="168" y="98" text-anchor="middle">home gaming PC</text>
+  <text class="cap" x="168" y="126" text-anchor="middle">restore point first</text>
+  <text class="cap" x="168" y="154" text-anchor="middle">mostly Safe items</text>
+  <rect class="vn vn-a" x="340" y="34" width="320" height="172" rx="2" fill-opacity=".06"/>
+  <text class="cap cap-i" x="500" y="64" text-anchor="middle">Pick carefully</text>
+  <text class="cap" x="500" y="98" text-anchor="middle">power · GPU items</text>
+  <text class="cap" x="500" y="126" text-anchor="middle">cost: more power and heat</text>
+  <text class="cap" x="500" y="154" text-anchor="middle">shorter laptop battery</text>
+  <rect class="vn vn-a" x="672" y="34" width="320" height="172" rx="2" fill-opacity=".03"/>
+  <text class="cap cap-i" x="832" y="64" text-anchor="middle">Don't use</text>
+  <text class="cap" x="832" y="98" text-anchor="middle">work PC</text>
+  <text class="cap" x="832" y="126" text-anchor="middle">the 5 security trade-offs</text>
+  <text class="cap" x="832" y="154" text-anchor="middle">(Memory Integrity off, etc.)</text>
+  <line class="rule" x1="8" y1="232" x2="992" y2="232"/>
+  <text class="cap cap-i" x="8" y="260">⇒ Run zero times — no speed number yet</text>
+  <text class="cap" x="8" y="286">The verdict rests on source and docs alone</text>
+</svg>
+<figcaption>The tool is trustworthy; the items still need choosing. Leave out the work PC and anything that gives up security.</figcaption>
+</figure>
+<h2 id="against-my-own-setup--no-place-for-it-at-work">Against my own setup — no place for it at work</h2>
+<p>I have two machines. The work PC is where I do game QA, under security software and company policy. Running an elevated tool that rewrites services and security settings there is a policy question before it is a speed question. It also skews QA: tune the test PC away from what ordinary players have, and you get bugs that only fail to show up on your machine.</p>
+<p>The home PC is different. It is for games, and with the revert files and a restore point, trying it is cheap.</p>
+<table>
+<thead>
+<tr>
+<th>Alternative</th>
+<th>Relation to optimizerDuck</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Changing things by hand in Settings</td>
+<td>The same work, one at a time — slow, but you know exactly what moved</td>
+</tr>
+<tr>
+<td>Other well-known tweak tools (WinUtil and similar)</td>
+<td>Overlapping. optimizerDuck cites them as the basis for some items</td>
+</tr>
+<tr>
+<td>Buying hardware</td>
+<td>The README itself concedes this is the fastest route</td>
+</tr>
+</tbody>
+</table>
+<h2 id="harvest-and-verdict">Harvest and verdict</h2>
+<table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>Call</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Picking Safe items on a home PC</td>
+<td>✅ <strong>Conditional yes</strong> — make a restore point first</td>
+</tr>
+<tr>
+<td>Power and GPU items</td>
+<td>⏸ <strong>Hold</strong> — without a measurement, only the power and heat cost is certain</td>
+</tr>
+<tr>
+<td>The five security trade-offs</td>
+<td>⛔ <strong>No</strong> — Memory Integrity, BitLocker, Find My Device</td>
+</tr>
+<tr>
+<td>Work PC</td>
+<td>⛔ <strong>No</strong> — company policy, and it pulls the QA machine away from an average PC</td>
+</tr>
+<tr>
+<td>Design idea: record the original value first and undo newest-first</td>
+<td>✅ <strong>Worth borrowing</strong> — the same order for any automation of mine that edits settings</td>
+</tr>
+</tbody>
+</table>
+<p>Cheap reverts are what hold this verdict up. There is a stop line too: if the restore point fails (the program tells you when System Restore is off), nothing gets applied that day.</p>
+<h2 id="what-i-did-not-do">What I did not do</h2>
+<ul>
+<li><strong>Zero runs.</strong> It rewrites the system as administrator, so it never ran on the work PC. There is no speed figure.</li>
+<li><strong>Did not check the released exe against the source.</strong> I did not build it myself and compare.</li>
+<li><strong>Did not hear the reel’s audio.</strong> The video is age- or region-restricted, so I only checked the on-screen captions.</li>
+<li><strong>Did not count the Customize items.</strong> The 44 is the README’s figure.</li>
+</ul>
+</div></article><footer class="pagefoot"><span>© 2026 AI TRY</span><a class="badge" href="/ko/teardowns/qa/optimizer-duck/" hreflang="ko">Machine-assisted translation · Korean original</a><a href="/en/about/privacy/">Privacy</a><a href="mailto:moonstudio@aitryed.com">moonstudio@aitryed.com</a><span>aitryed.com</span></footer></main></div><script>(function(){const lang = "en";
+const fb = "en";
+const none = "nothing found";
+
+  // 색인은 첫 타이핑 때 한 번만 받는다 — 안 쓰는 사람에게 받게 하지 않는다
+  const box = document.querySelector('.find');
+  const q = document.getElementById('q');
+  const out = document.getElementById('fres');
+  if (box && q && out) {
+    box.hidden = false;
+    let idx = null, loading = null, active = -1;
+
+    // ⚠ 색인은 **언어마다 한 벌**이다. 합본을 받던 시절엔 한국어 독자가 영문 본문까지 받고
+    //   받자마자 절반을 버렸다(558.7KB → 340.2KB). 파일 이름은 robots.txt 와 함께 움직인다.
+    //   filter 는 남겨 둔다 — 옛 합본이 캐시에 남아 있어도 결과가 섞이지 않는다.
+    //   2026-11-02 부터 **두 쪽**(문서 · 소식+용어사전)이다. 받는 총량은 같고 파일당 크기만 줄었다.
+    const load = () => (loading ??= Promise.all([`/search-index-${fb}.json`, `/search-index-${fb}-feed.json`]
+      .map((u) => fetch(u).then((r) => r.json())))
+      .then((parts) => (idx = parts.flat().filter((x) => x.l === fb))));
+
+    // 부분 문자열로 맞춘다. 한국어는 형태소 분석 없이도 "전조"가 "전조가"에 걸린다.
+    // 제목 > 요약 > 본문 순으로 점수를 준다 — 제목에 있으면 그게 그 페이지의 주제다.
+    const score = (d, terms) => {
+      let s = 0;
+      for (const t of terms) {
+        const T = d.t.toLowerCase(), D = (d.d || '').toLowerCase(), B = d.b.toLowerCase();
+        if (T.includes(t)) s += 12;
+        else if (D.includes(t)) s += 5;
+        else if (B.includes(t)) s += 2;
+        else return 0;              // 한 낱말이라도 없으면 탈락 (AND)
+      }
+      return s;
+    };
+
+    const snip = (d, t) => {
+      const i = d.b.toLowerCase().indexOf(t);
+      if (i < 0) return d.d || '';
+      return (i > 24 ? '…' : '') + d.b.slice(Math.max(0, i - 24), i + 76).trim() + '…';
+    };
+
+    const render = () => {
+      const raw = q.value.trim().toLowerCase();
+      active = -1;
+      if (!raw) { out.innerHTML = ''; out.classList.remove('on'); return; }
+      if (!idx) { load().then(render); return; }
+      const terms = raw.split(/\s+/).filter(Boolean);
+      const hits = idx.map((d) => [score(d, terms), d]).filter(([s]) => s > 0)
+        .sort((a, b) => b[0] - a[0]).slice(0, 10);
+      out.classList.add('on');
+      out.innerHTML = hits.length
+        ? hits.map(([, d]) =>
+            `<a href="${d.u}"><span class="fs">${d.s}</span><span class="ft">${d.t}</span>` +
+            `<span class="fb">${snip(d, terms[0]).replace(/[<>&]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]))}</span></a>`).join('')
+        : `<p class="fnone">${none}</p>`;
+    };
+
+    q.addEventListener('focus', load, { once: true });
+    q.addEventListener('input', render);
+    q.addEventListener('keydown', (e) => {
+      const links = [...out.querySelectorAll('a')];
+      if (e.key === 'Escape') { q.value = ''; render(); q.blur(); return; }
+      if (!links.length) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        active = (active + (e.key === 'ArrowDown' ? 1 : -1) + links.length) % links.length;
+        links.forEach((a, i) => a.classList.toggle('sel', i === active));
+        links[active].scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); links[active].click(); }
+    });
+    // 어느 페이지에서든 / 로 검색창에 간다
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+    });
+    document.addEventListener('click', (e) => {
+      if (!box.contains(e.target)) { out.innerHTML = ''; out.classList.remove('on'); }
+    });
+  }
+})();</script><script>(function(){const ep = "https://aitry-views.vercel.app/api/views";
+const one = "{n} views";
+const all = "Pages here have been opened {n} times.";
+const dl = "Downloaded {n} times so far";
+
+  (function () {
+    var nodes = document.querySelectorAll('.dl-n');
+    if (!ep || !nodes.length) return;
+    fetch(ep.replace(/views$/, 'downloads'), { mode: 'cors', credentials: 'omit' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || typeof d.total !== 'number') return;
+        var num = d.total.toLocaleString('en-US');
+        var label = dl.replace('{n}', num);
+        for (var i = 0; i < nodes.length; i++) {
+          var shown = Number((nodes[i].textContent || '').replace(/[^0-9]/g, ''));
+          if (!(d.total > shown)) continue;
+          nodes[i].textContent = num;
+          nodes[i].title = label;
+          nodes[i].setAttribute('aria-label', label);
+        }
+      })
+      .catch(function () {});
+  })();
+
+  (function () {
+    var el = document.getElementById('vw');
+    var elAll = document.getElementById('vwall');
+    if (!ep || (!el && !elAll)) return;
+
+    var path = location.pathname;
+    var key = 'vw:' + path;
+    var seen = false;
+    try { seen = sessionStorage.getItem(key) === '1'; } catch (e) { /* 사생활 모드 — 그냥 센다 */ }
+
+    var url = ep + '?p=' + encodeURIComponent(path) + (seen ? '&peek=1' : '');
+    fetch(url, { mode: 'cors', credentials: 'omit' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d) return;
+        try { sessionStorage.setItem(key, '1'); } catch (e) {}
+        var put = function (node, tmpl, n) {
+          if (!node || n === null || n === undefined) return;
+          var num = Number(n).toLocaleString();
+          var label = tmpl.replace('{n}', num);
+          node.textContent = num;
+          node.title = label;
+          node.setAttribute('role', 'img');
+          node.setAttribute('aria-label', label);
+          node.hidden = false;
+        };
+        put(el, one, d.page);
+        put(elAll, all, d.total);
+      })
+      .catch(function () { /* 카운터가 죽은 것뿐이다. 화면은 그대로 둔다. */ });
+  })();
+})();</script></body></html>
