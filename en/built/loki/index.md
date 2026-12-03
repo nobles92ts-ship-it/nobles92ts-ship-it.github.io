@@ -12,6 +12,13 @@
 
 Loki is a local Slack agent that puts my own PC into the work messenger as if it were a person. Say something there and the PC under my desk does the work, and it works from my phone, from anywhere.
 
+
+Here it is on one page: the road a message travels, who may ask for what, and how both ends swap out.
+
+> **[도판]** The top is the path a message takes, bottom left is who may ask for what, bottom right is how the ends swap. The <a href="/en/built/loki/architecture/">Architecture</a> part takes them apart one at a time.
+>
+> Loki on one page. 1, the path one message takes: it passes five stops, messenger, adapter, job line, AI and my PC, with a line a human holds between the adapter and the job line, and the answer walks the same path back. 2, before crossing that line, the adapter sorts the sender into three tiers. The owner can do everything, an org member can read named folders and use allowed commands, and a guest can only read allowlisted folders, with commands and tools blocked. 3, the messenger at the front and the AI at the back can be swapped, and the middle is only one thing.
+
 ## Send a message and the computer at home does the job
 
 Send it a message and the computer at home actually carries out the work, then sends the result back through the messenger. Think of texting an errand to an assistant at my desk. That assistant sits at my computer. It sees my files and runs my programs.

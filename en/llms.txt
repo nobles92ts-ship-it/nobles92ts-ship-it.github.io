@@ -35,7 +35,7 @@ Before reading the list —
 - [tc-team · S6 · Writing the sheet](https://aitryed.com/en/built/tc-team/s6/index.md): The finished case body goes into the live sheet once and is read back afterwards. The "is this tab ours?" check still has one unfixed hole.
 - [tc-team · S7 · Finalize](https://aitryed.com/en/built/tc-team/s7/index.md): The rule document owns the procedure and the runner reads it at execution time. This stage does not stop on failure.
 - [Loki](https://aitryed.com/en/built/loki/index.md): Chat with your own PC. A local Slack agent running on your Claude Code subscription — no API key.
-- [Loki · Architecture](https://aitryed.com/en/built/loki/architecture/index.md): The platform swaps and the brain swaps, but the core is one thing — with a human-held line in between.
+- [Loki · Architecture](https://aitryed.com/en/built/loki/architecture/index.md): Message it on Slack and my PC does the work and replies. The five stops a message passes through, and why both ends can be swapped.
 - [Loki · Commands](https://aitryed.com/en/built/loki/commands/index.md): How much you can ask for through a chat box — and the two that changed how it feels.
 - [Loki · Permissions and guards](https://aitryed.com/en/built/loki/permissions/index.md): Opening an agent with shell access on your own PC to other people. And stopping is a feature.
 - [Loki · Silent failures](https://aitryed.com/en/built/loki/silent-failures/index.md): Almost every bug this project produced returned success and did nothing.
