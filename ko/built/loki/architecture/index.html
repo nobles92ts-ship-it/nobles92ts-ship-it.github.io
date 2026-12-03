@@ -66,29 +66,33 @@
 <p>일이 끝나면 답은 <strong>같은 길을 거꾸로</strong> 지나 제가 말을 건 그 대화 자리로 돌아옵니다.</p>
 <h2 id="점선-하나가-사람이-지키는-선입니다">점선 하나가 「사람이 지키는 선」입니다</h2>
 <p>그림 가운데 점선이 이 구조에서 가장 중요한 자리입니다.</p>
-<p>점선 왼쪽은 <strong>누구나 말을 걸 수 있는 바깥</strong>입니다. 오른쪽은 <strong>명령이 진짜로 실행되는 제 PC</strong>입니다. 그래서 말이 선을 넘기 전에 어댑터가 출입증을 봅니다.</p>
-<table>
-<thead>
-<tr>
-<th>누가</th>
-<th>어디까지</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>주인(저)</strong></td>
-<td>정해 둔 만큼 일을 시킬 수 있다</td>
-</tr>
-<tr>
-<td><strong>다른 사람</strong></td>
-<td>구경만 하는 모드로만 받는다. 1:1 메시지로는 아예 못 시킨다</td>
-</tr>
-<tr>
-<td><strong>누군지 모르는 말</strong></td>
-<td>받지 않는다</td>
-</tr>
-</tbody>
-</table>
+<p>점선 왼쪽은 <strong>누구나 말을 걸 수 있는 바깥</strong>입니다. 오른쪽은 <strong>명령이 진짜로 실행되는 제 PC</strong>입니다. 그래서 말이 선을 넘기 전에 어댑터가 출입증을 봅니다. 보낸 사람에 따라 <strong>세 등급</strong>으로 나뉩니다.</p>
+<figure class="fig">
+<svg viewBox="0 0 1000 300" role="img" aria-label="어댑터가 보낸 사람을 보고 세 등급으로 나눈다. 주인은 어디서나 전부 할 수 있고, 조직 멤버는 정해진 채널에서 정해진 폴더를 읽기만 하며, 손님은 초대된 채널에서 허락된 폴더만 읽고 명령 실행과 도구 사용이 막힌다. 누가 보냈는지 모르는 말과 주인이 아닌 사람의 1:1 메시지는 받지 않는다.">
+  <rect class="bx-code" x="380" y="10" width="240" height="64" rx="2"/>
+  <text class="bx-t" x="500" y="37" text-anchor="middle">② 어댑터 — 출입 확인</text>
+  <text class="bx-s" x="500" y="58" text-anchor="middle">누가 보냈나 보고 등급을 정한다</text>
+  <path d="M500 74 V100 M165 100 H835 M165 100 V124 M500 100 V124 M835 100 V124" stroke="#0C0D10" stroke-width="1.5" fill="none"/>
+  <rect class="bx-llm" x="15" y="124" width="300" height="56" rx="2"/>
+  <text class="bx-t" x="165" y="148" text-anchor="middle">주인 (저)</text>
+  <text class="bx-s" x="165" y="168" text-anchor="middle">어디서나 — 전부 할 수 있다</text>
+  <rect class="bx-code" x="350" y="124" width="300" height="56" rx="2"/>
+  <text class="bx-t" x="500" y="148" text-anchor="middle">조직 멤버</text>
+  <text class="bx-s" x="500" y="168" text-anchor="middle">정해진 채널 — 정해진 폴더만 읽기</text>
+  <rect class="bx-code" x="685" y="124" width="300" height="56" rx="2"/>
+  <text class="bx-t" x="835" y="148" text-anchor="middle">손님</text>
+  <text class="bx-s" x="835" y="168" text-anchor="middle">초대된 채널 — 허락된 폴더만 읽기</text>
+  <text class="cap" x="165" y="208" text-anchor="middle">명령 실행 · 파일 쓰기 · 도구</text>
+  <text class="cap" x="165" y="232" text-anchor="middle">1:1 메시지로도 시킬 수 있다</text>
+  <text class="cap" x="500" y="208" text-anchor="middle">그 조직 설정 파일에 적힌 폴더</text>
+  <text class="cap" x="500" y="232" text-anchor="middle">읽기만 · 시간당 횟수 제한</text>
+  <text class="cap" x="835" y="208" text-anchor="middle">허용 목록에 적힌 폴더만</text>
+  <text class="cap" x="835" y="232" text-anchor="middle">명령 실행 · 도구 사용 금지</text>
+  <path d="M15 252 H985" stroke="#c3c6cc" stroke-width="1" stroke-dasharray="4 4"/>
+  <text class="gt" x="500" y="280" text-anchor="middle">누가 보냈는지 모르는 말, 주인이 아닌 사람의 1:1 메시지 → 받지 않는다</text>
+</svg>
+<figcaption>왼쪽에서 오른쪽으로 갈수록 할 수 있는 일이 줄어든다. 손님은 명령 실행까지 막는다 — 파일 읽기만 막아 두면 명령으로 돌아서 읽을 수 있어서다.</figcaption>
+</figure>
 <p>선 안쪽에서는 파일이 지워질 수도 있으니, 기계가 아니라 <strong>사람이 정한 규칙</strong>이 문지기를 합니다. 규칙이 어떻게 생겼는지는 <a href="/ko/built/loki/permissions/">권한과 가드</a> 글에 따로 있습니다.</p>
 <h2 id="갈아-끼운다는-여행용-콘센트-어댑터와-같은-말입니다">「갈아 끼운다」는 여행용 콘센트 어댑터와 같은 말입니다</h2>
 <p>해외여행 갈 때 챙기는 콘센트 어댑터를 떠올려 보세요. 나라마다 콘센트 모양은 달라도, 어댑터만 바꿔 끼우면 <strong>들고 간 충전기는 하나로 그대로</strong> 씁니다.</p>
