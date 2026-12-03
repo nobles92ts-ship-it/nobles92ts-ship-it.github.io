@@ -35,7 +35,7 @@
 - [tc-team · S6 · 시트 기록](https://aitryed.com/ko/built/tc-team/s6/index.md): 다 만든 케이스 본문을 라이브 시트에 한 번 쓰고, 다시 읽어 대조합니다. 「우리 탭」 판정에는 아직 못 고친 구멍이 하나 있습니다.
 - [tc-team · S7 · 완료처리](https://aitryed.com/ko/built/tc-team/s7/index.md): 절차는 규칙 문서가 소유하고 실행기는 그걸 읽어 돌립니다. 여기서는 실패해도 멈추지 않습니다.
 - [Loki](https://aitryed.com/ko/built/loki/index.md): 내 PC와 대화하기. Claude Code 구독으로 도는 로컬 Slack 에이전트 — API 키 불필요.
-- [Loki · 구조](https://aitryed.com/ko/built/loki/architecture/index.md): 플랫폼도 두뇌도 갈아 끼우는데 코어는 하나입니다. 그 사이에 사람이 지키는 선이 있습니다.
+- [Loki · 구조](https://aitryed.com/ko/built/loki/architecture/index.md): 슬랙에 말을 걸면 제 PC가 일하고 답합니다. 말 한마디가 지나는 다섯 칸과, 양쪽 끝을 갈아 끼울 수 있게 만든 이유.
 - [Loki · 기능](https://aitryed.com/ko/built/loki/commands/index.md): 채팅창 하나로 무엇까지 시킬 수 있나. 그리고 그중 둘이 체감을 바꿨습니다.
 - [Loki · 권한과 가드](https://aitryed.com/ko/built/loki/permissions/index.md): 내 PC에 셸 권한을 가진 에이전트를 남에게 열어 주는 법. 그리고 멈추는 것도 기능입니다.
 - [Loki · 조용한 고장](https://aitryed.com/ko/built/loki/silent-failures/index.md): 이 프로젝트에서 잡은 버그가 거의 전부 성공을 리턴하면서 아무것도 안 했습니다.
