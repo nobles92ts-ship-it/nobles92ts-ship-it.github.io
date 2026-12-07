@@ -232,6 +232,7 @@
 - [QA 자동화 · agent-desktop](https://aitryed.com/ko/teardowns/qa/agent-desktop/index.md): AI가 화면 그림 대신 운영체제가 따로 갖고 있는 부품 목록으로 데스크톱 프로그램을 읽고 조작하게 하는 도구입니다. 문서와 구현을 읽은 뒤 제 PC에서 잠깐 돌려 봤고, 읽기는 잘 됐지만 사람과 동시에 쓰기는 입증하지 못해 지웠습니다.
 - [QA 자동화 · 판정은 모델이, 범위는 사람이](https://aitryed.com/ko/teardowns/qa/judge-before-action/index.md): AI 에이전트가 행동하기 직전마다 판정 전용 모델에게 묻자는 QA 엔지니어의 글입니다. 글에 나온 문장을 Jev에 다시 물어보니 «0.57»은 애매함이 아니라 보기가 갈린 값에 가까웠고, 제 자동 테스트에 같은 방법을 대 보니 버그 하나가 묻혔습니다.
 - [QA 자동화 · phone-harness](https://aitryed.com/ko/teardowns/qa/phone-harness/index.md): Claude Code 같은 AI 에이전트가 실제 스마트폰을 직접 보고 누르게 해 주는 오픈소스 도구입니다. 소개 영상과 저장소 코드를 같이 읽었고, 제 일인 게임 화면은 이 도구도 못 읽어서 보류했습니다. 사용 통계가 기본으로 켜져 있다는 점은 코드로 확인했습니다.
+- [에이전트 하네스 · OpenUI — AI 답변이 눌러 볼 수 있는 화면이 되면](https://aitryed.com/ko/teardowns/harness/openui/index.md): 레고 비유로 시작해 AI 답변, QA 실패 분석, AI TRY 글 찾기를 하나씩 눌러 봅니다. 뒤에서는 OpenUI Lang의 스트리밍, 검증, 벤치마크, 실제 배포 비용을 확인합니다.
 - [QA 자동화 · optimizerDuck — 윈도우 설정 61개를 한 화면에 모은 무료 최적화 도구](https://aitryed.com/ko/teardowns/qa/optimizer-duck/index.md): 인스타 릴스에서 «무료로 풀린 종결급 최적화 프로그램»으로 소개된 optimizerDuck을 원본까지 열어 봤습니다. 깃허브가 PC를 빠르게 해 주는 게 아니라, 깃허브에서 받은 프로그램이 윈도우 설정을 바꿉니다. 소스 6만 7천 줄을 읽었고, 판정은 «집 PC에서만, 골라서»입니다(2026-11-30).
 - [게임 만들기](https://aitryed.com/ko/teardowns/games/index.md): 게임과 제작 도구 일곱 편을 읽었습니다. 가져온 코드와 실행해 본 범위를 따로 적고, 연결을 확인하는 순서까지 살펴봅니다.
 - [게임 만들기 · Elemental Sandbox](https://aitryed.com/ko/teardowns/games/elemental-sandbox/index.md): 이펙트가 가장 안 값나갑니다. 가져올 규칙은 하나 — 기록은 무차원으로, 치수는 매 프레임 해석.

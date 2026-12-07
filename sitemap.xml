@@ -5812,4 +5812,16 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://aitryed.com/ko/writing/verdicts/version-docs/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aitryed.com/en/writing/verdicts/version-docs/"/>
   </url>
+  <url>
+    <loc>https://aitryed.com/en/teardowns/harness/openui/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aitryed.com/en/teardowns/harness/openui/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aitryed.com/ko/teardowns/harness/openui/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aitryed.com/en/teardowns/harness/openui/"/>
+  </url>
+  <url>
+    <loc>https://aitryed.com/ko/teardowns/harness/openui/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aitryed.com/en/teardowns/harness/openui/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aitryed.com/ko/teardowns/harness/openui/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aitryed.com/en/teardowns/harness/openui/"/>
+  </url>
 </urlset>
