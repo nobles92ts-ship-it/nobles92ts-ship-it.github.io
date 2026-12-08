@@ -165,7 +165,7 @@ The [studio coordination update](/en/built/moon-studio/index.md) keeps the direc
 | Version | State confirmed on 2026-10-28 |
 |---|---|
 | v0.4.3 | Public release with Hoenn and the Hall of Fame |
-| v0.4.1 | Latest public download (2026-11-25); the download instructions on this page describe this release; the Mac build is also 0.4.1 (separate Mac repository) |
+| v0.4.1 | Previous release (2026-11-25) with a story loading screen and download recovery |
 | v0.4.0 | Previous release with optional story download and ranked season 3 |
 | v0.3.9 | Previous public release (2026-11-19); Mac build also 0.3.9 (separate Mac repository) |
 | v0.3.8 | Previous public release (2026-11-18); Mac build also 0.3.8 (separate Mac repository) |
