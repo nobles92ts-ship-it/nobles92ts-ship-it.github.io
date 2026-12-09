@@ -1,0 +1,206 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>로컬 LLM은 어디에 쓰나 — 부리기</title><meta name="description" content="내 PC에서 AI에게 실패 기록을 읽히고, 화면과 숫자는 원본으로 확인합니다. 작은 QA 예제로 시작해 모델 선택, 전송 범위, 실행 결과를 읽는 법까지 다룹니다."><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta property="og:type" content="website"><meta property="og:site_name" content="AI TRY"><meta property="og:title" content="로컬 LLM은 어디에 쓰나 — 부리기"><meta property="og:description" content="내 PC에서 AI에게 실패 기록을 읽히고, 화면과 숫자는 원본으로 확인합니다. 작은 QA 예제로 시작해 모델 선택, 전송 범위, 실행 결과를 읽는 법까지 다룹니다."><meta property="og:url" content="https://aitryed.com/ko/writing/agents/local-llm/"><meta property="og:image" content="https://aitryed.com/og.ko.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AI TRY — AI랑 같이 잡니다."><meta property="og:locale" content="ko_KR"><meta property="og:locale:alternate" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="로컬 LLM은 어디에 쓰나 — 부리기"><meta name="twitter:description" content="내 PC에서 AI에게 실패 기록을 읽히고, 화면과 숫자는 원본으로 확인합니다. 작은 QA 예제로 시작해 모델 선택, 전송 범위, 실행 결과를 읽는 법까지 다룹니다."><meta name="twitter:image" content="https://aitryed.com/og.ko.png"><link rel="canonical" href="https://aitryed.com/ko/writing/agents/local-llm/"><link rel="alternate" type="text/markdown" href="https://aitryed.com/ko/writing/agents/local-llm/index.md"><link rel="describedby" href="https://aitryed.com/ko/llms.txt"><link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap"><link rel="alternate" hreflang="ko" href="https://aitryed.com/ko/writing/agents/local-llm/"><link rel="alternate" hreflang="en" href="https://aitryed.com/en/writing/agents/local-llm/"><link rel="alternate" hreflang="x-default" href="https://aitryed.com/en/writing/agents/local-llm/"><link rel="stylesheet" href="/_astro/Shell.CWw4y6xe.css"></head><body data-lang="ko"><div class="shell" data-depth="2" data-sec="writing" data-cols="4"><nav class="col col-1"><div class="find" hidden><input type="search" id="q" autocomplete="off" spellcheck="false" placeholder="검색" aria-label="검색"><div class="fres" id="fres" role="listbox" aria-label="검색"></div></div><div class="secnav"><a href="/ko/"><span class="n">00</span><span>홈</span></a><a href="/ko/built/" data-sec="built"><span class="n">01</span><span>만든 도구</span></a><a href="/ko/teardowns/" data-sec="teardowns"><span class="n">02</span><span>뜯어본 생각</span></a><a href="/ko/writing/" data-sec="writing" aria-current="page"><span class="n">03</span><span>쓴 글</span></a><a href="/ko/together/" data-sec="together"><span class="n">04</span><span>함께 쓴 글</span></a><a href="/ko/ai-issue/" data-sec="ai-issue"><span class="n">05</span><span>오늘의 AI 소식</span></a></div><div class="foot"><a class="lang" href="/en/writing/agents/local-llm/" hreflang="en">English</a><a class="lang" href="/ja/built/moon-studio/pixling/" hreflang="ja">日本語</a><a class="gh" href="https://github.com/nobles92ts-ship-it" target="_blank" rel="noopener">GitHub ↗</a></div></nav><nav class="col col-2"><div class="col-head">03 쓴 글</div><div class="plist"><a href="/ko/writing/verdicts/"><span class="t"><span>판정</span><span class="kpi">글 5</span></span><span class="s">PASS와 FAIL 사이. 무엇을 증거로 칠지, 기계가 혼자 단정해도 되는 범위는 어디까지인지.</span></a><a href="/ko/writing/measurement/"><span class="t"><span>측정</span><span class="kpi">글 1</span></span><span class="s">어디에 시간이 갔나. 추정과 실측을 갈라 적는 법. 그리고 잰 값을 무엇과 비교할지 정하는 일.</span></a><a href="/ko/writing/agents/" aria-current="page"><span class="t"><span>부리기</span><span class="kpi">글 3</span></span><span class="s">AI에 일을 시키는 쪽 이야기. 루프, 가드, 그리고 자동화하지 않기로 한 것들.</span></a><a href="/ko/writing/choosing/"><span class="t"><span>고르기</span><span class="kpi">글 2</span></span><span class="s">남의 것을 들일지 정하는 자리. 무엇을 근거로 기각하고, 그 기각을 언제 다시 여는가.</span></a><a href="/ko/writing/ai-foldering/"><span class="t"><span>AI 폴더링</span><span class="kpi">질문 4 · 출처 7</span></span><span class="s">AI와 같이 쓰는 폴더는 프로그램이 «주소»로 파일을 찾습니다. 그래서 저는 폴더 모양을 그리지 않고, 새 파일이 어디로 갈지 묻는 질문 넷으로 정리합니다.</span></a><a href="/ko/writing/sync-backup/"><span class="t"><span>동기화와 백업</span><span class="kpi">PC 2 · 층 3</span></span><span class="s">회사 PC와 집 PC는 Syncthing으로 같은 폴더를 실시간으로 맞추고, AWS S3에는 하루 한 번 백업을 올립니다. 동기화는 실수까지 복사하기 때문에 백업이 따로 있어야 합니다.</span></a></div></nav><nav class="col col-s"><div class="col-head">안에 든 것</div><div class="plist"><a href="/ko/writing/agents/silent-success/"><span class="t"><span>에이전트는 실패할 때 조용하다</span><span class="kpi">손실 88.3분</span></span><span class="s">무인으로 굴릴 때 무서운 건 틀린 답이 아니다. 틀린 답은 읽으면 보인다. 무서운 건 종료 코드 0이다.</span></a><a href="/ko/writing/agents/unattended-regression/"><span class="t"><span>무인 회귀는 성능이 아니라 복구 구조가 만든다</span><span class="kpi">밤 하나 300사이클 유지</span></span><span class="s">실기기를 밤새 물려 300 사이클을 무인으로 완주했다. 완주를 만든 것은 빠른 코드가 아니라 끊는 법이었다.</span></a><a href="/ko/writing/agents/local-llm/" aria-current="page"><span class="t"><span>로컬 LLM은 어디에 쓰나</span><span class="kpi">합성 로그로 로컬 실행 확인</span></span><span class="s">내 PC에서 AI에게 실패 기록을 읽히고, 화면과 숫자는 원본으로 확인합니다. 작은 QA 예제로 시작해 모델 선택, 전송 범위, 실행 결과를 읽는 법까지 다룹니다.</span></a></div></nav><main class="col col-3"><article class="doc"><div class="eyebrow"><span>쓴 글</span><span class="st">공개</span></div><h1>로컬 LLM은 어디에 쓰나</h1><p class="sum">내 PC에서 AI에게 실패 기록을 읽히고, 화면과 숫자는 원본으로 확인합니다. 작은 QA 예제로 시작해 모델 선택, 전송 범위, 실행 결과를 읽는 법까지 다룹니다.</p><div class="meta"><span>합성 로그로 로컬 실행 확인</span><a class="src" href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener">llama.cpp 공식 저장소 — github.com/ggml-org/llama.cpp ↗</a><span class="vw" id="vw" hidden></span></div><nav class="onthis" aria-label="이 글의 절"><div class="oh">이 글의 절</div><a href="#먼저-내-책상에서-읽히는-ai">먼저, 내 책상에서 읽히는 AI</a><a href="#어디에-써-봤나">어디에 써 봤나</a><a href="#안에서는-무엇이-어디로-가나">안에서는 무엇이 어디로 가나</a><a href="#명령과-결과를-읽는-법">명령과 결과를 읽는 법</a></nav><div class="prose"><h2 id="먼저-내-책상에서-읽히는-ai">먼저, 내 책상에서 읽히는 AI</h2>
+<p>어제 시험지에 틀린 문제가 하나, 오늘 시험지에는 둘 있습니다. 옆자리 친구에게 두 장을 건네고 “오늘 새로 틀린 문제에 동그라미 쳐 줘”라고 부탁합니다.</p>
+<div class="ex">
+  <div><b>친구에게 건넨 것</b><p>어제 로그인만 실패 · 오늘 로그인과 저장 실패</p></div>
+  <div class="o"><b>돌아온 답</b><p>실패 1건 → 2건 · 새로 실패한 것은 저장</p></div>
+</div>
+<p><strong>로컬 LLM은 그 친구를 내 PC에서 실행하는 방식입니다.</strong> 두 기록을 나란히 놓고 읽어 줄 수 있습니다. 저장이 왜 실패했는지 알려면 오류 기록이나 실제 화면을 더 봐야 합니다.</p>
+<h2 id="어디에-써-봤나">어디에 써 봤나</h2>
+<p>가상 테스트 세 건의 두 실행을 만들어 직접 돌려 봤습니다. 어제 실패는 <code>LOGIN-01</code> 한 건입니다. 오늘은 <code>LOGIN-01</code>과 <code>SAVE-02</code> 두 건입니다. 오류 로그와 스크린샷은 예제에 넣지 않았습니다.</p>
+<p><code>local-llm</code> 실행 결과는 실패가 <strong>1건에서 2건으로 늘었고</strong>, 새 실패는 <code>SAVE-02</code>라고 뽑았습니다. 실패 원인은 주어진 자료로 확인할 수 없다고도 답했습니다. 위 세 항목을 원본과 맞춰 보면, 이 한 번의 예제에서는 실패 건수와 새 케이스 ID를 정확히 찾았고 원인은 단정하지 않았습니다.</p>
+<table>
+<thead>
+<tr>
+<th>맡길 일</th>
+<th>입력</th>
+<th>받아 볼 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>회의 기록 정리</td>
+<td>회의 메모</td>
+<td>결정 사항과 남은 질문</td>
+</tr>
+<tr>
+<td>QA 결과 해석</td>
+<td>두 실행에서 같은 기준으로 집계한 결과</td>
+<td>새로 실패한 항목과 추가로 확인할 자료</td>
+</tr>
+<tr>
+<td>코드 수정안 검토</td>
+<td>변경한 코드와 요구사항</td>
+<td>빠진 조건과 다시 실행할 테스트</td>
+</tr>
+</tbody>
+</table>
+<p>제가 먼저 맡기는 건 <strong>텍스트로 근거가 남는 일</strong>입니다. UI가 제대로 그려졌는지, 게임이 더 빨라졌는지는 프로젝트 실행기로 화면과 시간을 확보한 뒤 판단합니다. 그래야 AI가 짚은 곳을 직접 확인할 수 있습니다.</p>
+<h2 id="안에서는-무엇이-어디로-가나">안에서는 무엇이 어디로 가나</h2>
+<p>실행기가 하는 일은 모델 선택과 답 생성, 두 단계입니다.</p>
+<table>
+<thead>
+<tr>
+<th>실행 조건</th>
+<th>모델을 고르는 방식</th>
+<th>원문과 답변의 처리 위치</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--model auto</code></td>
+<td>Jev에 작업 유형과 난이도를 보내 모델 선택을 요청</td>
+<td>실행을 시작한 PC</td>
+</tr>
+<tr>
+<td><code>--model auto --local-only</code></td>
+<td>Jev 호출을 건너뛰고 PC의 규칙으로 선택</td>
+<td>실행을 시작한 PC</td>
+</tr>
+<tr>
+<td><code>--model mini</code> 또는 <code>--model qwen</code></td>
+<td>모델을 직접 지정</td>
+<td>실행을 시작한 PC</td>
+</tr>
+</tbody>
+</table>
+<p>자동 선택에서 Jev 응답을 받지 못하거나 확신도가 낮으면 로컬 규칙으로 이어갑니다. 직접 확인한 로컬 분류에서는 요약이 <code>mini</code>, 비교가 <code>qwen</code>으로 나왔습니다. 화면 확인이 필요한 입력은 <code>visual-review</code>, 증거가 없다고 지정한 입력은 <code>needs-evidence</code>로 분기했습니다. 이 두 분기에서는 텍스트 추론을 시작하기 전에 멈춥니다.</p>
+<p>원문과 지시를 합친 입력은 PC의 <code>llama.cpp</code> 실행기에 전달합니다. 서버는 같은 PC에서만 접속할 수 있는 주소로 시작하고, 한 번의 추론을 마치면 종료합니다. 현재 설정의 문맥 창은 <strong>4,096토큰</strong>입니다. 질문, 원문, 답변이 그 공간을 함께 쓰므로 긴 로그는 시간대와 작업 기준으로 잘라 넘깁니다. <a href="https://github.com/ggml-org/llama.cpp">llama.cpp 저장소</a></p>
+<h2 id="명령과-결과를-읽는-법">명령과 결과를 읽는 법</h2>
+<p>아래 예제는 실행기가 있는 폴더에서 실행합니다. <code>prompt.txt</code>에 확인할 질문을, <code>sample-log.txt</code>에 두 실행의 기록을 UTF-8로 준비합니다.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="powershell"><code><span class="line"><span style="color:#24292E">python run.py </span><span style="color:#D73A49">--</span><span style="color:#24292E">task interpret </span><span style="color:#D73A49">--</span><span style="color:#24292E">model auto </span><span style="color:#D73A49">--</span><span style="color:#24292E">local</span><span style="color:#D73A49">-</span><span style="color:#24292E">only </span><span style="color:#D73A49">--</span><span style="color:#24292E">prompt</span><span style="color:#D73A49">-</span><span style="color:#24292E">file prompt.txt </span><span style="color:#D73A49">--</span><span style="color:#24292E">source sample</span><span style="color:#D73A49">-</span><span style="color:#24292E">log.txt </span><span style="color:#D73A49">--</span><span style="color:#24292E">output</span><span style="color:#D73A49">-</span><span style="color:#24292E">file result.json</span></span></code></pre>
+<p>이번 합성 예제는 <code>MiniCPM5-15B-A2.5B Q4_K_M</code>에서 실행됐습니다. 결과 JSON의 <code>route.choice</code>는 <code>mini</code>, <code>route.source</code>는 <code>local-rules</code>, <code>finish_reason</code>은 <code>stop</code>이었습니다. 모델 선택만 확인할 때는 <code>--route-only</code>를 붙입니다. <code>finish_reason=length</code>이면 답변이 토큰 한도에서 잘린 상태입니다. 자료를 줄이거나 출력 한도를 확인한 뒤 필요한 부분을 다시 봅니다.</p>
+<p>같은 방식으로 실제 QA 기록을 읽힐 때는 <strong>실패 건수, 케이스 ID, 원본 증거</strong>를 각각 대조합니다. 이번 실행에서 확인한 범위는 작은 합성 로그 한 건과 분기 동작입니다. 현장 로그의 정확도와 처리 시간은 같은 조건의 실제 자료로 따로 재야 합니다.</p>
+</div></article><footer class="pagefoot"><span>© 2026 AI TRY</span><a href="/ko/about/privacy/">개인정보처리방침</a><a href="mailto:moonstudio@aitryed.com">moonstudio@aitryed.com</a><span>aitryed.com</span></footer></main></div><script>(function(){const lang = "ko";
+const fb = "ko";
+const none = "없음";
+
+  // 색인은 첫 타이핑 때 한 번만 받는다 — 안 쓰는 사람에게 받게 하지 않는다
+  const box = document.querySelector('.find');
+  const q = document.getElementById('q');
+  const out = document.getElementById('fres');
+  if (box && q && out) {
+    box.hidden = false;
+    let idx = null, loading = null, active = -1;
+
+    // ⚠ 색인은 **언어마다 한 벌**이다. 합본을 받던 시절엔 한국어 독자가 영문 본문까지 받고
+    //   받자마자 절반을 버렸다(558.7KB → 340.2KB). 파일 이름은 robots.txt 와 함께 움직인다.
+    //   filter 는 남겨 둔다 — 옛 합본이 캐시에 남아 있어도 결과가 섞이지 않는다.
+    //   2026-11-02 부터 **두 쪽**(문서 · 소식+용어사전)이다. 받는 총량은 같고 파일당 크기만 줄었다.
+    const load = () => (loading ??= Promise.all([`/search-index-${fb}.json`, `/search-index-${fb}-feed.json`]
+      .map((u) => fetch(u).then((r) => r.json())))
+      .then((parts) => (idx = parts.flat().filter((x) => x.l === fb))));
+
+    // 부분 문자열로 맞춘다. 한국어는 형태소 분석 없이도 "전조"가 "전조가"에 걸린다.
+    // 제목 > 요약 > 본문 순으로 점수를 준다 — 제목에 있으면 그게 그 페이지의 주제다.
+    const score = (d, terms) => {
+      let s = 0;
+      for (const t of terms) {
+        const T = d.t.toLowerCase(), D = (d.d || '').toLowerCase(), B = d.b.toLowerCase();
+        if (T.includes(t)) s += 12;
+        else if (D.includes(t)) s += 5;
+        else if (B.includes(t)) s += 2;
+        else return 0;              // 한 낱말이라도 없으면 탈락 (AND)
+      }
+      return s;
+    };
+
+    const snip = (d, t) => {
+      const i = d.b.toLowerCase().indexOf(t);
+      if (i < 0) return d.d || '';
+      return (i > 24 ? '…' : '') + d.b.slice(Math.max(0, i - 24), i + 76).trim() + '…';
+    };
+
+    const render = () => {
+      const raw = q.value.trim().toLowerCase();
+      active = -1;
+      if (!raw) { out.innerHTML = ''; out.classList.remove('on'); return; }
+      if (!idx) { load().then(render); return; }
+      const terms = raw.split(/\s+/).filter(Boolean);
+      const hits = idx.map((d) => [score(d, terms), d]).filter(([s]) => s > 0)
+        .sort((a, b) => b[0] - a[0]).slice(0, 10);
+      out.classList.add('on');
+      out.innerHTML = hits.length
+        ? hits.map(([, d]) =>
+            `<a href="${d.u}"><span class="fs">${d.s}</span><span class="ft">${d.t}</span>` +
+            `<span class="fb">${snip(d, terms[0]).replace(/[<>&]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]))}</span></a>`).join('')
+        : `<p class="fnone">${none}</p>`;
+    };
+
+    q.addEventListener('focus', load, { once: true });
+    q.addEventListener('input', render);
+    q.addEventListener('keydown', (e) => {
+      const links = [...out.querySelectorAll('a')];
+      if (e.key === 'Escape') { q.value = ''; render(); q.blur(); return; }
+      if (!links.length) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        active = (active + (e.key === 'ArrowDown' ? 1 : -1) + links.length) % links.length;
+        links.forEach((a, i) => a.classList.toggle('sel', i === active));
+        links[active].scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); links[active].click(); }
+    });
+    // 어느 페이지에서든 / 로 검색창에 간다
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+    });
+    document.addEventListener('click', (e) => {
+      if (!box.contains(e.target)) { out.innerHTML = ''; out.classList.remove('on'); }
+    });
+  }
+})();</script><script>(function(){const ep = "https://aitry-views.vercel.app/api/views";
+const one = "조회 {n}";
+const all = "여기 있는 글이 지금까지 {n}번 열렸습니다.";
+const dl = "지금까지 {n}번 받았습니다";
+
+  (function () {
+    var nodes = document.querySelectorAll('.dl-n');
+    if (!ep || !nodes.length) return;
+    fetch(ep.replace(/views$/, 'downloads'), { mode: 'cors', credentials: 'omit' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || typeof d.total !== 'number') return;
+        var num = d.total.toLocaleString('en-US');
+        var label = dl.replace('{n}', num);
+        for (var i = 0; i < nodes.length; i++) {
+          var shown = Number((nodes[i].textContent || '').replace(/[^0-9]/g, ''));
+          if (!(d.total > shown)) continue;
+          nodes[i].textContent = num;
+          nodes[i].title = label;
+          nodes[i].setAttribute('aria-label', label);
+        }
+      })
+      .catch(function () {});
+  })();
+
+  (function () {
+    var el = document.getElementById('vw');
+    var elAll = document.getElementById('vwall');
+    if (!ep || (!el && !elAll)) return;
+
+    var path = location.pathname;
+    var key = 'vw:' + path;
+    var seen = false;
+    try { seen = sessionStorage.getItem(key) === '1'; } catch (e) { /* 사생활 모드 — 그냥 센다 */ }
+
+    var url = ep + '?p=' + encodeURIComponent(path) + (seen ? '&peek=1' : '');
+    fetch(url, { mode: 'cors', credentials: 'omit' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d) return;
+        try { sessionStorage.setItem(key, '1'); } catch (e) {}
+        var put = function (node, tmpl, n) {
+          if (!node || n === null || n === undefined) return;
+          var num = Number(n).toLocaleString();
+          var label = tmpl.replace('{n}', num);
+          node.textContent = num;
+          node.title = label;
+          node.setAttribute('role', 'img');
+          node.setAttribute('aria-label', label);
+          node.hidden = false;
+        };
+        put(el, one, d.page);
+        put(elAll, all, d.total);
+      })
+      .catch(function () { /* 카운터가 죽은 것뿐이다. 화면은 그대로 둔다. */ });
+  })();
+})();</script></body></html>

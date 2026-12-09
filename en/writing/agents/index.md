@@ -2,7 +2,7 @@
 
 > The other side — loops, guards, and the things I decided not to automate.
 
-- Headline number: 2 posts
+- Headline number: 3 posts
 - Rendered page: https://aitryed.com/en/writing/agents/
 - Other language: https://aitryed.com/ko/writing/agents/index.md
 - Site guide for agents: https://aitryed.com/en/llms.txt
@@ -67,6 +67,7 @@ So what this category cares about isn't making them smarter, it's **making failu
 |---|---|
 | [Agents are quiet when they fail](/en/writing/agents/silent-success/index.md) | What catches a failure that exited with code 0 |
 | [Unattended regression is built by recovery, not speed](/en/writing/agents/unattended-regression/index.md) | How a loop survives when nobody is watching |
+| [Where a local LLM fits](/en/writing/agents/local-llm/index.md) | How to run a small QA log check on your own PC |
 
 ## Not written yet
 

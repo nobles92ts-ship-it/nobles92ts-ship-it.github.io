@@ -5824,4 +5824,16 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://aitryed.com/ko/teardowns/harness/openui/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aitryed.com/en/teardowns/harness/openui/"/>
   </url>
+  <url>
+    <loc>https://aitryed.com/en/writing/agents/local-llm/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aitryed.com/en/writing/agents/local-llm/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aitryed.com/ko/writing/agents/local-llm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aitryed.com/en/writing/agents/local-llm/"/>
+  </url>
+  <url>
+    <loc>https://aitryed.com/ko/writing/agents/local-llm/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aitryed.com/en/writing/agents/local-llm/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aitryed.com/ko/writing/agents/local-llm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aitryed.com/en/writing/agents/local-llm/"/>
+  </url>
 </urlset>

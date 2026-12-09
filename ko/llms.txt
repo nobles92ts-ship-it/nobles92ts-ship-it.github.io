@@ -257,6 +257,7 @@
 - [부리기](https://aitryed.com/ko/writing/agents/index.md): AI에 일을 시키는 쪽 이야기. 루프, 가드, 그리고 자동화하지 않기로 한 것들.
 - [부리기 · 에이전트는 실패할 때 조용하다](https://aitryed.com/ko/writing/agents/silent-success/index.md): 무인으로 굴릴 때 무서운 건 틀린 답이 아니다. 틀린 답은 읽으면 보인다. 무서운 건 종료 코드 0이다.
 - [부리기 · 무인 회귀는 성능이 아니라 복구 구조가 만든다](https://aitryed.com/ko/writing/agents/unattended-regression/index.md): 실기기를 밤새 물려 300 사이클을 무인으로 완주했다. 완주를 만든 것은 빠른 코드가 아니라 끊는 법이었다.
+- [부리기 · 로컬 LLM은 어디에 쓰나](https://aitryed.com/ko/writing/agents/local-llm/index.md): 내 PC에서 AI에게 실패 기록을 읽히고, 화면과 숫자는 원본으로 확인합니다. 작은 QA 예제로 시작해 모델 선택, 전송 범위, 실행 결과를 읽는 법까지 다룹니다.
 - [고르기](https://aitryed.com/ko/writing/choosing/index.md): 남의 것을 들일지 정하는 자리. 무엇을 근거로 기각하고, 그 기각을 언제 다시 여는가.
 - [고르기 · 마흔 번 기각했고, 사유는 대개 대상 밖에 있었다](https://aitryed.com/ko/writing/choosing/adopting/index.md): 남의 도구 마흔 건을 뜯어 실제로 들인 것은 하나다. 그런데 값이 나가는 건 1/40 이라는 비율이 아니라 기각 사유 쪽이었다.
 - [고르기 · 마지막으로 켠 날짜가 없으면 갖고 있는 게 아니다](https://aitryed.com/ko/writing/choosing/already-have-it/index.md): 설치돼 있다는 것은 세 층 중 첫 층일 뿐이다. 세 번의 조사가 같은 두 도구를 지목했고, 세 번 다 그 도구는 안 돌아 있었다.
