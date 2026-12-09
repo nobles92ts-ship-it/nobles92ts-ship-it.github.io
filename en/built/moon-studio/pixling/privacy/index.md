@@ -21,7 +21,7 @@
 | Do you share it? | We never sell or hand it over, except when the law requires it |
 | Where is it kept? | Cloudflare servers (US and elsewhere). Google checks the login |
 | How do I delete it? | In the game: Account Linking › [Leave]. Deleted right away |
-| Questions? | moonstudio@aitryed.com |
+| Questions? | kkaemoon@aitryed.com |
 
 ## The detailed record starts here
 
@@ -70,8 +70,8 @@ If you are under 14, please log in only after getting a parent's or guardian's c
 
 ## 7. Person in charge and contact
 
-- Privacy officer: MOON Studio operations (moonstudio@aitryed.com)
-- Contact: moonstudio@aitryed.com · Instagram DM @munbanggu100w
+- Privacy officer: MOON Studio operations (kkaemoon@aitryed.com)
+- Contact: kkaemoon@aitryed.com · Instagram DM @munbanggu100w
 - Reporting a privacy violation (Korea): Personal Information Infringement Report Center (privacy.kisa.or.kr · 118 in Korea) · Personal Information Dispute Mediation Committee (www.kopico.go.kr · 1833-6972)
 
 ## 8. When this policy changes

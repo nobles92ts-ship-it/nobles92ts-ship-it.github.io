@@ -21,7 +21,7 @@
 | 남에게 주나 | 팔지도 주지도 않습니다. 법이 요구할 때만 예외 |
 | 어디에 두나 | Cloudflare 서버(미국 등). 로그인 확인은 Google |
 | 지우려면 | 게임 › 계정 연결 › [탈퇴]. 바로 지웁니다 |
-| 묻고 싶으면 | moonstudio@aitryed.com |
+| 묻고 싶으면 | kkaemoon@aitryed.com |
 
 ## 여기부터는 자세한 기록입니다
 
@@ -70,8 +70,8 @@
 
 ## 7. 책임자 · 문의
 
-- 개인정보 보호책임자: 문스튜디오 운영 담당(moonstudio@aitryed.com)
-- 문의: moonstudio@aitryed.com · 인스타그램 DM @munbanggu100w
+- 개인정보 보호책임자: 문스튜디오 운영 담당(kkaemoon@aitryed.com)
+- 문의: kkaemoon@aitryed.com · 인스타그램 DM @munbanggu100w
 - 개인정보 침해 신고: 개인정보침해신고센터(privacy.kisa.or.kr · 국번 없이 118) · 개인정보 분쟁조정위원회(www.kopico.go.kr · 1833-6972)
 
 ## 8. 바뀔 때
