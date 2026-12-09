@@ -2,7 +2,7 @@
 
 > AI에 일을 시키는 쪽 이야기. 루프, 가드, 그리고 자동화하지 않기로 한 것들.
 
-- 수치: 글 3
+- 수치: 글 4
 - 사람이 보는 화면: https://aitryed.com/ko/writing/agents/
 - 반대 언어: https://aitryed.com/en/writing/agents/index.md
 - 이 사이트 안내(AI용): https://aitryed.com/ko/llms.txt
@@ -68,6 +68,7 @@ AI를 사람 없이 돌려 두면, 문제가 생길 때 **빨간 오류로 오�
 | [에이전트는 실패할 때 조용하다](/ko/writing/agents/silent-success/index.md) | 종료 코드 0으로 끝난 실패를 무엇이 잡아내나 |
 | [무인 회귀는 성능이 아니라 복구 구조가 만든다](/ko/writing/agents/unattended-regression/index.md) | 사람이 안 볼 때 루프가 어떻게 살아남나 |
 | [로컬 LLM은 어디에 쓰나](/ko/writing/agents/local-llm/index.md) | 가상 QA 로그를 내 PC에서 읽히고 결과를 검증하는 법 |
+| [Qwen4와 Jev가 질문 하나를 처리하는 법](/ko/writing/agents/qwen4-jev/index.md) | 모델 선택부터 가상 QA 결과 검증까지 |
 
 ## 아직 안 쓴 것
 
