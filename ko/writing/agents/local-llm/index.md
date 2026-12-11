@@ -60,3 +60,9 @@ python run.py --task interpret --model auto --local-only --prompt-file prompt.tx
 이번 합성 예제는 `MiniCPM5-15B-A2.5B Q4_K_M`에서 실행됐습니다. 결과 JSON의 `route.choice`는 `mini`, `route.source`는 `local-rules`, `finish_reason`은 `stop`이었습니다. 모델 선택만 확인할 때는 `--route-only`를 붙입니다. `finish_reason=length`이면 답변이 토큰 한도에서 잘린 상태입니다. 자료를 줄이거나 출력 한도를 확인한 뒤 필요한 부분을 다시 봅니다.
 
 같은 방식으로 실제 QA 기록을 읽힐 때는 **실패 건수, 케이스 ID, 원본 증거**를 각각 대조합니다. 이번 실행에서 확인한 범위는 작은 합성 로그 한 건과 분기 동작입니다. 현장 로그의 정확도와 처리 시간은 같은 조건의 실제 자료로 따로 재야 합니다.
+
+## 로컬 실행 장비 참고
+
+내 책상에서 로컬 LLM을 상시 돌려 보려는 분은 통합 메모리 구성이 편한 미니 PC 계열을 많이 봅니다. [쿠팡에서 맥미니 M4 · 미니 PC 검색 보기](https://link.coupang.com/a/jopvCV698K)
+
+> 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.

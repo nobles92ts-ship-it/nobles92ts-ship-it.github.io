@@ -22,6 +22,23 @@ Since October 2026 it can also hand the same cases to an AI, as a bundle of docu
 
 The tool runs fully only when connected to a [second brain](/en/built/second-brain/index.md). The second brain is what finds values the spec leaves out in your own docs; without it, every one of those rows goes to a person as "needs spec confirmation".
 
+## Test cases an AI can run
+
+Start with a game specification and turn it into **test cases an AI can execute**. Each case tells the AI how to interact with the game, what result to expect, and what evidence to save.
+
+Here is how it would check save recovery in Lighthouse Delivery, a fictional PC game.
+
+| Step | Instructions for the AI |
+|---|---|
+| Preconditions | Save 20 coins and one completed delivery in a test slot. |
+| Actions | Quit from the menu, open the same build, and select Continue. |
+| Expected result | The save restores 20 coins and one completed delivery. |
+| Evidence | Capture the screen before exit and after restart. Record both values and the evidence paths. |
+
+<a href="/downloads/qa/indie-game-ai-qa-sample-ko.zip" download>Download eight test cases for AI execution (ZIP, Korean)</a>
+
+Unzip the bundle and give `INDEX.md` to your AI. To run a case, the AI needs the game build and a test environment it can control. [Ask for test cases based on your game specification](mailto:kkaemoon@aitryed.com?subject=AI%20TRY%20AI%20QA%20TC)
+
 ## What the AI is given and what code keeps
 
 Ask an AI to write test cases and it will. Anyone can, and the trouble is that the output differs every time. Today numbering starts at 1, tomorrow at 0. Some days there are six columns, some days seven. Feed the same specification twice and the results differ.
