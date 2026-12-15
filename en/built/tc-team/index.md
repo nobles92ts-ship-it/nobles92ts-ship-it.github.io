@@ -1,6 +1,6 @@
 # tc-team
 
-> Feed it a spec, get test cases. The LLM only writes sentences; deterministic code owns every structure and gate. It can also hand them to an AI as a document bundle.
+> Turn a game spec into test cases with steps to follow and results to check.
 
 - Headline number: S0–S7
 - Rendered page: https://aitryed.com/en/built/tc-team/
