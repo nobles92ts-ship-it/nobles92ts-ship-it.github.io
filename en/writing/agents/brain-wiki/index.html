@@ -1,0 +1,237 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Brain 2.0 first build — subscription fallback and excerpt checks — Running agents</title><meta name="description" content="Inspired by Anthropic's Knowledge Wiki, this first module chains existing Claude and Codex subscriptions with local Ollama — no Managed Agents API — and verifies 243 extracted paragraphs against the source."><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta property="og:type" content="website"><meta property="og:site_name" content="AI TRY"><meta property="og:title" content="Brain 2.0 first build — subscription fallback and excerpt checks — Running agents"><meta property="og:description" content="Inspired by Anthropic's Knowledge Wiki, this first module chains existing Claude and Codex subscriptions with local Ollama — no Managed Agents API — and verifies 243 extracted paragraphs against the source."><meta property="og:url" content="https://aitryed.com/en/writing/agents/brain-wiki/"><meta property="og:image" content="https://aitryed.com/og.en.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AI TRY — I'm in bed with an AI."><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ko_KR"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Brain 2.0 first build — subscription fallback and excerpt checks — Running agents"><meta name="twitter:description" content="Inspired by Anthropic's Knowledge Wiki, this first module chains existing Claude and Codex subscriptions with local Ollama — no Managed Agents API — and verifies 243 extracted paragraphs against the source."><meta name="twitter:image" content="https://aitryed.com/og.en.png"><link rel="canonical" href="https://aitryed.com/en/writing/agents/brain-wiki/"><link rel="alternate" type="text/markdown" href="https://aitryed.com/en/writing/agents/brain-wiki/index.md"><link rel="describedby" href="https://aitryed.com/en/llms.txt"><link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap"><link rel="alternate" hreflang="en" href="https://aitryed.com/en/writing/agents/brain-wiki/"><link rel="alternate" hreflang="ko" href="https://aitryed.com/ko/writing/agents/brain-wiki/"><link rel="alternate" hreflang="x-default" href="https://aitryed.com/en/writing/agents/brain-wiki/"><link rel="stylesheet" href="/_astro/Shell.C7I8nPmT.css"></head><body data-lang="en"><div class="shell" data-depth="2" data-sec="writing" data-cols="4"><nav class="col col-1"><div class="find" hidden><input type="search" id="q" autocomplete="off" spellcheck="false" placeholder="Search" aria-label="Search"><div class="fres" id="fres" role="listbox" aria-label="Search"></div></div><div class="secnav"><a href="/en/"><span class="n">00</span><span>Home</span></a><a href="/en/built/" data-sec="built"><span class="n">01</span><span>My tools</span></a><a href="/en/teardowns/" data-sec="teardowns"><span class="n">02</span><span>What I took apart</span></a><a href="/en/writing/" data-sec="writing" aria-current="page"><span class="n">03</span><span>Things I wrote</span></a><a href="/en/together/" data-sec="together"><span class="n">04</span><span>Written together</span></a><a href="/en/ai-issue/" data-sec="ai-issue"><span class="n">05</span><span>AI news today</span></a></div><div class="foot"><a class="lang" href="/ko/writing/agents/brain-wiki/" hreflang="ko">한국어</a><a class="lang" href="/ja/built/moon-studio/pixling/" hreflang="ja">日本語</a><a class="gh" href="https://github.com/nobles92ts-ship-it" target="_blank" rel="noopener">GitHub ↗</a><a class="gh" href="/en/about/sponsor/">Sponsor</a></div></nav><nav class="col col-2"><div class="col-head">03 Things I wrote</div><div class="plist"><a href="/en/writing/verdicts/"><span class="t"><span>Verdicts</span><span class="kpi">5 posts</span></span><span class="s">The space between PASS and FAIL — what counts as evidence, and how much a machine may decide alone.</span></a><a href="/en/writing/measurement/"><span class="t"><span>Measurement</span><span class="kpi">1 post</span></span><span class="s">Where the time actually went, and how to keep estimates and measurements apart. And the work of deciding what to compare a number against.</span></a><a href="/en/writing/agents/" aria-current="page"><span class="t"><span>Running agents</span><span class="kpi">5 posts</span></span><span class="s">The other side — loops, guards, and the things I decided not to automate.</span></a><a href="/en/writing/choosing/"><span class="t"><span>Choosing</span><span class="kpi">2 posts</span></span><span class="s">Deciding whether to bring someone else&#39;s work in. What counts as grounds for rejection, and when a rejection gets reopened.</span></a><a href="/en/writing/ai-foldering/"><span class="t"><span>AI foldering</span><span class="kpi">4 questions · 7 sources</span></span><span class="s">In folders I share with AI, programs find files by their address. So I don&#39;t design a folder shape — I ask four questions about where each new file should go.</span></a><a href="/en/writing/sync-backup/"><span class="t"><span>Sync and backup</span><span class="kpi">2 PCs · 3 layers</span></span><span class="s">My work PC and home PC keep the same folders in step with Syncthing, and once a day a copy goes up to AWS S3. Sync copies your mistakes too, so the backup has to be a separate thing.</span></a></div></nav><nav class="col col-s"><div class="col-head">Inside</div><div class="plist"><a href="/en/writing/agents/silent-success/"><span class="t"><span>Agents are quiet when they fail</span><span class="kpi">88.3 minutes lost</span></span><span class="s">Running one unattended, the frightening thing isn&#39;t a wrong answer. A wrong answer is visible when you read it. The frightening thing is exit code 0.</span></a><a href="/en/writing/agents/unattended-regression/"><span class="t"><span>Unattended regression is built by recovery, not speed</span><span class="kpi">one night, 300 cycles held</span></span><span class="s">A real device ran 300 cycles overnight with nobody watching. What made it finish was not fast code but knowing how to cut things off.</span></a><a href="/en/writing/agents/local-llm/"><span class="t"><span>Where a local LLM fits</span><span class="kpi">Local run checked on a synthetic log</span></span><span class="s">Ask an AI on your own PC to read a failure log, then check the original evidence. Start with a small QA example and finish with model routing, data boundaries, and how to read the result.</span></a><a href="/en/writing/agents/qwen4-jev/"><span class="t"><span>How Qwen4 and Jev handle one question</span><span class="kpi">Routed a synthetic QA example</span></span><span class="s">Jev picks a model and Qwen4 answers on my PC. Follow a synthetic QA log from model selection through checking the answer against the source.</span></a><a href="/en/writing/agents/brain-wiki/" aria-current="page"><span class="t"><span>Brain 2.0 first build — subscription fallback and excerpt checks</span><span class="kpi">20 docs · 243 excerpts matched</span></span><span class="s">Inspired by Anthropic&#39;s Knowledge Wiki, this first module chains existing Claude and Codex subscriptions with local Ollama — no Managed Agents API — and verifies 243 extracted paragraphs against the source.</span></a></div></nav><main class="col col-3"><article class="doc"><div class="eyebrow"><span>Things I wrote</span><span class="st">public</span></div><h1>Brain 2.0 first build — subscription fallback and excerpt checks</h1><p class="sum">Inspired by Anthropic&#39;s Knowledge Wiki, this first module chains existing Claude and Codex subscriptions with local Ollama — no Managed Agents API — and verifies 243 extracted paragraphs against the source.</p><div class="meta"><span>20 docs · 243 excerpts matched</span><a class="src" href="https://ollama.com/" target="_blank" rel="noopener">Ollama official site — ollama.com ↗</a><span class="vw" id="vw" hidden></span></div><nav class="onthis" aria-label="On this page"><div class="oh">On this page</div><a href="#why-extract-source-paragraphs-instead-of-writing-summaries">Why extract source paragraphs instead of writing summaries</a><a href="#chaining-existing-subscriptions-with-a-local-pc-instead-of-a-new-api">Chaining existing subscriptions with a local PC instead of a new API</a><a href="#what-broke-on-the-first-run--and-how-it-was-fixed">What broke on the first run — and how it was fixed</a><a href="#the-detailed-record-starts-here">The detailed record starts here</a><a href="#1-fallback-routing-and-simulated-quota-test">1. Fallback routing and simulated quota test</a><a href="#2-twenty-document-local-pilot-and-243-excerpt-check">2. Twenty-document local pilot and 243-excerpt check</a><a href="#3-what-is-still-unmeasured-and-undone">3. What is still unmeasured and undone</a></nav><div class="prose"><p><strong>In one line — without opening a new paid API, I chained my existing Claude and Codex CLI subscriptions with a local Ollama model to build the first Brain 2.0 module that extracts real source paragraphs and checks every excerpt against the original document.</strong></p>
+<h2 id="why-extract-source-paragraphs-instead-of-writing-summaries">Why extract source paragraphs instead of writing summaries</h2>
+<p>What appealed to me in Anthropic’s Knowledge Wiki approach is accumulating topic-organized knowledge pieces instead of rereading long sources from scratch every time. The catch is that asking an AI to write fresh summaries always invites plausible-sounding sentences that never existed in the source.</p>
+<p>So the first Brain 2.0 module does not store rewritten summaries. Instead, it asks the model to pick <strong>paragraph numbers from the cleaned source, then cuts and stores the original paragraphs verbatim.</strong> Think of it as highlighting passages in a book and recording page numbers. When you search later, you get exact text that actually lived in the source.</p>
+<figure class="fig">
+<svg style="min-width:0" viewBox="0 0 440 310" role="img" aria-label="Flow from document input through local-only or cloud fallback order Claude, Codex, local Ollama, then paragraph number and count validation, then SHA-256 and source text check">
+  <path d="M220 46V62H105V78M101 73l4 5 4-5M220 62h115v16m-4-5 4 5 4-5M105 138v22h115M335 138v22H220v14m-4-5 4 5 4-5M220 236v22m-4-5 4 5 4-5" fill="none" stroke="#A8482A" stroke-width="1.5"/>
+  <rect class="vn vn-a" x="85" y="6" width="270" height="40" rx="5"/>
+  <rect class="vn vn-a" x="6" y="78" width="198" height="60" rx="5"/>
+  <rect class="vn vn-b" x="236" y="78" width="198" height="60" rx="5"/>
+  <rect class="vn vn-b" x="55" y="174" width="330" height="62" rx="5"/>
+  <rect class="vn vn-a" x="75" y="258" width="290" height="42" rx="5"/>
+  <text style="font-size:15px" class="cap cap-i" text-anchor="middle" x="220" y="31">Document input (local by default)</text>
+  <text style="font-size:15px" class="cap cap-i" text-anchor="middle" x="105" y="102">Local-only path</text>
+  <text style="font-size:14px" class="cap" text-anchor="middle" x="105" y="123">Ollama (gemma4:26b)</text>
+  <text style="font-size:15px" class="cap cap-i" text-anchor="middle" x="335" y="102">Cloud opt-in</text>
+  <text style="font-size:14px" class="cap cap-p" text-anchor="middle" x="335" y="123">Claude → Codex → local</text>
+  <text style="font-size:15px" class="cap cap-i" text-anchor="middle" x="220" y="200">Allowed index &amp; count check</text>
+  <text style="font-size:14px" class="cap" text-anchor="middle" x="220" y="221">Invalid index stops without saving</text>
+  <text style="font-size:15px" class="cap cap-i" text-anchor="middle" x="220" y="284">SHA-256 &amp; source text match</text>
+</svg>
+<figcaption>Existing subscription CLIs and local Ollama run in order on quota errors, without a separate Managed Agents API.</figcaption>
+</figure>
+<h2 id="chaining-existing-subscriptions-with-a-local-pc-instead-of-a-new-api">Chaining existing subscriptions with a local PC instead of a new API</h2>
+<p>Rather than paying for the Managed Agents API, the runner connects <strong>already-signed-in Claude and Codex CLI subscriptions</strong> with <strong>local Ollama</strong>. Local-only execution is the default. Cloud models are only called when a document is explicitly marked safe to send out.</p>
+<p>The fallback rule is strict. Only quota limits or recognized connection errors move to the next provider. Unexpected failures or out-of-range paragraph indices <strong>halt immediately without writing a bad card.</strong></p>
+<h2 id="what-broke-on-the-first-run--and-how-it-was-fixed">What broke on the first run — and how it was fixed</h2>
+<p>Running 20 small video-analysis HTML documents through the local model hit a snag right away: <strong>8 of the 20 failed paragraph-index validation on the first pass.</strong> The model either returned numbers outside the document or exceeded the expected selection bounds, so the guard stopped them from saving.</p>
+<div class="ex">
+  <div><b>First run (unbounded selection)</b><p>12 of 20 passed · 8 stopped at paragraph-index validation</p></div>
+  <div class="o"><b>After constraining allowed indices &amp; count</b><p>12 cached results reused · 8 failed docs reprocessed → 243 excerpts matched the sources</p></div>
+</div>
+<p>After tightening the allowed paragraph-number range and maximum count, only the 8 failed files were re-run while the 12 unchanged files reused their cache. Opening all 20 cached outputs again and checking every excerpt against the source confirmed <strong>243 excerpts matched verbatim.</strong></p>
+<h2 id="the-detailed-record-starts-here">The detailed record starts here</h2>
+<p><strong>Recorded 15 December 2026</strong> · Scope is a single PC. The existing <a href="/en/built/second-brain/">Second Brain</a> index and source files were left untouched; the new local wiki module sits alongside them.</p>
+<h2 id="1-fallback-routing-and-simulated-quota-test">1. Fallback routing and simulated quota test</h2>
+<p>When cloud transmission is opted in, the default order is <code>Claude → Codex → local Ollama (gemma4:26b)</code>. Flags can swap the first two or pin a single provider. The runner does not pre-query remaining token balances; each extraction starts from the top of the priority list.</p>
+<p>To verify provider switching, I ran a synthetic museum document against the real models while <strong>injecting only simulated quota errors.</strong> Every actual extraction response came from the live CLI or local model.</p>
+<table>
+<thead>
+<tr>
+<th>Injected condition</th>
+<th>Model that answered</th>
+<th style="text-align: right">Paragraphs returned</th>
+<th style="text-align: right">Exit code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Simulated quota errors on both Claude and Codex</td>
+<td>Local Gemma (<code>gemma4:26b</code>)</td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td>Simulated quota error on Claude only</td>
+<td>Codex subscription</td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td>No injected errors</td>
+<td>Claude subscription</td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">0</td>
+</tr>
+</tbody>
+</table>
+<p>Sixteen unit tests passed, and combined statement coverage across the core provider and wiki modules reached <strong>90%.</strong></p>
+<h2 id="2-twenty-document-local-pilot-and-243-excerpt-check">2. Twenty-document local pilot and 243-excerpt check</h2>
+<p>Twenty small video-analysis HTML documents were processed in local-only mode. Each excerpt is a whitespace-normalized paragraph from HTML text and tables, numbered against the cleaned document.</p>
+<ol>
+<li><strong>First run</strong>: 12 of 20 succeeded; <strong>8 failed paragraph-index validation</strong> and were rejected before saving.</li>
+<li><strong>Constrained retry</strong>: After restricting the <strong>allowed paragraph numbers and maximum selection count</strong>, the 8 failed documents succeeded on retry while the original 12 reused their cached cards.</li>
+<li><strong>Full re-check</strong>: Re-reading all 20 cached files verified source SHA-256 hashes, paragraph numbers, <strong>243 cleaned excerpts</strong>, and the local processing path with exit code 0.</li>
+</ol>
+<p>If a source file is edited or deleted, its hash no longer matches and stale excerpts drop out of search automatically. Running search with the combined flag returns local wiki hits and legacy Second Brain results in <strong>separate fields</strong> — a test query (<code>Knowledge Wiki</code>) returned 5 wiki excerpts alongside 5 legacy index results without modifying the old index.</p>
+<h2 id="3-what-is-still-unmeasured-and-undone">3. What is still unmeasured and undone</h2>
+<p>The 243-excerpt figure proves only <strong>extraction fidelity against the source</strong> — that the stored paragraphs exist verbatim in the cleaned document. Several bigger questions remain open.</p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Current status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Scope of the 243 matches</strong></td>
+<td>Verified by re-running the same HTML parser for excerpt comparison. <strong>Missed key points, factual accuracy, and search accuracy or speed gains are not measured yet.</strong></td>
+</tr>
+<tr>
+<td><strong>Conditions of the fallback test</strong></td>
+<td>Only quota errors were injected synthetically. <strong>Real quota exhaustion, real network outages, and live <code>llama.cpp</code> runs</strong> have not been tested yet.</td>
+</tr>
+<tr>
+<td><strong>Deployment &amp; tool integration</strong></td>
+<td>Tested on a single PC only. <strong>Work PC deployment, <a href="/en/built/tc-team/">tc-team</a> and <a href="/en/built/loki/">Loki</a> integration, guest permission isolation, and TC evidence cross-checking</strong> are not wired up yet.</td>
+</tr>
+</tbody>
+</table>
+<p>Next comes measuring whether retrieval accuracy and latency actually improve on a shared question set against the legacy index, before rolling out to a second PC or integrating with <code>tc-team</code> and <code>Loki</code>.</p>
+<p><a href="/en/writing/agents/qwen4-jev/">Previous article · How Qwen4 and Jev handle one question</a></p>
+</div><aside class="docfoot" aria-label="Sponsor"><a href="/en/built/moon-studio/">See games made at Moon Studio →</a><a href="/en/about/sponsor/">Sponsor open-source tools &amp; collaborate →</a></aside></article><footer class="pagefoot"><span>© 2026 AI TRY</span><a class="badge" href="/ko/writing/agents/brain-wiki/" hreflang="ko">Machine-assisted translation · Korean original</a><a href="/en/about/privacy/">Privacy</a><a href="/en/about/sponsor/">Sponsor</a><a href="mailto:kkaemoon@aitryed.com">kkaemoon@aitryed.com</a><span>aitryed.com</span></footer></main></div><script>(function(){const lang = "en";
+const fb = "en";
+const none = "nothing found";
+
+  // 색인은 첫 타이핑 때 한 번만 받는다 — 안 쓰는 사람에게 받게 하지 않는다
+  const box = document.querySelector('.find');
+  const q = document.getElementById('q');
+  const out = document.getElementById('fres');
+  if (box && q && out) {
+    box.hidden = false;
+    let idx = null, loading = null, active = -1;
+
+    // ⚠ 색인은 **언어마다 한 벌**이다. 합본을 받던 시절엔 한국어 독자가 영문 본문까지 받고
+    //   받자마자 절반을 버렸다(558.7KB → 340.2KB). 파일 이름은 robots.txt 와 함께 움직인다.
+    //   filter 는 남겨 둔다 — 옛 합본이 캐시에 남아 있어도 결과가 섞이지 않는다.
+    //   2026-11-02 부터 **두 쪽**(문서 · 소식+용어사전)이다. 받는 총량은 같고 파일당 크기만 줄었다.
+    const load = () => (loading ??= Promise.all([`/search-index-${fb}.json`, `/search-index-${fb}-feed.json`]
+      .map((u) => fetch(u).then((r) => r.json())))
+      .then((parts) => (idx = parts.flat().filter((x) => x.l === fb))));
+
+    // 부분 문자열로 맞춘다. 한국어는 형태소 분석 없이도 "전조"가 "전조가"에 걸린다.
+    // 제목 > 요약 > 본문 순으로 점수를 준다 — 제목에 있으면 그게 그 페이지의 주제다.
+    const score = (d, terms) => {
+      let s = 0;
+      for (const t of terms) {
+        const T = d.t.toLowerCase(), D = (d.d || '').toLowerCase(), B = d.b.toLowerCase();
+        if (T.includes(t)) s += 12;
+        else if (D.includes(t)) s += 5;
+        else if (B.includes(t)) s += 2;
+        else return 0;              // 한 낱말이라도 없으면 탈락 (AND)
+      }
+      return s;
+    };
+
+    const snip = (d, t) => {
+      const i = d.b.toLowerCase().indexOf(t);
+      if (i < 0) return d.d || '';
+      return (i > 24 ? '…' : '') + d.b.slice(Math.max(0, i - 24), i + 76).trim() + '…';
+    };
+
+    const render = () => {
+      const raw = q.value.trim().toLowerCase();
+      active = -1;
+      if (!raw) { out.innerHTML = ''; out.classList.remove('on'); return; }
+      if (!idx) { load().then(render); return; }
+      const terms = raw.split(/\s+/).filter(Boolean);
+      const hits = idx.map((d) => [score(d, terms), d]).filter(([s]) => s > 0)
+        .sort((a, b) => b[0] - a[0]).slice(0, 10);
+      out.classList.add('on');
+      out.innerHTML = hits.length
+        ? hits.map(([, d]) =>
+            `<a href="${d.u}"><span class="fs">${d.s}</span><span class="ft">${d.t}</span>` +
+            `<span class="fb">${snip(d, terms[0]).replace(/[<>&]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]))}</span></a>`).join('')
+        : `<p class="fnone">${none}</p>`;
+    };
+
+    q.addEventListener('focus', load, { once: true });
+    q.addEventListener('input', render);
+    q.addEventListener('keydown', (e) => {
+      const links = [...out.querySelectorAll('a')];
+      if (e.key === 'Escape') { q.value = ''; render(); q.blur(); return; }
+      if (!links.length) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        active = (active + (e.key === 'ArrowDown' ? 1 : -1) + links.length) % links.length;
+        links.forEach((a, i) => a.classList.toggle('sel', i === active));
+        links[active].scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); links[active].click(); }
+    });
+    // 어느 페이지에서든 / 로 검색창에 간다
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+    });
+    document.addEventListener('click', (e) => {
+      if (!box.contains(e.target)) { out.innerHTML = ''; out.classList.remove('on'); }
+    });
+  }
+})();</script><script>(function(){const ep = "https://aitry-views.vercel.app/api/views";
+const one = "{n} views";
+const all = "Pages here have been opened {n} times.";
+const dl = "Downloaded {n} times so far";
+
+  (function () {
+    var nodes = document.querySelectorAll('.dl-n');
+    if (!ep || !nodes.length) return;
+    fetch(ep.replace(/views$/, 'downloads'), { mode: 'cors', credentials: 'omit' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || typeof d.total !== 'number') return;
+        var num = d.total.toLocaleString('en-US');
+        var label = dl.replace('{n}', num);
+        for (var i = 0; i < nodes.length; i++) {
+          var shown = Number((nodes[i].textContent || '').replace(/[^0-9]/g, ''));
+          if (!(d.total > shown)) continue;
+          nodes[i].textContent = num;
+          nodes[i].title = label;
+          nodes[i].setAttribute('aria-label', label);
+        }
+      })
+      .catch(function () {});
+  })();
+
+  (function () {
+    var el = document.getElementById('vw');
+    var elAll = document.getElementById('vwall');
+    if (!ep || (!el && !elAll)) return;
+
+    var path = location.pathname;
+    var key = 'vw:' + path;
+    var seen = false;
+    try { seen = sessionStorage.getItem(key) === '1'; } catch (e) { /* 사생활 모드 — 그냥 센다 */ }
+
+    var url = ep + '?p=' + encodeURIComponent(path) + (seen ? '&peek=1' : '');
+    fetch(url, { mode: 'cors', credentials: 'omit' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d) return;
+        try { sessionStorage.setItem(key, '1'); } catch (e) {}
+        var put = function (node, tmpl, n) {
+          if (!node || n === null || n === undefined) return;
+          var num = Number(n).toLocaleString();
+          var label = tmpl.replace('{n}', num);
+          node.textContent = num;
+          node.title = label;
+          node.setAttribute('role', 'img');
+          node.setAttribute('aria-label', label);
+          node.hidden = false;
+        };
+        put(el, one, d.page);
+        put(elAll, all, d.total);
+      })
+      .catch(function () { /* 카운터가 죽은 것뿐이다. 화면은 그대로 둔다. */ });
+  })();
+})();</script></body></html>

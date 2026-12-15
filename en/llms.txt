@@ -1,6 +1,6 @@
 # AI TRY — English
 
-> A personal site by Moon Hyeonggeun, a QA engineer of twelve years who does not write the code — the AI does — and spends his time finding where it breaks. It holds tools he built and runs daily, teardowns of other people's repos and services, 246 written pages in all, and a machine-collected AI news feed.
+> A personal site by Moon Hyeonggeun, a QA engineer of twelve years who does not write the code — the AI does — and spends his time finding where it breaks. It holds tools he built and runs daily, teardowns of other people's repos and services, 247 written pages in all, and a machine-collected AI news feed.
 
 Before reading the list —
 
@@ -263,6 +263,7 @@ Ep.101 · Path Through the Storm](https://aitryed.com/en/built/moon-studio/pixli
 - [Running agents · Unattended regression is built by recovery, not speed](https://aitryed.com/en/writing/agents/unattended-regression/index.md): A real device ran 300 cycles overnight with nobody watching. What made it finish was not fast code but knowing how to cut things off.
 - [Running agents · Where a local LLM fits](https://aitryed.com/en/writing/agents/local-llm/index.md): Ask an AI on your own PC to read a failure log, then check the original evidence. Start with a small QA example and finish with model routing, data boundaries, and how to read the result.
 - [Running agents · How Qwen4 and Jev handle one question](https://aitryed.com/en/writing/agents/qwen4-jev/index.md): Jev picks a model and Qwen4 answers on my PC. Follow a synthetic QA log from model selection through checking the answer against the source.
+- [Running agents · Brain 2.0 first build — subscription fallback and excerpt checks](https://aitryed.com/en/writing/agents/brain-wiki/index.md): Inspired by Anthropic's Knowledge Wiki, this first module chains existing Claude and Codex subscriptions with local Ollama — no Managed Agents API — and verifies 243 extracted paragraphs against the source.
 - [Choosing](https://aitryed.com/en/writing/choosing/index.md): Deciding whether to bring someone else's work in. What counts as grounds for rejection, and when a rejection gets reopened.
 - [Choosing · Forty rejections, and the reason was rarely the tool](https://aitryed.com/en/writing/choosing/adopting/index.md): I took apart forty tools other people built and installed exactly one. What pays is not the 1-in-40 ratio — it is the reasons for the other thirty-nine.
 - [Choosing · You don't have it if it has never run](https://aitryed.com/en/writing/choosing/already-have-it/index.md): Being installed is only the first of three layers. Three investigations pointed at the same two tools, and all three times those tools had never run.

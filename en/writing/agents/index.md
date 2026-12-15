@@ -2,7 +2,7 @@
 
 > The other side — loops, guards, and the things I decided not to automate.
 
-- Headline number: 4 posts
+- Headline number: 5 posts
 - Rendered page: https://aitryed.com/en/writing/agents/
 - Other language: https://aitryed.com/ko/writing/agents/index.md
 - Site guide for agents: https://aitryed.com/en/llms.txt
@@ -69,6 +69,7 @@ So what this category cares about isn't making them smarter, it's **making failu
 | [Unattended regression is built by recovery, not speed](/en/writing/agents/unattended-regression/index.md) | How a loop survives when nobody is watching |
 | [Where a local LLM fits](/en/writing/agents/local-llm/index.md) | How to run a small QA log check on your own PC |
 | [How Qwen4 and Jev handle one question](/en/writing/agents/qwen4-jev/index.md) | From model selection to checking a synthetic QA answer |
+| [Brain 2.0 first build — subscription fallback and excerpt checks](/en/writing/agents/brain-wiki/index.md) | Subscription fallback without Managed Agents API and 243-excerpt verification |
 
 ## Not written yet
 
