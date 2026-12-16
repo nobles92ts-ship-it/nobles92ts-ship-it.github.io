@@ -4797,6 +4797,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aitryed.com/en/built/self-evolution/tempo/"/>
   </url>
   <url>
+    <loc>https://aitryed.com/en/built/session-deck/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aitryed.com/en/built/session-deck/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aitryed.com/ko/built/session-deck/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aitryed.com/en/built/session-deck/"/>
+  </url>
+  <url>
+    <loc>https://aitryed.com/ko/built/session-deck/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aitryed.com/en/built/session-deck/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aitryed.com/ko/built/session-deck/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aitryed.com/en/built/session-deck/"/>
+  </url>
+  <url>
     <loc>https://aitryed.com/en/built/tc-team/</loc>
     <lastmod>2026-11-09T09:56:27+09:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://aitryed.com/en/built/tc-team/"/>
