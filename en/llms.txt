@@ -34,9 +34,9 @@ Before reading the list —
 - [tc-team · S5 · Apply](https://aitryed.com/en/built/tc-team/s5/index.md): Applies the fix plan and clears four gates. This is the stage where rejection is correct behaviour.
 - [tc-team · S6 · Writing the sheet](https://aitryed.com/en/built/tc-team/s6/index.md): The finished case body goes into the live sheet once and is read back afterwards. The "is this tab ours?" check still has one unfixed hole.
 - [tc-team · S7 · Finalize](https://aitryed.com/en/built/tc-team/s7/index.md): The rule document owns the procedure and the runner reads it at execution time. This stage does not stop on failure.
-- [Loki](https://aitryed.com/en/built/loki/index.md): Chat with your own PC. A local Slack agent running on your Claude Code subscription — no API key.
+- [Loki](https://aitryed.com/en/built/loki/index.md): Loki searches documents on my PC from Slack. Link reading is optional. Odin is my separate home installation.
 - [Loki · Architecture](https://aitryed.com/en/built/loki/architecture/index.md): Message it on Slack and my PC does the work and replies. The five stops a message passes through, and why both ends can be swapped.
-- [Loki · Commands](https://aitryed.com/en/built/loki/commands/index.md): How much you can ask for through a chat box — and the two that changed how it feels.
+- [Loki · Commands](https://aitryed.com/en/built/loki/commands/index.md): How to interpret partial results, which links Loki can read, and what commands you can use in chat.
 - [Loki · Permissions and guards](https://aitryed.com/en/built/loki/permissions/index.md): Opening an agent with shell access on your own PC to other people. And stopping is a feature.
 - [Loki · Silent failures](https://aitryed.com/en/built/loki/silent-failures/index.md): Almost every bug this project produced returned success and did nothing.
 - [QA widget](https://aitryed.com/en/built/qa-widget/index.md): A small panel pinned to the corner of the screen. KPIs and progress, with the report one click away.

@@ -1,15 +1,25 @@
 # Commands
 
-> How much you can ask for through a chat box — and the two that changed how it feels.
+> How to interpret partial results, which links Loki can read, and what commands you can use in chat.
 
-- Headline number: 11 of them
+- Headline number: v1.13.0
 - Rendered page: https://aitryed.com/en/built/loki/commands/
 - Other language: https://aitryed.com/ko/built/loki/commands/index.md
 - Site guide for agents: https://aitryed.com/en/llms.txt
 
 ---
 
-**How much you can ask for through a chat box. Eleven capabilities, and two of them changed how the thing feels to use.**
+## Do eight lines mean eight results?
+
+Suppose a search shows eight of 25 matching lines. One of those eight mentions a cancellation. How many cancellations are in the file? The sample can’t tell you. Loki flags partial results and caches the file’s text for reuse while its size and modification time stay the same.
+
+With local semantic search enabled in [Loki v1.13.0](https://github.com/nobles92ts-ship-it/loki-agent/releases/tag/v1.13.0), a search for “cancellation terms” might also suggest a title like “Withdrawing a reservation.” Loki combines those candidates with keyword matches and reads only files on the allowlist. If semantic search times out, keyword search still works.
+
+## Whose links can Loki read?
+
+The optional Slack reader looks for links the owner pasted in **their current message**. It skips links from other people and earlier messages in the thread. Each installation needs its own reader configured.
+
+In sealed mode, the model gets the document text. The reader keeps the access token and the model gets no tools to open links itself. Loki also updated its launch options for the latest Codex CLI while keeping the read-only sandbox.
 
 ## What it can do
 
@@ -79,7 +89,7 @@ That matters because **records are hard to delete later.** *Keep everything now 
 | What | Command | What it does |
 |---|---|---|
 | Conversation | — | DMs carry over; threads are separate from each other. A channel top-level message gets no session |
-| Long jobs | `!jobs` `!cancel` `!stop` | Two at once, same thread in order. A pipeline running for hours streams progress into the thread |
+| Long jobs | `!jobs` `!cancel` `!stop` | Two at once by default, same thread in order. A pipeline running for hours streams progress into the thread |
 | Scheduling | `!schedule` | Daily, weekly, or once. After a reboot, recurring rolls forward and one-shots fire immediately |
 | Goals · nudges | `!goal` `!nudge` | Stale goals (72h), three consecutive failures for the same reason, chosen brain unreachable |
 | Swap the brain | `!provider` | Spawns a CLI that's already logged in on this PC |
