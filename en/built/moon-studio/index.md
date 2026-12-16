@@ -27,3 +27,7 @@ Work starts in Dev and moves to a pinned Stg milestone for feature checks. The a
 ## Use it on your game
 
 Install Git and Python and run the repository's first-card example. It walks through dispatch, submission, a separate verification contract and evidence checks in a temporary project. Copy the board and card templates into your own project and start with one feature. [English setup guide](https://github.com/nobles92ts-ship-it/KKAEMOON-STUDIO/blob/main/README.en.md)
+
+## Pixling case study
+
+[See Pixling’s workflow and the studio system review](/en/built/moon-studio/system-review/index.md)

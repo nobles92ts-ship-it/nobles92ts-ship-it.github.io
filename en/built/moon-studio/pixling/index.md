@@ -157,7 +157,9 @@
 
 ## The detailed record starts here
 
-## Production now uses a v3 director, owners, and verifier
+See the current workflow in [Pixling at a glance and the studio system review](/en/built/moon-studio/system-review/index.md).
+
+## Early director, owner, and verifier workflow
 
 This describes the operating records checked on 2026-10-19. A main director manages the board and cards for the game. Each feature owner handles the scoped design details, code, data, and headless tests. A different agent verifies the integrated build. Claude or Codex can take over the director role.
 

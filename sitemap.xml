@@ -4433,6 +4433,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aitryed.com/en/built/moon-studio/pixling/story-99/"/>
   </url>
   <url>
+    <loc>https://aitryed.com/en/built/moon-studio/system-review/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aitryed.com/en/built/moon-studio/system-review/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aitryed.com/ko/built/moon-studio/system-review/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aitryed.com/en/built/moon-studio/system-review/"/>
+  </url>
+  <url>
+    <loc>https://aitryed.com/ko/built/moon-studio/system-review/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aitryed.com/en/built/moon-studio/system-review/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aitryed.com/ko/built/moon-studio/system-review/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aitryed.com/en/built/moon-studio/system-review/"/>
+  </url>
+  <url>
     <loc>https://aitryed.com/en/built/moon-studio/wuxia/</loc>
     <lastmod>2026-10-19T15:04:38+09:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://aitryed.com/en/built/moon-studio/wuxia/"/>

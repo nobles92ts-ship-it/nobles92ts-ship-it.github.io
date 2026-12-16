@@ -27,3 +27,7 @@ Dev에서 개발하고 Stg에서 고정한 판을 기능별로 검증합니다. 
 ## 내 게임에 적용하기
 
 Git과 Python을 준비하고 저장소의 첫 카드 예제를 실행합니다. 예제는 임시 프로젝트에서 배정부터 제출, 검증 계약, 증거 대조까지 진행합니다. 그다음 자기 게임에 보드와 카드 양식을 복사하고 기능 하나로 시작하면 됩니다. [운영 매뉴얼](https://github.com/nobles92ts-ship-it/KKAEMOON-STUDIO/blob/main/OPERATIONS.md)
+
+## 깨알 운영 사례
+
+[깨알 운영 흐름과 시스템 점검 보기](/ko/built/moon-studio/system-review/index.md)
