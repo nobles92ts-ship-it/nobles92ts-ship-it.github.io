@@ -11,7 +11,7 @@
 
 깨알(Pixling)은 AI가 기능을 제작하고 사람이 게임을 직접 확인하는 과정을 보여주는 공개 사례입니다. 12월 14일 스튜디오 시스템 점검에서 실제 제출물·작업 장부·플레이 증거를 대조해, 누락된 검증과 바뀐 제출물을 다음 단계 전에 발견하도록 보완했습니다.
 
-[깨알 게임 소개](/ko/built/moon-studio/pixling/index.md) · [GitHub 문서](https://github.com/nobles92ts-ship-it/KKAEMOON-STUDIO/blob/main/docs/studio-review.ko.md)
+[깨알 게임 소개](/ko/built/moon-studio/pixling/index.md) · [GitHub 문서(영문)](https://github.com/nobles92ts-ship-it/KKAEMOON-STUDIO/blob/main/docs/studio-review.en.md)
 
 [전체 개발·QA·배포 흐름 바로 보기](#전체-cicd-개발에서-공개까지)
 
@@ -115,4 +115,4 @@ CI(지속적 통합)는 변경을 자주 합치고 시험하는 부분입니다.
 
 ## 내 프로젝트에서 적용하기
 
-공개판은 공용 카드·예약·증거·회귀 절차를 재현할 수 있는 도구와 예제를 제공합니다. 보드와 카드 양식을 복사하고, 첫 카드에 관찰 가능한 합격 조건 하나를 적어 보세요. [운영 매뉴얼](https://github.com/nobles92ts-ship-it/KKAEMOON-STUDIO/blob/main/OPERATIONS.md) · [첫 카드 시작하기](https://github.com/nobles92ts-ship-it/KKAEMOON-STUDIO/blob/main/README.md) · [깨알 공개 릴리스](https://github.com/nobles92ts-ship-it/pixling-download/releases)
+공개판은 공용 카드·예약·증거·회귀 절차를 재현할 수 있는 도구와 예제를 제공합니다. 보드와 카드 양식을 복사하고, 첫 카드에 관찰 가능한 합격 조건 하나를 적어 보세요. [운영 매뉴얼(영문)](https://github.com/nobles92ts-ship-it/KKAEMOON-STUDIO/blob/main/OPERATIONS.md) · [첫 카드 시작하기(영문)](https://github.com/nobles92ts-ship-it/KKAEMOON-STUDIO/blob/main/README.md) · [깨알 공개 릴리스](https://github.com/nobles92ts-ship-it/pixling-download/releases)

@@ -115,4 +115,4 @@ The public repository supplies local tools, templates, and an example for practi
 
 ## Try it on your project
 
-The public kit ships the card, dispatch, evidence, and regression workflow with runnable tools and an example. Copy the board and card templates and start with one criterion you can observe in your game. [Operations manual](https://github.com/nobles92ts-ship-it/KKAEMOON-STUDIO/blob/main/OPERATIONS.md) · [First-card guide](https://github.com/nobles92ts-ship-it/KKAEMOON-STUDIO/blob/main/README.en.md) · [Pixling public releases](https://github.com/nobles92ts-ship-it/pixling-download/releases)
+The public kit ships the card, dispatch, evidence, and regression workflow with runnable tools and an example. Copy the board and card templates and start with one criterion you can observe in your game. [Operations manual](https://github.com/nobles92ts-ship-it/KKAEMOON-STUDIO/blob/main/OPERATIONS.md) · [First-card guide](https://github.com/nobles92ts-ship-it/KKAEMOON-STUDIO) · [Pixling public releases](https://github.com/nobles92ts-ship-it/pixling-download/releases)

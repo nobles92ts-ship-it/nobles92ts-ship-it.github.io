@@ -141,7 +141,7 @@ The figure below shows the same flow split by role. Each column is a role, and t
 
 <p><a href="/images/kkaemoon-studio/studio-system-en.png" aria-label="Open the role-by-role system figure at full size"><img src="/images/kkaemoon-studio/studio-system-en.png" width="1160" height="1462" style="display:block;max-width:100%;height:auto" alt="The user describes a request. The Claude director logs it and designs a work card. Codex build owners build in parallel and return result cards. The director checks submission hashes and integrates, and the verifier checks independently. Passing work is merged to main, the build and binary are verified, and the director reports. After the user approves a release, the release is verified, and post-release reports go through defect tracking to become regression tests for the next batch. Shared tools handle reservations, hash checks and the quality log."></a></p>
 
-[See the same figures and the operating guide on GitHub](https://github.com/nobles92ts-ship-it/KKAEMOON-STUDIO/blob/main/README.en.md#the-system-at-a-glance)
+[See the same figures and the operating guide on GitHub](https://github.com/nobles92ts-ship-it/KKAEMOON-STUDIO#the-system-at-a-glance)
 
 ## How evidence feeds the next card
 
@@ -153,7 +153,7 @@ Work starts in Dev and moves to a pinned Stg milestone for feature checks. The a
 
 ## Use it on your game
 
-Install Git and Python and run the repository's first-card example. It walks through dispatch, submission, a separate verification contract and evidence checks in a temporary project. Copy the board and card templates into your own project and start with one feature. [English setup guide](https://github.com/nobles92ts-ship-it/KKAEMOON-STUDIO/blob/main/README.en.md)
+Install Git and Python and run the repository's first-card example. It walks through dispatch, submission, a separate verification contract and evidence checks in a temporary project. Copy the board and card templates into your own project and start with one feature. [English setup guide](https://github.com/nobles92ts-ship-it/KKAEMOON-STUDIO)
 
 ## Pixling case study
 

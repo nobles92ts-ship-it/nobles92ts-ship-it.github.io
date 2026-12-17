@@ -134,7 +134,7 @@
 
 **긴급 수정.** Live 제보 접수(디렉터) → Mirror 재현(검증관) → Trunk 수정(Codex 오너) → Mirror 재검증(검증관) → 재검증 통과·사용자 승인 → Live 배포(디렉터) 순서입니다. 재검증이 실패하면 Trunk 수정으로 돌아가고, Live에서는 직접 고치지 않습니다.
 
-[GitHub에서 단계별 설명 보기](https://github.com/nobles92ts-ship-it/KKAEMOON-STUDIO/blob/main/docs/pipeline-steps.ko.md)
+[GitHub에서 단계별 설명 보기(영문)](https://github.com/nobles92ts-ship-it/KKAEMOON-STUDIO/blob/main/docs/pipeline-steps.en.md)
 
 ## 브랜치와 출시판 관리
 
@@ -156,7 +156,7 @@
 
 <p><a href="/images/kkaemoon-studio/studio-system-ko.png" aria-label="담당별 시스템 흐름 도식 크게 보기"><img src="/images/kkaemoon-studio/studio-system-ko.png" width="1160" height="1462" style="display:block;max-width:100%;height:auto" alt="사용자가 요청을 말하면 Claude 디렉터가 요청을 등록하고 작업 카드를 설계합니다. Codex 제작 오너가 병렬로 만들어 결과 카드를 내면, 디렉터가 제출 해시를 대조해 통합하고 검증관이 독립 검증합니다. 통과하면 main에 반영하고 빌드와 실행 파일을 검증한 뒤 결과를 보고합니다. 사용자가 배포를 승인하면 배포본을 확인하고, 공개 뒤 제보는 결함 추적을 거쳐 다음 묶음의 회귀 시험이 됩니다. 공용 도구는 작업 예약, 해시 대조, 품질 기록을 맡습니다."></a></p>
 
-[GitHub에서 같은 도식과 운영 매뉴얼 보기](https://github.com/nobles92ts-ship-it/KKAEMOON-STUDIO#시스템-한눈에-보기)
+[GitHub에서 같은 도식과 운영 매뉴얼 보기(영문)](https://github.com/nobles92ts-ship-it/KKAEMOON-STUDIO#the-system-at-a-glance)
 
 ## 증거를 다음 작업에 씁니다
 
@@ -164,4 +164,4 @@
 
 ## 내 게임에 적용하기
 
-Git과 Python을 준비하고 저장소의 첫 카드 예제를 실행합니다. 예제는 임시 프로젝트에서 배정부터 제출, 검증 계약, 증거 대조까지 진행합니다. 그다음 자기 게임에 보드와 카드 양식을 복사하고 기능 하나로 시작하면 됩니다. [운영 매뉴얼](https://github.com/nobles92ts-ship-it/KKAEMOON-STUDIO/blob/main/OPERATIONS.md)
+Git과 Python을 준비하고 저장소의 첫 카드 예제를 실행합니다. 예제는 임시 프로젝트에서 배정부터 제출, 검증 계약, 증거 대조까지 진행합니다. 그다음 자기 게임에 보드와 카드 양식을 복사하고 기능 하나로 시작하면 됩니다. [운영 매뉴얼(영문)](https://github.com/nobles92ts-ship-it/KKAEMOON-STUDIO/blob/main/OPERATIONS.md)

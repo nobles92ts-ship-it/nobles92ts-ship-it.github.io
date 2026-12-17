@@ -26,7 +26,7 @@ Devで制作し、Stgで固定した版を検証します。実際のビルド�
 
 ## 自分のゲームで始める
 
-GitとPythonを用意し、リポジトリのサンプルを実行します。一時プロジェクトで担当の予約、提出、検証契約、証拠の照合まで試せます。そのあとボードとカードを自分のゲームにコピーし、小さな機能から始めます。 [英語の導入ガイド](https://github.com/nobles92ts-ship-it/KKAEMOON-STUDIO/blob/main/README.en.md)
+GitとPythonを用意し、リポジトリのサンプルを実行します。一時プロジェクトで担当の予約、提出、検証契約、証拠の照合まで試せます。そのあとボードとカードを自分のゲームにコピーし、小さな機能から始めます。 [英語の導入ガイド](https://github.com/nobles92ts-ship-it/KKAEMOON-STUDIO)
 
 ## Pixlingの制作事例
 
