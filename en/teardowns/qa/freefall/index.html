@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Freefall teardown · How far does it get on Windows? — QA automation</title><meta name="description" content="Freefall is an MIT-licensed desktop agent that reads the screen and plans clicks. I followed its capture, model and input paths on GitHub, then tested whether a local model could find a game settings button on Windows."><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta property="og:type" content="website"><meta property="og:site_name" content="AI TRY"><meta property="og:title" content="Freefall teardown · How far does it get on Windows? — QA automation"><meta property="og:description" content="Freefall is an MIT-licensed desktop agent that reads the screen and plans clicks. I followed its capture, model and input paths on GitHub, then tested whether a local model could find a game settings button on Windows."><meta property="og:url" content="https://aitryed.com/en/teardowns/qa/freefall/"><meta property="og:image" content="https://aitryed.com/og.en.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AI TRY — I'm in bed with an AI."><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ko_KR"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Freefall teardown · How far does it get on Windows? — QA automation"><meta name="twitter:description" content="Freefall is an MIT-licensed desktop agent that reads the screen and plans clicks. I followed its capture, model and input paths on GitHub, then tested whether a local model could find a game settings button on Windows."><meta name="twitter:image" content="https://aitryed.com/og.en.png"><link rel="canonical" href="https://aitryed.com/en/teardowns/qa/freefall/"><link rel="alternate" type="text/markdown" href="https://aitryed.com/en/teardowns/qa/freefall/index.md"><link rel="describedby" href="https://aitryed.com/en/llms.txt"><link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap"><link rel="alternate" hreflang="en" href="https://aitryed.com/en/teardowns/qa/freefall/"><link rel="alternate" hreflang="ko" href="https://aitryed.com/ko/teardowns/qa/freefall/"><link rel="alternate" hreflang="x-default" href="https://aitryed.com/en/teardowns/qa/freefall/"><link rel="stylesheet" href="/_astro/Shell.C4B3k1br.css"></head><body data-lang="en"><div class="shell" data-depth="2" data-sec="teardowns" data-cols="4"><div class="mobile-bar"><a href="/en/" aria-label="AI TRY · Home">AI TRY</a><button type="button" aria-controls="site-menu" aria-expanded="false"><span>Menu</span><span>Close</span></button></div><div id="site-menu" data-search-lang="en" data-search-none="nothing found"><nav class="col col-1"><div class="find" hidden><input type="search" id="q" autocomplete="off" spellcheck="false" placeholder="Search" aria-label="Search"><div class="fres" id="fres" role="listbox" aria-label="Search"></div></div><div class="secnav"><a href="/en/"><span class="n">00</span><span>Home</span></a><a href="/en/built/" data-sec="built"><span class="n">01</span><span>My tools</span></a><a href="/en/teardowns/" data-sec="teardowns" aria-current="page"><span class="n">02</span><span>What I took apart</span></a><a href="/en/writing/" data-sec="writing"><span class="n">03</span><span>Things I wrote</span></a><a href="/en/together/" data-sec="together"><span class="n">04</span><span>Written together</span></a><a href="/en/ai-issue/" data-sec="ai-issue"><span class="n">05</span><span>AI news today</span></a></div><div class="foot"><a class="lang" href="/ko/teardowns/qa/freefall/" hreflang="ko">한국어</a><a class="lang" href="/ja/built/moon-studio/pixling/" hreflang="ja">日本語</a><a class="gh" href="https://github.com/nobles92ts-ship-it" target="_blank" rel="noopener">GitHub ↗</a><a class="gh" href="/en/about/sponsor/">Sponsor</a></div></nav><nav class="col col-2" data-menu-label="02 What I took apart"><div class="col-head">02 What I took apart</div><div class="plist"><a href="/en/teardowns/harness/"><span class="t"><span>Agent harnesses</span><span class="kpi">24 pieces · individual verdicts</span></span><span class="s">What to run an agent on top of. Twenty-three analyses with individual adoption decisions; the old twenty-one-piece adoption tally remains a historical record.</span></a><a href="/en/teardowns/memory/"><span class="t"><span>Context and memory</span><span class="kpi">11 written · 0 code</span></span><span class="s">What goes up to the model and what stays outside. Across all eleven, not one line of code crossed over — only rules did.</span></a><a href="/en/teardowns/qa/" aria-current="page"><span class="t"><span>QA automation</span><span class="kpi">13 pieces · prior 4.5 / 7</span></span><span class="s">Thirteen investigations into automation, cause-analysis, desktop- and phone-control tools, one formal-verification study, an essay on judgment models and a Windows settings tool. The earlier adoption ledger stays separate from the REA static probes and the experiment borrowed from formal verification.</span></a><a href="/en/teardowns/games/"><span class="t"><span>Making games</span><span class="kpi">7 pieces · 0 code</span></span><span class="s">Seven investigations into games and their tools. Code adoption, executed checks, and proposed integrations are recorded separately.</span></a></div></nav><nav class="col col-s" data-menu-label="QA automation"><div class="col-head">Subjects</div><div class="plist"><a href="/en/teardowns/qa/toss-nebula/"><span class="t"><span>Toss Nebula device farm</span><span class="kpi">0 techniques taken</span></span><span class="s">Nothing transferred. What it gave me instead was a ruler — and held against my own code, it found a crack.</span></a><a href="/en/teardowns/qa/asleep-qa/"><span class="t"><span>Asleep&#39;s QA automation</span><span class="kpi">1 of 11</span></span><span class="s">Ten of the eleven decisions I had already arrived at. The value wasn&#39;t transfer — it was independent confirmation.</span></a><a href="/en/teardowns/qa/autoplay-test-tool/"><span class="t"><span>An autoplay test tool</span><span class="kpi">2 of 4 techniques</span></span><span class="s">A bot that walks the map measuring performance. Catching &quot;stuck&quot; as a contradiction in the data beats what I had — so both the contradiction check and the two-clocks confirmation went into my bot (2026-09-28).</span></a><a href="/en/teardowns/qa/qa-infrastructure/"><span class="t"><span>A talk on QA infrastructure</span><span class="kpi">0 captions · slides only</span></span><span class="s">There were no captions, so I reconstructed it from slides alone. Even carrying that gap, one thing survived — and it wasn&#39;t about tools, it was about the definition of evidence.</span></a><a href="/en/teardowns/qa/watermarks-remover/"><span class="t"><span>watermarks-remover</span><span class="kpi">4 takeaways → 1.5</span></span><span class="s">I opened a tool that erases AI fingerprints in order to audit my own publish gate. Then the metric built to catch AI caught something I had written by hand. So it went in only narrowed to long-form (2026-09-29).</span></a><a href="/en/teardowns/qa/clumsy/"><span class="t"><span>clumsy</span><span class="kpi">2.5 kept · 0 runs</span></span><span class="s">A free Windows tool that makes your own internet connection worse on purpose. I opened it to test how a PC game copes with drops and lag, and read all 2,709 lines. The verdict is adopt — and the lesson is that I had already analysed it in August and run it zero times, twice over (2026-10-02).</span></a><a href="/en/teardowns/qa/rea/"><span class="t"><span>REA</span><span class="kpi">2 static probes</span></span><span class="s">REA helps agents investigate executables and applications. I inspected its implementation and tried a Windows binary and a small JavaScript fixture, keeping static findings separate from runtime claims.</span></a><a href="/en/teardowns/qa/formal-verification/"><span class="t"><span>Claude formal verification — copying finished proofs</span><span class="kpi">time −21% · cost flat</span></span><span class="s">Anthropic had Claude prove that 239 fuzzing entry points in 123 open-source libraries never crash. I took one idea from it, letting agents copy each other&#39;s finished work, and measured it before and after in my game studio&#39;s art team. Two weeks later I checked the whole studio against it and filled the one gap, auditing tests that were edited to pass.</span></a><a href="/en/teardowns/qa/agent-desktop/"><span class="t"><span>agent-desktop</span><span class="kpi">on hold · tried, removed</span></span><span class="s">A tool that lets an AI read and operate desktop programs through the parts list the operating system already keeps, not through screenshots. I read the docs and code, then tried it briefly on my PC. Reading worked; sharing the PC with a person went unproven, so I removed it.</span></a><a href="/en/teardowns/qa/judge-before-action/"><span class="t"><span>Judged by the model, scoped by people</span><span class="kpi">1 rule · structure already here</span></span><span class="s">A QA engineer&#39;s essay proposing that an AI agent ask a judgment-only model before every action. Re-asking Jev the essay&#39;s own sentences suggested the famous 0.57 was a split between options, not doubt, and trying the same fix on my automated tests buried a bug.</span></a><a href="/en/teardowns/qa/phone-harness/"><span class="t"><span>phone-harness</span><span class="kpi">On hold · blind to game screens</span></span><span class="s">An open-source tool that lets an AI agent such as Claude Code look at and tap a real smartphone. I read an introduction video alongside the repository code. Game screens — my actual work — are invisible to it too, so I put it on hold. Usage telemetry is on by default, which I confirmed in the code.</span></a><a href="/en/teardowns/qa/freefall/" aria-current="page"><span class="t"><span>Freefall teardown · How far does it get on Windows?</span><span class="kpi">v0.2.0 · Windows preview</span></span><span class="s">Freefall is an MIT-licensed desktop agent that reads the screen and plans clicks. I followed its capture, model and input paths on GitHub, then tested whether a local model could find a game settings button on Windows.</span></a><a href="/en/teardowns/qa/optimizer-duck/"><span class="t"><span>optimizerDuck — a free tool that puts 61 hidden Windows settings on one screen</span><span class="kpi">0 PCs touched · 13,471 stars</span></span><span class="s">An Instagram reel sold optimizerDuck as &quot;the ultimate optimizer, now free&quot;. I opened the source. GitHub does not make your PC faster; the program you download from GitHub changes Windows settings. I read all 67k lines of C#, and the verdict is &quot;home PC only, and pick by hand&quot; (2026-11-30).</span></a></div></nav></div><main class="col col-3"><style>
+    @media (min-width: 901px) {
+      .doc > :is(h1, .sum, .meta, .docfoot),
+      .doc > .prose > * { max-width: none; }
+    }
+  </style><article class="doc"><div class="eyebrow"><span>What I took apart</span><span class="st">public</span></div><h1>Freefall teardown · How far does it get on Windows?</h1><p class="sum">Freefall is an MIT-licensed desktop agent that reads the screen and plans clicks. I followed its capture, model and input paths on GitHub, then tested whether a local model could find a game settings button on Windows.</p><div class="meta"><span>v0.2.0 · Windows preview</span><a class="src" href="https://github.com/walidboulanouar/freefall" target="_blank" rel="noopener">GitHub repository — github.com/walidboulanouar/freefall ↗</a><a class="src" href="https://github.com/walidboulanouar/freefall/releases/tag/v0.2.0" target="_blank" rel="noopener">v0.2.0 downloads and release notes — github.com/walidboulanouar/freefall/releases/tag/v0.2.0 ↗</a><span class="vw" id="vw" hidden></span></div><nav class="onthis" aria-label="On this page"><div class="oh">On this page</div><a href="#how-a-screenshot-turns-into-a-click">How a screenshot turns into a click</a><a href="#windows-installation-and-model-choices">Windows installation and model choices</a><a href="#finding-a-game-settings-button">Finding a game settings button</a><a href="#reading-one-frame-and-operating-a-game">Reading one frame and operating a game</a></nav><div class="prose"><p>I asked Freefall to find one settings button in a game on Windows. Across three runs with a local model, it never produced a usable plan to click the button. The final two runs took 17–18 seconds each.</p>
+<p>Freefall takes voice or text instructions, reads the screen and plans clicks or keystrokes. Its maintainer presents it as an alternative to OpenAI Skydive. The code is MIT-licensed, and v0.2.0 includes a Windows installer. <a href="https://github.com/walidboulanouar/freefall/tree/v0.2.0">Project overview</a> · <a href="https://github.com/walidboulanouar/freefall/blob/v0.2.0/LICENSE">MIT license</a> · <a href="https://github.com/walidboulanouar/freefall/releases/tag/v0.2.0">v0.2.0 release</a></p>
+<figure style="margin:32px 0 28px;background:var(--card);border:1px solid var(--hair);border-radius:10px;padding:16px 8px 12px">
+  <a href="https://github.com/walidboulanouar/freefall/blob/v0.2.0/assets/freefall-app-popover-light.png"><img src="/images/freefall/upstream-popover.webp" alt="The macOS Freefall popover shown in the GitHub repository" width="720" height="762" style="display:block;max-width:100%;width:350px;height:auto;margin-inline:auto" /></a>
+  <figcaption style="margin-top:12px;font-size:12px;color:var(--gray);line-height:1.55">The macOS app as shown in the Freefall repository. Select the image to open its source.</figcaption>
+</figure>
+<h2 id="how-a-screenshot-turns-into-a-click">How a screenshot turns into a click</h2>
+<ol>
+<li><strong>The client reads the screen and UI.</strong> On Windows, it uses Windows Graphics Capture for frames and UI Automation for the controls an app exposes. Private mode captures the selected app’s windows. <a href="https://github.com/walidboulanouar/freefall/blob/v0.2.0/clients/windows/README.md">Windows client documentation</a></li>
+<li><strong>The planner proposes clicks or keystrokes.</strong> An optional decision model can handle narrower questions. When there are several candidates under the cursor, for example, the decision model can pick one from a list. Freefall has an adapter for Jev via TypeSafe or OpenRouter. <a href="https://github.com/walidboulanouar/freefall/blob/v0.2.0/src/freefall/brain/loop.py">Planner loop</a> · <a href="https://github.com/walidboulanouar/freefall/blob/v0.2.0/src/freefall/decide/jev.py">Jev adapter</a></li>
+<li><strong>The client checks whether it can act.</strong> Dry-run checks a plan without sending input. Background mode uses UI Automation or messages to the target window. The v0.2.0 Windows client restricts foreground Drive mode. <a href="https://github.com/walidboulanouar/freefall/blob/v0.2.0/clients/windows/README.md">Windows modes and limits</a></li>
+</ol>
+<h2 id="windows-installation-and-model-choices">Windows installation and model choices</h2>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>What the repository shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Can I install it on Windows?</td>
+<td>v0.2.0 ships an unsigned x64 MSI as a preview. Linux is also a preview. The macOS DMG targets Apple silicon on macOS 14 or later.</td>
+</tr>
+<tr>
+<td>Do I need Claude or Codex?</td>
+<td>You can choose a model. The project supports Anthropic, ChatGPT through a signed-in Codex CLI, and local providers such as Ollama. It also documents a separate MCP route for Claude Code or Codex to delegate work to Freefall.</td>
+</tr>
+<tr>
+<td>Can I use a local Qwen model?</td>
+<td>The project has Ollama and OpenAI-compatible adapters. I confirmed requests and responses with Qwen3-VL 2B Instruct in Ollama. This trial did not measure Qwen4, Claude or Codex click accuracy or speed.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/walidboulanouar/freefall/releases/tag/v0.2.0">Installers and platform limits</a> · <a href="https://github.com/walidboulanouar/freefall/blob/v0.2.0/README.md">Model and MCP setup</a> · <a href="https://github.com/walidboulanouar/freefall/blob/v0.2.0/src/freefall/providers/openai_compatible.py">Local model adapter</a></p>
+<h2 id="finding-a-game-settings-button">Finding a game settings button</h2>
+<p>I gave Freefall the same goal three times in an Unreal Editor play session on Windows. I targeted one app and used dry-run to inspect the plan without sending input. The model server ran on the same PC.</p>
+<table>
+<thead>
+<tr>
+<th>Run</th>
+<th style="text-align: right">First model response</th>
+<th style="text-align: right">End to end</th>
+<th>Observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First</td>
+<td style="text-align: right">8.906 s</td>
+<td style="text-align: right">22.296 s</td>
+<td>Off-screen coordinates and <code>stale_target</code> rejections</td>
+</tr>
+<tr>
+<td>Second</td>
+<td style="text-align: right">2.672 s</td>
+<td style="text-align: right">18.022 s</td>
+<td>The parser rejected the model’s click syntax</td>
+</tr>
+<tr>
+<td>With a syntax example</td>
+<td style="text-align: right">2.625 s</td>
+<td style="text-align: right">17.336 s</td>
+<td>Syntax rejections disappeared, and <code>stale_target</code> occurred six times</td>
+</tr>
+</tbody>
+</table>
+<p>None of the three runs produced a usable click plan. I could not establish the cause of the final error. End-to-end time runs from client launch to exit. Game response time after an actual click and speed relative to a person remain unmeasured.</p>
+<h2 id="reading-one-frame-and-operating-a-game">Reading one frame and operating a game</h2>
+<p>In a separate trial, I asked Jev 1.14.0 to classify the topmost dialog in seven synthetic UI images. All seven matched the expected labels. The median from reading the image to receiving a response was 630 ms. This trial called Jev directly. Click speed with Jev inside Freefall and Jev’s accuracy on real game footage remain unmeasured.</p>
+<p>When a game test knows a button’s widget name and expected state, the test runner can check the state directly. For a popup that can only be distinguished visually, a classifier can choose the popup type and a test script can define the action for each type. The measurements here cover Freefall’s click planning attempts and Jev’s synthetic screen classification.</p>
+</div><aside class="docfoot" aria-label="Sponsor"><a href="/en/built/moon-studio/">See games made at KKAEMOON-STUDIO →</a><a href="/en/about/sponsor/">Sponsor open-source tools &amp; collaborate →</a></aside></article><footer class="pagefoot"><span>© 2026 AI TRY</span><a class="badge" href="/ko/teardowns/qa/freefall/" hreflang="ko">Machine-assisted translation · Korean original</a><a href="/en/about/privacy/">Privacy</a><a href="/en/about/sponsor/">Sponsor</a><a href="mailto:kkaemoon@aitryed.com">kkaemoon@aitryed.com</a><span>aitryed.com</span></footer></main></div><script type="module">var e=document.querySelector(`.mobile-bar button`),t=document.getElementById(`site-menu`),{searchLang:n,searchNone:r}=t.dataset,i=t=>e.setAttribute(`aria-expanded`,String(t));e.addEventListener(`click`,()=>i(e.getAttribute(`aria-expanded`)!==`true`)),document.addEventListener(`keydown`,t=>{t.key===`Escape`&&t.target!==o&&e.getAttribute(`aria-expanded`)===`true`&&(i(!1),e.focus())});for(let[e,n]of t.querySelectorAll(`[data-menu-label]`).entries()){let t=n.querySelector(`.plist`),r=document.createElement(`button`);r.type=`button`,r.className=`menu-level`,r.textContent=n.dataset.menuLabel,t.id=`menu-level-`+e,r.setAttribute(`aria-controls`,t.id),r.setAttribute(`aria-expanded`,`false`),r.addEventListener(`click`,()=>{r.setAttribute(`aria-expanded`,String(r.getAttribute(`aria-expanded`)!==`true`))}),t.before(r)}var a=document.querySelector(`.find`),o=document.getElementById(`q`),s=document.getElementById(`fres`);if(a&&o&&s){a.hidden=!1;let t=null,c=null,l=-1,u=()=>c??=Promise.all([`/search-index-${n}.json`,`/search-index-${n}-feed.json`].map(e=>fetch(e).then(e=>e.json()))).then(e=>t=e.flat().filter(e=>e.l===n)),d=(e,t)=>{let n=0;for(let r of t){let t=e.t.toLowerCase(),i=(e.d||``).toLowerCase(),a=e.b.toLowerCase();if(t.includes(r))n+=12;else if(i.includes(r))n+=5;else if(a.includes(r))n+=2;else return 0}return n},f=(e,t)=>{let n=e.b.toLowerCase().indexOf(t);return n<0?e.d||``:(n>24?`…`:``)+e.b.slice(Math.max(0,n-24),n+76).trim()+`…`},p=()=>{let e=o.value.trim().toLowerCase();if(l=-1,!e){s.innerHTML=``,s.classList.remove(`on`);return}if(!t){u().then(p);return}let n=e.split(/\s+/).filter(Boolean),i=t.map(e=>[d(e,n),e]).filter(([e])=>e>0).sort((e,t)=>t[0]-e[0]).slice(0,10);s.classList.add(`on`),s.innerHTML=i.length?i.map(([,e])=>`<a href="${e.u}"><span class="fs">${e.s}</span><span class="ft">${e.t}</span><span class="fb">${f(e,n[0]).replace(/[<>&]/g,e=>({"<":`&lt;`,">":`&gt;`,"&":`&amp;`})[e])}</span></a>`).join(``):`<p class="fnone">${r}</p>`};o.addEventListener(`focus`,u,{once:!0}),o.addEventListener(`input`,p),o.addEventListener(`keydown`,e=>{let t=[...s.querySelectorAll(`a`)];if(e.key===`Escape`){o.value=``,p(),o.blur();return}t.length&&(e.key===`ArrowDown`||e.key===`ArrowUp`?(e.preventDefault(),l=(l+(e.key===`ArrowDown`?1:-1)+t.length)%t.length,t.forEach((e,t)=>e.classList.toggle(`sel`,t===l)),t[l].scrollIntoView({block:`nearest`})):e.key===`Enter`&&l>=0&&(e.preventDefault(),t[l].click()))}),document.addEventListener(`keydown`,t=>{t.key===`/`&&document.activeElement!==o&&(t.preventDefault(),e.offsetWidth&&i(!0),o.focus())}),document.addEventListener(`click`,e=>{a.contains(e.target)||(s.innerHTML=``,s.classList.remove(`on`))})}</script><script>(function(){const ep = "https://aitry-views.vercel.app/api/views";
+const one = "{n} views";
+const all = "Pages here have been opened {n} times.";
+const dl = "Downloaded {n} times so far";
+
+  (function () {
+    var nodes = document.querySelectorAll('.dl-n');
+    if (!ep || !nodes.length) return;
+    fetch(ep.replace(/views$/, 'downloads'), { mode: 'cors', credentials: 'omit' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || typeof d.total !== 'number') return;
+        var num = d.total.toLocaleString('en-US');
+        var label = dl.replace('{n}', num);
+        for (var i = 0; i < nodes.length; i++) {
+          var shown = Number((nodes[i].textContent || '').replace(/[^0-9]/g, ''));
+          if (!(d.total > shown)) continue;
+          nodes[i].textContent = num;
+          nodes[i].title = label;
+          nodes[i].setAttribute('aria-label', label);
+        }
+      })
+      .catch(function () {});
+  })();
+
+  (function () {
+    var el = document.getElementById('vw');
+    var elAll = document.getElementById('vwall');
+    if (!ep || (!el && !elAll)) return;
+
+    var path = location.pathname;
+    var key = 'vw:' + path;
+    var seen = false;
+    try { seen = sessionStorage.getItem(key) === '1'; } catch (e) { /* 사생활 모드 — 그냥 센다 */ }
+
+    var url = ep + '?p=' + encodeURIComponent(path) + (seen ? '&peek=1' : '');
+    fetch(url, { mode: 'cors', credentials: 'omit' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d) return;
+        try { sessionStorage.setItem(key, '1'); } catch (e) {}
+        var put = function (node, tmpl, n) {
+          if (!node || n === null || n === undefined) return;
+          var num = Number(n).toLocaleString();
+          var label = tmpl.replace('{n}', num);
+          node.textContent = num;
+          node.title = label;
+          node.setAttribute('role', 'img');
+          node.setAttribute('aria-label', label);
+          node.hidden = false;
+        };
+        put(el, one, d.page);
+        put(elAll, all, d.total);
+      })
+      .catch(function () { /* 카운터가 죽은 것뿐이다. 화면은 그대로 둔다. */ });
+  })();
+})();</script></body></html>

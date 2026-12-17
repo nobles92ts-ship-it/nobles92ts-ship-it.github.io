@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Freefall을 뜯어봤습니다 · 윈도우에서 어디까지 눌러 줄까 — QA 자동화</title><meta name="description" content="화면을 보고 클릭하는 MIT 오픈소스 에이전트입니다. GitHub 코드에서 화면 캡처, 모델 선택, 입력 경로를 따라가고, 윈도우에서 로컬 모델로 게임 설정 버튼을 찾게 해 봤습니다."><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta property="og:type" content="website"><meta property="og:site_name" content="AI TRY"><meta property="og:title" content="Freefall을 뜯어봤습니다 · 윈도우에서 어디까지 눌러 줄까 — QA 자동화"><meta property="og:description" content="화면을 보고 클릭하는 MIT 오픈소스 에이전트입니다. GitHub 코드에서 화면 캡처, 모델 선택, 입력 경로를 따라가고, 윈도우에서 로컬 모델로 게임 설정 버튼을 찾게 해 봤습니다."><meta property="og:url" content="https://aitryed.com/ko/teardowns/qa/freefall/"><meta property="og:image" content="https://aitryed.com/og.ko.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AI TRY — AI랑 같이 잡니다."><meta property="og:locale" content="ko_KR"><meta property="og:locale:alternate" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Freefall을 뜯어봤습니다 · 윈도우에서 어디까지 눌러 줄까 — QA 자동화"><meta name="twitter:description" content="화면을 보고 클릭하는 MIT 오픈소스 에이전트입니다. GitHub 코드에서 화면 캡처, 모델 선택, 입력 경로를 따라가고, 윈도우에서 로컬 모델로 게임 설정 버튼을 찾게 해 봤습니다."><meta name="twitter:image" content="https://aitryed.com/og.ko.png"><link rel="canonical" href="https://aitryed.com/ko/teardowns/qa/freefall/"><link rel="alternate" type="text/markdown" href="https://aitryed.com/ko/teardowns/qa/freefall/index.md"><link rel="describedby" href="https://aitryed.com/ko/llms.txt"><link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap"><link rel="alternate" hreflang="ko" href="https://aitryed.com/ko/teardowns/qa/freefall/"><link rel="alternate" hreflang="en" href="https://aitryed.com/en/teardowns/qa/freefall/"><link rel="alternate" hreflang="x-default" href="https://aitryed.com/en/teardowns/qa/freefall/"><link rel="stylesheet" href="/_astro/Shell.C4B3k1br.css"></head><body data-lang="ko"><div class="shell" data-depth="2" data-sec="teardowns" data-cols="4"><div class="mobile-bar"><a href="/ko/" aria-label="AI TRY · 홈">AI TRY</a><button type="button" aria-controls="site-menu" aria-expanded="false"><span>메뉴</span><span>닫기</span></button></div><div id="site-menu" data-search-lang="ko" data-search-none="없음"><nav class="col col-1"><div class="find" hidden><input type="search" id="q" autocomplete="off" spellcheck="false" placeholder="검색" aria-label="검색"><div class="fres" id="fres" role="listbox" aria-label="검색"></div></div><div class="secnav"><a href="/ko/"><span class="n">00</span><span>홈</span></a><a href="/ko/built/" data-sec="built"><span class="n">01</span><span>만든 도구</span></a><a href="/ko/teardowns/" data-sec="teardowns" aria-current="page"><span class="n">02</span><span>뜯어본 생각</span></a><a href="/ko/writing/" data-sec="writing"><span class="n">03</span><span>쓴 글</span></a><a href="/ko/together/" data-sec="together"><span class="n">04</span><span>함께 쓴 글</span></a><a href="/ko/ai-issue/" data-sec="ai-issue"><span class="n">05</span><span>오늘의 AI 소식</span></a></div><div class="foot"><a class="lang" href="/en/teardowns/qa/freefall/" hreflang="en">English</a><a class="lang" href="/ja/built/moon-studio/pixling/" hreflang="ja">日本語</a><a class="gh" href="https://github.com/nobles92ts-ship-it" target="_blank" rel="noopener">GitHub ↗</a><a class="gh" href="/ko/about/sponsor/">후원 · 협업</a></div></nav><nav class="col col-2" data-menu-label="02 뜯어본 생각"><div class="col-head">02 뜯어본 생각</div><div class="plist"><a href="/ko/teardowns/harness/"><span class="t"><span>에이전트 하네스</span><span class="kpi">24편 · 개별 판정</span></span><span class="s">에이전트를 무엇 위에서 돌릴 것인가. 스물네 편의 분석과 각자의 도입 판정을 모았습니다. 과거 21편 당시의 채택 집계도 그 시점의 기록으로 남겼습니다.</span></a><a href="/ko/teardowns/memory/"><span class="t"><span>컨텍스트와 기억</span><span class="kpi">11편 · 코드 0</span></span><span class="s">무엇을 올려보내고 무엇을 남길 것인가. 열한 편 다 코드는 한 줄도 안 넘어왔고 규칙만 남았습니다.</span></a><a href="/ko/teardowns/qa/" aria-current="page"><span class="t"><span>QA 자동화</span><span class="kpi">13편 · 기존 적용 4.5 / 7</span></span><span class="s">자동화·원인 조사·데스크톱과 스마트폰 조작 도구와 형식 검증 연구, 판정 모델에 관한 글, 윈도우 설정 도구까지 열세 편입니다. 기존 기법 적용 4.5 / 7, REA 정적 시험 두 종류, 형식 검증에서 옮긴 실험 하나를 구분해 기록합니다.</span></a><a href="/ko/teardowns/games/"><span class="t"><span>게임 만들기</span><span class="kpi">7편 · 코드 0</span></span><span class="s">게임과 제작 도구 일곱 편을 읽었습니다. 가져온 코드와 실행해 본 범위를 따로 적고, 연결을 확인하는 순서까지 살펴봅니다.</span></a></div></nav><nav class="col col-s" data-menu-label="QA 자동화"><div class="col-head">분석 자료</div><div class="plist"><a href="/ko/teardowns/qa/toss-nebula/"><span class="t"><span>토스 네뷸라 디바이스 팜</span><span class="kpi">수확 0종</span></span><span class="s">가져올 기법이 0종이었습니다. 대신 남의 원칙 하나가 제 코드의 갈라진 곳을 찾아줬습니다.</span></a><a href="/ko/teardowns/qa/asleep-qa/"><span class="t"><span>에이슬립 QA 자동화</span><span class="kpi">11종 중 1</span></span><span class="s">11종 중 10종은 제가 이미 같은 결론에 가 있었습니다. 값어치는 기법이 아니라 독립 검증이었습니다.</span></a><a href="/ko/teardowns/qa/autoplay-test-tool/"><span class="t"><span>오토플레이 테스트 툴</span><span class="kpi">기법 4 중 2</span></span><span class="s">봇이 맵을 돌며 성능을 재는 툴. 끼임을 「데이터의 모순」으로 잡는 방식이 제 것보다 나았습니다 — 그래서 모순 감지와 두 시계 확정을 둘 다 제 봇에 넣었습니다(2026-09-28).</span></a><a href="/ko/teardowns/qa/qa-infrastructure/"><span class="t"><span>QA 인프라 발표</span><span class="kpi">자막 0 · 슬라이드만</span></span><span class="s">자막이 없어 슬라이드로만 재구성했습니다. 그 결손을 안고도 남는 게 하나 있었고, 그건 도구가 아니라 증거의 정의였습니다.</span></a><a href="/ko/teardowns/qa/watermarks-remover/"><span class="t"><span>watermarks-remover</span><span class="kpi">수확 4 → 1.5</span></span><span class="s">AI 티를 지우는 도구를 검사 게이트 점검용으로 열었습니다. 그런데 AI를 잡으라고 만든 지표가, 사람이 쓴 제 글을 먼저 잡았습니다. 그래서 긴 글 전용으로 좁혀서만 넣었습니다(2026-09-29).</span></a><a href="/ko/teardowns/qa/clumsy/"><span class="t"><span>clumsy</span><span class="kpi">수확 2.5 · 실행 0회</span></span><span class="s">윈도우 PC의 인터넷을 일부러 나쁘게 만드는 도구입니다. PC 게임의 끊김·지연 테스트에 쓰려고 열었고 소스 2,709줄을 다 읽었습니다. 판정은 채택인데, 같은 걸 8월에 이미 분석했고 두 번 다 한 번도 안 돌렸다는 게 이 편의 교훈입니다(2026-10-02).</span></a><a href="/ko/teardowns/qa/rea/"><span class="t"><span>REA</span><span class="kpi">정적 시험 2종</span></span><span class="s">AI가 실행 파일과 앱의 구조를 조사하도록 돕는 도구입니다. 실제 Windows 파일과 작은 JavaScript 표본으로 시험했고, 확인한 사실과 추론의 경계를 살폈습니다.</span></a><a href="/ko/teardowns/qa/formal-verification/"><span class="t"><span>Claude 형식 검증 — 끝난 증명 베껴 쓰기</span><span class="kpi">시간 −21% · 비용 그대로</span></span><span class="s">앤트로픽이 Claude로 오픈소스 123개에 «안 멈춘다»를 증명한 연구를 읽고, 그 안의 «끝난 증명 베껴 쓰기» 하나를 제 게임 스튜디오 아트팀에 붙여 전후를 쟀습니다. 2주 뒤 스튜디오 전체에 대 보고, 검증에 비어 있던 «고친 시험 칸 검사»를 채웠습니다.</span></a><a href="/ko/teardowns/qa/agent-desktop/"><span class="t"><span>agent-desktop</span><span class="kpi">보류 · 시험 후 제거</span></span><span class="s">AI가 화면 그림 대신 운영체제가 따로 갖고 있는 부품 목록으로 데스크톱 프로그램을 읽고 조작하게 하는 도구입니다. 문서와 구현을 읽은 뒤 제 PC에서 잠깐 돌려 봤고, 읽기는 잘 됐지만 사람과 동시에 쓰기는 입증하지 못해 지웠습니다.</span></a><a href="/ko/teardowns/qa/judge-before-action/"><span class="t"><span>판정은 모델이, 범위는 사람이</span><span class="kpi">규칙 1 · 구조는 이미 있음</span></span><span class="s">AI 에이전트가 행동하기 직전마다 판정 전용 모델에게 묻자는 QA 엔지니어의 글입니다. 글에 나온 문장을 Jev에 다시 물어보니 «0.57»은 애매함이 아니라 보기가 갈린 값에 가까웠고, 제 자동 테스트에 같은 방법을 대 보니 버그 하나가 묻혔습니다.</span></a><a href="/ko/teardowns/qa/phone-harness/"><span class="t"><span>phone-harness</span><span class="kpi">보류 · 게임 화면은 못 읽음</span></span><span class="s">Claude Code 같은 AI 에이전트가 실제 스마트폰을 직접 보고 누르게 해 주는 오픈소스 도구입니다. 소개 영상과 저장소 코드를 같이 읽었고, 제 일인 게임 화면은 이 도구도 못 읽어서 보류했습니다. 사용 통계가 기본으로 켜져 있다는 점은 코드로 확인했습니다.</span></a><a href="/ko/teardowns/qa/freefall/" aria-current="page"><span class="t"><span>Freefall을 뜯어봤습니다 · 윈도우에서 어디까지 눌러 줄까</span><span class="kpi">v0.2.0 · Windows 프리뷰</span></span><span class="s">화면을 보고 클릭하는 MIT 오픈소스 에이전트입니다. GitHub 코드에서 화면 캡처, 모델 선택, 입력 경로를 따라가고, 윈도우에서 로컬 모델로 게임 설정 버튼을 찾게 해 봤습니다.</span></a><a href="/ko/teardowns/qa/optimizer-duck/"><span class="t"><span>optimizerDuck — 윈도우 설정 61개를 한 화면에 모은 무료 최적화 도구</span><span class="kpi">손댄 PC 0대 · 별 13,471</span></span><span class="s">인스타 릴스에서 «무료로 풀린 종결급 최적화 프로그램»으로 소개된 optimizerDuck을 원본까지 열어 봤습니다. 깃허브가 PC를 빠르게 해 주는 게 아니라, 깃허브에서 받은 프로그램이 윈도우 설정을 바꿉니다. 소스 6만 7천 줄을 읽었고, 판정은 «집 PC에서만, 골라서»입니다(2026-11-30).</span></a></div></nav></div><main class="col col-3"><style>
+    @media (min-width: 901px) {
+      .doc > :is(h1, .sum, .meta, .docfoot),
+      .doc > .prose > * { max-width: none; }
+    }
+  </style><article class="doc"><div class="eyebrow"><span>뜯어본 생각</span><span class="st">공개</span></div><h1>Freefall을 뜯어봤습니다 · 윈도우에서 어디까지 눌러 줄까</h1><p class="sum">화면을 보고 클릭하는 MIT 오픈소스 에이전트입니다. GitHub 코드에서 화면 캡처, 모델 선택, 입력 경로를 따라가고, 윈도우에서 로컬 모델로 게임 설정 버튼을 찾게 해 봤습니다.</p><div class="meta"><span>v0.2.0 · Windows 프리뷰</span><a class="src" href="https://github.com/walidboulanouar/freefall" target="_blank" rel="noopener">GitHub 저장소 — github.com/walidboulanouar/freefall ↗</a><a class="src" href="https://github.com/walidboulanouar/freefall/releases/tag/v0.2.0" target="_blank" rel="noopener">v0.2.0 설치 파일과 변경 내역 — github.com/walidboulanouar/freefall/releases/tag/v0.2.0 ↗</a><span class="vw" id="vw" hidden></span></div><nav class="onthis" aria-label="이 글의 절"><div class="oh">이 글의 절</div><a href="#화면이-클릭으로-바뀌는-과정">화면이 클릭으로 바뀌는 과정</a><a href="#윈도우-설치와-모델-선택">윈도우 설치와 모델 선택</a><a href="#게임-설정-버튼을-찾게-해-봤습니다">게임 설정 버튼을 찾게 해 봤습니다</a><a href="#한-장을-판독할-때와-게임을-조작할-때">한 장을 판독할 때와 게임을 조작할 때</a></nav><div class="prose"><p>윈도우에서 Freefall에 게임 설정 톱니바퀴 하나를 찾아 달라고 했습니다. 로컬 모델을 붙여 세 번 실행했는데, 유효한 클릭 계획은 한 번도 나오지 않았습니다. 두 번째와 세 번째 실행에서도 종료까지 17~18초가 걸렸습니다.</p>
+<p>Freefall은 음성이나 텍스트로 지시하면 화면을 보고 클릭이나 키 입력을 계획하는 앱입니다. 제작자는 OpenAI Skydive의 대안으로 소개합니다. MIT 라이선스로 코드가 공개돼 있고, v0.2.0에는 윈도우 설치 파일도 있습니다. <a href="https://github.com/walidboulanouar/freefall/tree/v0.2.0">프로젝트 소개</a> · <a href="https://github.com/walidboulanouar/freefall/blob/v0.2.0/LICENSE">MIT 라이선스</a> · <a href="https://github.com/walidboulanouar/freefall/releases/tag/v0.2.0">v0.2.0 릴리스</a></p>
+<figure style="margin:32px 0 28px;background:var(--card);border:1px solid var(--hair);border-radius:10px;padding:16px 8px 12px">
+  <a href="https://github.com/walidboulanouar/freefall/blob/v0.2.0/assets/freefall-app-popover-light.png"><img src="/images/freefall/upstream-popover.webp" alt="Freefall 저장소의 macOS 앱 팝오버 화면" width="720" height="762" style="display:block;max-width:100%;width:350px;height:auto;margin-inline:auto" /></a>
+  <figcaption style="margin-top:12px;font-size:12px;color:var(--gray);line-height:1.55">Freefall GitHub에 공개된 macOS 화면. 이미지에서 출처를 열 수 있습니다.</figcaption>
+</figure>
+<h2 id="화면이-클릭으로-바뀌는-과정">화면이 클릭으로 바뀌는 과정</h2>
+<ol>
+<li><strong>클라이언트가 화면과 UI 정보를 읽습니다.</strong> 윈도우 클라이언트는 Windows Graphics Capture로 화면을 받고, UI Automation으로 앱이 운영체제에 공개한 컨트롤을 읽습니다. Private 모드는 지정한 앱 창만 캡처합니다. <a href="https://github.com/walidboulanouar/freefall/blob/v0.2.0/clients/windows/README.md">Windows 클라이언트 문서</a></li>
+<li><strong>계획 모델이 클릭이나 키 입력을 제안합니다.</strong> 별도의 판정 모델도 붙일 수 있습니다. 예를 들어 커서 아래 후보가 여럿일 때, 빠른 판정 모델에 후보 목록을 주고 사용자가 가리킨 항목을 고르게 합니다. 저장소에는 Jev를 TypeSafe나 OpenRouter로 호출하는 코드가 있습니다. <a href="https://github.com/walidboulanouar/freefall/blob/v0.2.0/src/freefall/brain/loop.py">계획 루프</a> · <a href="https://github.com/walidboulanouar/freefall/blob/v0.2.0/src/freefall/decide/jev.py">Jev 어댑터</a></li>
+<li><strong>클라이언트가 실행 조건을 검사합니다.</strong> 윈도우의 Dry-run은 입력 없이 계획을 확인합니다. Background는 UI Automation이나 대상 창 메시지로 조작합니다. v0.2.0 윈도우 클라이언트에는 전경을 직접 조작하는 Drive 모드 제한이 있습니다. <a href="https://github.com/walidboulanouar/freefall/blob/v0.2.0/clients/windows/README.md">윈도우 실행 모드와 제한</a></li>
+</ol>
+<h2 id="윈도우-설치와-모델-선택">윈도우 설치와 모델 선택</h2>
+<table>
+<thead>
+<tr>
+<th>질문</th>
+<th>GitHub에서 확인한 답</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>윈도우에서 설치할 수 있나?</td>
+<td>v0.2.0에 x64 MSI가 있습니다. 서명되지 않은 프리뷰입니다. Linux도 프리뷰이고, macOS는 14 이상 Apple Silicon용 DMG가 있습니다.</td>
+</tr>
+<tr>
+<td>Claude나 Codex가 필요한가?</td>
+<td>모델은 선택할 수 있습니다. Anthropic 경로, 로그인된 Codex CLI로 ChatGPT를 쓰는 경로, Ollama 같은 로컬 경로가 있습니다. Claude Code와 Codex가 MCP를 통해 Freefall에 작업을 맡기는 방법도 별도로 문서화돼 있습니다.</td>
+</tr>
+<tr>
+<td>Qwen 계열 로컬 모델도 되나?</td>
+<td>Ollama와 OpenAI 호환 서버 어댑터가 있고, 이번에는 Ollama의 Qwen3-VL 2B Instruct로 요청과 응답을 확인했습니다. Qwen4나 Claude·Codex의 클릭 정확도와 속도는 이 실험에서 측정하지 않았습니다.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/walidboulanouar/freefall/releases/tag/v0.2.0">설치 파일과 플랫폼 제한</a> · <a href="https://github.com/walidboulanouar/freefall/blob/v0.2.0/README.md">모델 및 MCP 설정</a> · <a href="https://github.com/walidboulanouar/freefall/blob/v0.2.0/src/freefall/providers/openai_compatible.py">로컬 모델 어댑터</a></p>
+<h2 id="게임-설정-버튼을-찾게-해-봤습니다">게임 설정 버튼을 찾게 해 봤습니다</h2>
+<p>Windows의 Unreal Editor 플레이 화면에서 같은 목표를 세 번 줬습니다. 앱 한 개를 지정해 캡처하고, 입력을 보내지 않는 Dry-run으로 설정 버튼의 클릭 계획을 확인했습니다. 모델 서버는 같은 PC에서 실행했습니다.</p>
+<table>
+<thead>
+<tr>
+<th>실행</th>
+<th style="text-align: right">첫 모델 응답</th>
+<th style="text-align: right">실행 전체</th>
+<th>관측</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>첫 실행</td>
+<td style="text-align: right">8.906초</td>
+<td style="text-align: right">22.296초</td>
+<td>화면 밖 좌표와 <code>stale_target</code> 거절</td>
+</tr>
+<tr>
+<td>두 번째</td>
+<td style="text-align: right">2.672초</td>
+<td style="text-align: right">18.022초</td>
+<td>모델이 출력한 클릭 명령을 파서가 거절</td>
+</tr>
+<tr>
+<td>클릭 문법 예시를 준 뒤</td>
+<td style="text-align: right">2.625초</td>
+<td style="text-align: right">17.336초</td>
+<td>문법 거절은 사라졌고 <code>stale_target</code>이 6회 발생</td>
+</tr>
+</tbody>
+</table>
+<p>세 번 모두 유효한 목표 클릭 계획을 확인하지 못했습니다. 마지막 오류가 발생한 구체적인 원인은 확인하지 못했습니다. 실행 전체 시간은 클라이언트 시작부터 종료까지이며, 실제 클릭 뒤 게임이 반응하는 데 걸리는 시간과 사람 대비 속도는 측정하지 않았습니다.</p>
+<h2 id="한-장을-판독할-때와-게임을-조작할-때">한 장을 판독할 때와 게임을 조작할 때</h2>
+<p>별도로 Jev 1.14.0에 합성 UI 7장을 보내 가장 앞에 뜬 팝업의 유형을 고르게 했습니다. 7장 모두 기대값과 일치했고, 이미지 읽기부터 응답 수신까지 전체 중앙값은 630ms였습니다. 이 시험은 Jev를 직접 호출했습니다. Freefall에서 Jev를 붙였을 때의 클릭 속도나 실제 게임 화면 판독률은 아직 측정하지 않았습니다.</p>
+<p>게임 QA에서 버튼의 위젯 이름과 기대 상태를 알고 있다면 테스트 러너가 두 상태를 직접 확인할 수 있습니다. 화면으로만 구분할 수 있는 팝업에는 판독 모델을 붙여 팝업 종류를 고르게 하고, 각 유형에 대응하는 조작을 테스트 스크립트에서 정해 두는 방식이 맞습니다. 이번 실측의 범위는 Freefall의 클릭 계획 시도와 Jev의 합성 화면 분류까지입니다.</p>
+</div><aside class="docfoot" aria-label="후원 · 협업"><a href="/ko/built/moon-studio/">깨문스튜디오 게임 보러 가기 →</a><a href="/ko/about/sponsor/">오픈소스 후원 · 협업 문의 →</a></aside></article><footer class="pagefoot"><span>© 2026 AI TRY</span><a href="/ko/about/privacy/">개인정보처리방침</a><a href="/ko/about/sponsor/">후원 · 협업</a><a href="mailto:kkaemoon@aitryed.com">kkaemoon@aitryed.com</a><span>aitryed.com</span></footer></main></div><script type="module">var e=document.querySelector(`.mobile-bar button`),t=document.getElementById(`site-menu`),{searchLang:n,searchNone:r}=t.dataset,i=t=>e.setAttribute(`aria-expanded`,String(t));e.addEventListener(`click`,()=>i(e.getAttribute(`aria-expanded`)!==`true`)),document.addEventListener(`keydown`,t=>{t.key===`Escape`&&t.target!==o&&e.getAttribute(`aria-expanded`)===`true`&&(i(!1),e.focus())});for(let[e,n]of t.querySelectorAll(`[data-menu-label]`).entries()){let t=n.querySelector(`.plist`),r=document.createElement(`button`);r.type=`button`,r.className=`menu-level`,r.textContent=n.dataset.menuLabel,t.id=`menu-level-`+e,r.setAttribute(`aria-controls`,t.id),r.setAttribute(`aria-expanded`,`false`),r.addEventListener(`click`,()=>{r.setAttribute(`aria-expanded`,String(r.getAttribute(`aria-expanded`)!==`true`))}),t.before(r)}var a=document.querySelector(`.find`),o=document.getElementById(`q`),s=document.getElementById(`fres`);if(a&&o&&s){a.hidden=!1;let t=null,c=null,l=-1,u=()=>c??=Promise.all([`/search-index-${n}.json`,`/search-index-${n}-feed.json`].map(e=>fetch(e).then(e=>e.json()))).then(e=>t=e.flat().filter(e=>e.l===n)),d=(e,t)=>{let n=0;for(let r of t){let t=e.t.toLowerCase(),i=(e.d||``).toLowerCase(),a=e.b.toLowerCase();if(t.includes(r))n+=12;else if(i.includes(r))n+=5;else if(a.includes(r))n+=2;else return 0}return n},f=(e,t)=>{let n=e.b.toLowerCase().indexOf(t);return n<0?e.d||``:(n>24?`…`:``)+e.b.slice(Math.max(0,n-24),n+76).trim()+`…`},p=()=>{let e=o.value.trim().toLowerCase();if(l=-1,!e){s.innerHTML=``,s.classList.remove(`on`);return}if(!t){u().then(p);return}let n=e.split(/\s+/).filter(Boolean),i=t.map(e=>[d(e,n),e]).filter(([e])=>e>0).sort((e,t)=>t[0]-e[0]).slice(0,10);s.classList.add(`on`),s.innerHTML=i.length?i.map(([,e])=>`<a href="${e.u}"><span class="fs">${e.s}</span><span class="ft">${e.t}</span><span class="fb">${f(e,n[0]).replace(/[<>&]/g,e=>({"<":`&lt;`,">":`&gt;`,"&":`&amp;`})[e])}</span></a>`).join(``):`<p class="fnone">${r}</p>`};o.addEventListener(`focus`,u,{once:!0}),o.addEventListener(`input`,p),o.addEventListener(`keydown`,e=>{let t=[...s.querySelectorAll(`a`)];if(e.key===`Escape`){o.value=``,p(),o.blur();return}t.length&&(e.key===`ArrowDown`||e.key===`ArrowUp`?(e.preventDefault(),l=(l+(e.key===`ArrowDown`?1:-1)+t.length)%t.length,t.forEach((e,t)=>e.classList.toggle(`sel`,t===l)),t[l].scrollIntoView({block:`nearest`})):e.key===`Enter`&&l>=0&&(e.preventDefault(),t[l].click()))}),document.addEventListener(`keydown`,t=>{t.key===`/`&&document.activeElement!==o&&(t.preventDefault(),e.offsetWidth&&i(!0),o.focus())}),document.addEventListener(`click`,e=>{a.contains(e.target)||(s.innerHTML=``,s.classList.remove(`on`))})}</script><script>(function(){const ep = "https://aitry-views.vercel.app/api/views";
+const one = "조회 {n}";
+const all = "여기 있는 글이 지금까지 {n}번 열렸습니다.";
+const dl = "지금까지 {n}번 받았습니다";
+
+  (function () {
+    var nodes = document.querySelectorAll('.dl-n');
+    if (!ep || !nodes.length) return;
+    fetch(ep.replace(/views$/, 'downloads'), { mode: 'cors', credentials: 'omit' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || typeof d.total !== 'number') return;
+        var num = d.total.toLocaleString('en-US');
+        var label = dl.replace('{n}', num);
+        for (var i = 0; i < nodes.length; i++) {
+          var shown = Number((nodes[i].textContent || '').replace(/[^0-9]/g, ''));
+          if (!(d.total > shown)) continue;
+          nodes[i].textContent = num;
+          nodes[i].title = label;
+          nodes[i].setAttribute('aria-label', label);
+        }
+      })
+      .catch(function () {});
+  })();
+
+  (function () {
+    var el = document.getElementById('vw');
+    var elAll = document.getElementById('vwall');
+    if (!ep || (!el && !elAll)) return;
+
+    var path = location.pathname;
+    var key = 'vw:' + path;
+    var seen = false;
+    try { seen = sessionStorage.getItem(key) === '1'; } catch (e) { /* 사생활 모드 — 그냥 센다 */ }
+
+    var url = ep + '?p=' + encodeURIComponent(path) + (seen ? '&peek=1' : '');
+    fetch(url, { mode: 'cors', credentials: 'omit' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d) return;
+        try { sessionStorage.setItem(key, '1'); } catch (e) {}
+        var put = function (node, tmpl, n) {
+          if (!node || n === null || n === undefined) return;
+          var num = Number(n).toLocaleString();
+          var label = tmpl.replace('{n}', num);
+          node.textContent = num;
+          node.title = label;
+          node.setAttribute('role', 'img');
+          node.setAttribute('aria-label', label);
+          node.hidden = false;
+        };
+        put(el, one, d.page);
+        put(elAll, all, d.total);
+      })
+      .catch(function () { /* 카운터가 죽은 것뿐이다. 화면은 그대로 둔다. */ });
+  })();
+})();</script></body></html>

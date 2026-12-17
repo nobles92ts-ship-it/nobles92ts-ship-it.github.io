@@ -1,15 +1,15 @@
 # QA automation
 
-> Twelve investigations into automation, cause-analysis, desktop- and phone-control tools, one formal-verification study, an essay on judgment models and a Windows settings tool. The earlier adoption ledger stays separate from the REA static probes and the experiment borrowed from formal verification.
+> Thirteen investigations into automation, cause-analysis, desktop- and phone-control tools, one formal-verification study, an essay on judgment models and a Windows settings tool. The earlier adoption ledger stays separate from the REA static probes and the experiment borrowed from formal verification.
 
-- Headline number: 12 pieces · prior 4.5 / 7
+- Headline number: 13 pieces · prior 4.5 / 7
 - Rendered page: https://aitryed.com/en/teardowns/qa/
 - Other language: https://aitryed.com/ko/teardowns/qa/index.md
 - Site guide for agents: https://aitryed.com/en/llms.txt
 
 ---
 
-The QA automation shelf collects twelve write-ups from opening up other people's test-automation and cause-investigation tools. It is my day job, and it is also the shelf that has taught me the least.
+The QA automation shelf collects thirteen write-ups from opening up other people's test-automation and cause-investigation tools. It is my day job, and it is also the shelf that has taught me the least.
 
 First, what "QA automation" means. When you build a game or an app, someone has to press everything and check that it works: press a button, see whether the right screen comes up, confirm the value landed. A person doing that by hand is QA, and getting a machine to do the pressing is QA automation.
 
@@ -112,6 +112,7 @@ Where other people's test automation gets taken apart: device farms, unattended 
 | [Judged by the model, scoped by people](/en/teardowns/qa/judge-before-action/index.md) | **1** rule | **Merge options only when the action that follows is the same** — when a value is low, first see where the probability went |
 | [phone-harness](/en/teardowns/qa/phone-harness/index.md) | On hold (**1** principle, not run) | **Tag every read value with its source (tree or picture)** — keep possibly-misread values apart from exact ones at judgment time |
 | [optimizerDuck](/en/teardowns/qa/optimizer-duck/index.md) | Conditional yes (home PC only, not run) | **Record the original value before changing it, and undo newest-first** — the order for any automation that edits settings |
+| [Freefall](/en/teardowns/qa/freefall/index.md) | Windows preview · 0/3 usable click plans | A local model looked for a game settings button, with Jev screen classification measured separately. |
 
 An investigation that yields nothing isn't wasted. Asleep **turned a set of conclusions with a sample size of one into two** — on-prem, fail-closed on live, unattended regression, element-based targeting. Nebula handed over zero techniques and instead surfaced that **the official gateway's defences aren't wired into the path a real run takes.**
 

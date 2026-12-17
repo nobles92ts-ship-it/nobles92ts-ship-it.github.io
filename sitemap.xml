@@ -5683,6 +5683,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aitryed.com/en/teardowns/qa/formal-verification/"/>
   </url>
   <url>
+    <loc>https://aitryed.com/en/teardowns/qa/freefall/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aitryed.com/en/teardowns/qa/freefall/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aitryed.com/ko/teardowns/qa/freefall/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aitryed.com/en/teardowns/qa/freefall/"/>
+  </url>
+  <url>
+    <loc>https://aitryed.com/ko/teardowns/qa/freefall/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aitryed.com/en/teardowns/qa/freefall/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aitryed.com/ko/teardowns/qa/freefall/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aitryed.com/en/teardowns/qa/freefall/"/>
+  </url>
+  <url>
     <loc>https://aitryed.com/en/teardowns/qa/judge-before-action/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://aitryed.com/en/teardowns/qa/judge-before-action/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://aitryed.com/ko/teardowns/qa/judge-before-action/"/>
