@@ -1,0 +1,240 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Analyzing Kling 4.5 · a 15-second battle from one prompt line — Making games</title><meta name="description" content="Kling 4.5 Preview generates up to 45 seconds of video with dialogue, music and sound effects in one pass. I sorted out what the official docs say, then made an Arceus battle from one prompt line and one first-frame image and analyzed it scene by scene."><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta property="og:type" content="website"><meta property="og:site_name" content="AI TRY"><meta property="og:title" content="Analyzing Kling 4.5 · a 15-second battle from one prompt line — Making games"><meta property="og:description" content="Kling 4.5 Preview generates up to 45 seconds of video with dialogue, music and sound effects in one pass. I sorted out what the official docs say, then made an Arceus battle from one prompt line and one first-frame image and analyzed it scene by scene."><meta property="og:url" content="https://aitryed.com/en/teardowns/games/kling-45/"><meta property="og:image" content="https://aitryed.com/og.en.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AI TRY — I'm in bed with an AI."><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ko_KR"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Analyzing Kling 4.5 · a 15-second battle from one prompt line — Making games"><meta name="twitter:description" content="Kling 4.5 Preview generates up to 45 seconds of video with dialogue, music and sound effects in one pass. I sorted out what the official docs say, then made an Arceus battle from one prompt line and one first-frame image and analyzed it scene by scene."><meta name="twitter:image" content="https://aitryed.com/og.en.png"><link rel="canonical" href="https://aitryed.com/en/teardowns/games/kling-45/"><link rel="alternate" type="text/markdown" href="https://aitryed.com/en/teardowns/games/kling-45/index.md"><link rel="describedby" href="https://aitryed.com/en/llms.txt"><link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap"><link rel="alternate" hreflang="en" href="https://aitryed.com/en/teardowns/games/kling-45/"><link rel="alternate" hreflang="ko" href="https://aitryed.com/ko/teardowns/games/kling-45/"><link rel="alternate" hreflang="x-default" href="https://aitryed.com/en/teardowns/games/kling-45/"><link rel="stylesheet" href="/_astro/Shell.C4B3k1br.css"></head><body data-lang="en"><div class="shell" data-depth="2" data-sec="teardowns" data-cols="4"><div class="mobile-bar"><a href="/en/" aria-label="AI TRY · Home">AI TRY</a><button type="button" aria-controls="site-menu" aria-expanded="false"><span>Menu</span><span>Close</span></button></div><div id="site-menu" data-search-lang="en" data-search-none="nothing found"><nav class="col col-1"><div class="find" hidden><input type="search" id="q" autocomplete="off" spellcheck="false" placeholder="Search" aria-label="Search"><div class="fres" id="fres" role="listbox" aria-label="Search"></div></div><div class="secnav"><a href="/en/"><span class="n">00</span><span>Home</span></a><a href="/en/built/" data-sec="built"><span class="n">01</span><span>My tools</span></a><a href="/en/teardowns/" data-sec="teardowns" aria-current="page"><span class="n">02</span><span>What I took apart</span></a><a href="/en/writing/" data-sec="writing"><span class="n">03</span><span>Things I wrote</span></a><a href="/en/together/" data-sec="together"><span class="n">04</span><span>Written together</span></a><a href="/en/ai-issue/" data-sec="ai-issue"><span class="n">05</span><span>AI news today</span></a></div><div class="foot"><a class="lang" href="/ko/teardowns/games/kling-45/" hreflang="ko">한국어</a><a class="lang" href="/ja/built/moon-studio/pixling/" hreflang="ja">日本語</a><a class="gh" href="https://github.com/nobles92ts-ship-it" target="_blank" rel="noopener">GitHub ↗</a><a class="gh" href="/en/about/sponsor/">Sponsor</a></div></nav><nav class="col col-2" data-menu-label="02 What I took apart"><div class="col-head">02 What I took apart</div><div class="plist"><a href="/en/teardowns/harness/"><span class="t"><span>Agent harnesses</span><span class="kpi">24 pieces · individual verdicts</span></span><span class="s">What to run an agent on top of. Twenty-three analyses with individual adoption decisions; the old twenty-one-piece adoption tally remains a historical record.</span></a><a href="/en/teardowns/memory/"><span class="t"><span>Context and memory</span><span class="kpi">11 written · 0 code</span></span><span class="s">What goes up to the model and what stays outside. Across all eleven, not one line of code crossed over — only rules did.</span></a><a href="/en/teardowns/qa/"><span class="t"><span>QA automation</span><span class="kpi">13 pieces · prior 4.5 / 7</span></span><span class="s">Thirteen investigations into automation, cause-analysis, desktop- and phone-control tools, one formal-verification study, an essay on judgment models and a Windows settings tool. The earlier adoption ledger stays separate from the REA static probes and the experiment borrowed from formal verification.</span></a><a href="/en/teardowns/games/" aria-current="page"><span class="t"><span>Making games</span><span class="kpi">8 pieces · 0 code</span></span><span class="s">Eight investigations into games and their tools. Code adoption, executed checks, and proposed integrations are recorded separately.</span></a></div></nav><nav class="col col-s" data-menu-label="Making games"><div class="col-head">Subjects</div><div class="plist"><a href="/en/teardowns/games/elemental-sandbox/"><span class="t"><span>Elemental Sandbox</span><span class="kpi">1 rule → 43 places</span></span><span class="s">The effects are the least valuable part. One rule came across — record dimensionless, resolve dimensions every frame.</span></a><a href="/en/teardowns/games/openmmo/"><span class="t"><span>OpenMMO</span><span class="kpi">2 corrections to my own summary</span></span><span class="s">An MMORPG one developer took all the way to live service. Opening the code showed my README-based summary was wrong in two places.</span></a><a href="/en/teardowns/games/worldclaw/"><span class="t"><span>Hunyuan3D-WorldClaw</span><span class="kpi">0 code · 0 numbers</span></span><span class="s">A paper about building an editable 3D open world from one line of prompt. The repository has no code and the paper has no numbers.</span></a><a href="/en/teardowns/games/dynasty-warriors-origins/"><span class="t"><span>Dynasty Warriors Origins</span><span class="kpi">3 left of 12</span></span><span class="s">I went in to see what else to build into my game, and the first thing I found was something I no longer had to build.</span></a><a href="/en/teardowns/games/unity-releases/"><span class="t"><span>Recent Unity releases</span><span class="kpi">188 breaking</span></span><span class="s">Draw the week honestly and it was five release builds, nothing else. Inside them, though, was not a feature addition but a move.</span></a><a href="/en/teardowns/games/unreal-engine-skills/"><span class="t"><span>Unreal Engine Skills</span><span class="kpi">Editor untested</span></span><span class="s">Three skills explain how Claude reaches Unreal Editor tools. I inspected the repository, exercised its startup hook, and reproduced a Windows timeout outside an Unreal project.</span></a><a href="/en/teardowns/games/yoinks/"><span class="t"><span>yoinks — the size on the button wasn&#39;t the file it downloaded</span><span class="kpi">tool rejected · 3 harvested</span></span><span class="s">A terminal tool that turns a pasted video link into a file. I read the code and ran its format-picking logic on a real video, and the size shown on screen did not match what it actually downloads. I skipped the tool and moved three ideas into my own script.</span></a><a href="/en/teardowns/games/kling-45/" aria-current="page"><span class="t"><span>Analyzing Kling 4.5 · a 15-second battle from one prompt line</span><span class="kpi">4.5 Preview · one 480p draft</span></span><span class="s">Kling 4.5 Preview generates up to 45 seconds of video with dialogue, music and sound effects in one pass. I sorted out what the official docs say, then made an Arceus battle from one prompt line and one first-frame image and analyzed it scene by scene.</span></a></div></nav></div><main class="col col-3"><style>
+    @media (min-width: 901px) {
+      .doc > :is(h1, .sum, .meta, .docfoot),
+      .doc > .prose > * { max-width: none; }
+    }
+  </style><article class="doc"><div class="eyebrow"><span>What I took apart</span><span class="st">public</span></div><h1>Analyzing Kling 4.5 · a 15-second battle from one prompt line</h1><p class="sum">Kling 4.5 Preview generates up to 45 seconds of video with dialogue, music and sound effects in one pass. I sorted out what the official docs say, then made an Arceus battle from one prompt line and one first-frame image and analyzed it scene by scene.</p><div class="meta"><span>4.5 Preview · one 480p draft</span><a class="src" href="https://kling.ai/feature/kling-4-5-preview" target="_blank" rel="noopener">Kling 4.5 Preview feature page and FAQ — kling.ai/feature/kling-4-5-preview ↗</a><a class="src" href="https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access" target="_blank" rel="noopener">Kling 4.5 Preview launch blog — kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access ↗</a><span class="vw" id="vw" hidden></span></div><nav class="onthis" aria-label="On this page"><div class="oh">On this page</div><a href="#one-pass-gives-you-picture-and-sound-together">One pass gives you picture and sound together</a><a href="#the-whole-input-was-one-line-and-one-picture">The whole input was one line and one picture</a><a href="#seven-scenes-in-fifteen-seconds">Seven scenes in fifteen seconds</a><a href="#what-worked-and-what-didnt">What worked and what didn’t</a><a href="#what-i-didnt-do">What I didn’t do</a></nav><div class="prose"><p>Kling 4.5 Preview is the video model that Kling AI, Kuaishou’s video generation service, released on December 14, 2026. Give it text or an image and it returns <strong>3 to 45 seconds of video with dialogue, music and sound effects already attached</strong>, in a single pass. The weights are not public. You use it in the Kling web or desktop app, and the video is rendered on Kling’s servers.</p>
+<p>My input was one prompt line and one picture of Arceus. I ran a single 480p draft, which free accounts can do, and got a 15-second fight. That result is below. I trimmed only the first 1.08 seconds, where my source picture showed through unchanged. Everything else is as generated.</p>
+<figure style="margin:32px 0 28px;background:var(--card);border:1px solid var(--hair);border-radius:10px;padding:16px 8px 12px">
+  <video controls playsinline preload="metadata" poster="/images/kling45/arceus-battle-poster.webp" width="368" height="448" style="display:block;max-width:100%;width:368px;height:auto;margin-inline:auto;border-radius:6px"><source src="/images/kling45/arceus-battle.mp4" type="video/mp4" />Your browser cannot play this video.</video>
+  <figcaption style="margin-top:12px;font-size:12px;color:var(--gray);line-height:1.55">Kling 4.5 Preview, 480p draft, 13.96 s, with sound. Prompt (in Korean): "A scene of Arceus and evil Arceus fighting fiercely." Arceus is a Pokémon character; this is a personal experiment.</figcaption>
+</figure>
+<h2 id="one-pass-gives-you-picture-and-sound-together">One pass gives you picture and sound together</h2>
+<p>Most video models only make the picture, and sound gets added in a separate step. 4.5 Preview generates dialogue, music and effects alongside the frames, and the dialogue covers dozens of languages including Korean. Here is what the official feature page and FAQ state.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What Kling says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Length</td>
+<td>3 to 45 seconds per run, in one-second steps</td>
+</tr>
+<tr>
+<td>Sound</td>
+<td>Dialogue, music and effects generated together; two-channel stereo music</td>
+</tr>
+<tr>
+<td>Quality</td>
+<td>Check the idea as a 480p draft, then regenerate a 1080p final</td>
+</tr>
+<tr>
+<td>Inputs</td>
+<td>Text only · a first-frame image · first and last frame images</td>
+</tr>
+<tr>
+<td>Not available</td>
+<td>Intermediate keyframes, Omni Reference</td>
+</tr>
+<tr>
+<td>Where</td>
+<td>Web and desktop. Mobile is coming; API only for selected enterprises and developers</td>
+</tr>
+<tr>
+<td>Price</td>
+<td>480p drafts work without a paid plan (credits are spent). Subscribers get up to 50% off until Dec 21 (UTC−8), from $0.014 per second</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://kling.ai/feature/kling-4-5-preview">Feature page and FAQ</a> · <a href="https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access">Launch blog</a></p>
+<p>The row that matters most here is Inputs. The FAQ says the model runs <strong>only in Keyframes mode</strong> in the video workspace. So an image you upload is not a style reference. It becomes the <strong>literal opening frame</strong> of the clip, and that is exactly what showed up in my first second.</p>
+<h2 id="the-whole-input-was-one-line-and-one-picture">The whole input was one line and one picture</h2>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prompt</td>
+<td>One Korean line: 「아르세우스랑 악한 아르세우스가 치열하게 전투하는 장면」 (“a scene of Arceus and evil Arceus fighting fiercely”)</td>
+</tr>
+<tr>
+<td>First frame</td>
+<td>A single Arceus PNG on a transparent background</td>
+</tr>
+<tr>
+<td>Settings</td>
+<td>480p draft, 15 seconds</td>
+</tr>
+<tr>
+<td>File returned</td>
+<td>368×448, 24 fps, 15.04 s, AAC stereo</td>
+</tr>
+</tbody>
+</table>
+<p>The file carries three separate AI labels: a “KlingAI 4.5 Preview” watermark in the lower right, an “AI” tag in the upper left, and an <code>AIGC</code> entry in the file metadata (<code>ContentProducer: kling</code>). The official pages don’t mention any of them.</p>
+<h2 id="seven-scenes-in-fifteen-seconds">Seven scenes in fifteen seconds</h2>
+<figure style="margin:32px 0 28px;background:var(--card);border:1px solid var(--hair);border-radius:10px;padding:16px 8px 12px">
+  <img src="/images/kling45/arceus-storyboard.webp" alt="Eight stills from the trimmed clip, 0.3 s to 13.4 s: two Arceus on a grid stage, blue and yellow beams colliding, an ice crystal, a golden vortex, a pillar of light, and scattering fragments" width="1490" height="902" style="display:block;max-width:100%;height:auto;margin-inline:auto" />
+  <figcaption style="margin-top:12px;font-size:12px;color:var(--gray);line-height:1.55">Times refer to the trimmed clip. Every cut was chosen by the model.</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Scene</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–1.5 s</td>
+<td>The camera pulls back to reveal a digital grid arena with the two Arceus facing off</td>
+</tr>
+<tr>
+<td>1.5–3.5 s</td>
+<td>A blue beam and a yellow beam meet head-on</td>
+</tr>
+<tr>
+<td>3.5–5.5 s</td>
+<td>An ice crystal and a white sphere fill the frame</td>
+</tr>
+<tr>
+<td>6–7 s</td>
+<td>Close-up on an Arceus wearing its golden ring</td>
+</tr>
+<tr>
+<td>7.5–9 s</td>
+<td>A pillar of light rises from the empty arena</td>
+</tr>
+<tr>
+<td>9–12 s</td>
+<td>They clash again on either side of the pillar</td>
+</tr>
+<tr>
+<td>12.5–14 s</td>
+<td>The arena shatters and the clip ends</td>
+</tr>
+</tbody>
+</table>
+<p>I never split the prompt into shots. The model still built its own order of collision, crystal, close-up, pillar and collapse. On a spectrogram, the loud spikes line up with the collisions. Nothing in the audio looked like speech.</p>
+<h2 id="what-worked-and-what-didnt">What worked and what didn’t</h2>
+<table>
+<thead>
+<tr>
+<th>What worked</th>
+<th>Why I say so</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Seven scene changes still read as one clip</td>
+<td>Arena colours and beam colours hold to the end</td>
+</tr>
+<tr>
+<td>Effects land with the picture</td>
+<td>Audio peaks match the collision times</td>
+</tr>
+<tr>
+<td>Wide shots keep the design</td>
+<td>White body, golden ring and green gems survive across scenes</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>What didn’t</th>
+<th>Why I say so</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>My picture plays unchanged for the first second</td>
+<td>Keyframes mode makes it the opening frame, transparency checkerboard and all</td>
+</tr>
+<tr>
+<td>“Evil Arceus” never appears</td>
+<td>The opponent is the same white and gold; only the beam colour (blue vs yellow) tells them apart</td>
+</tr>
+<tr>
+<td>Close-ups smear</td>
+<td>In close shots and fast moves, the body and legs blur into each other</td>
+</tr>
+<tr>
+<td>No winner</td>
+<td>It ends on drifting fragments</td>
+</tr>
+</tbody>
+</table>
+<p>The one lesson: <strong>the first-frame slot sets the opening shot; it is not a reference slot.</strong> If all you want is to show the model what a character looks like, upload a finished scene with a background, or plan to trim the start. I cut 26 frames (1.08 s) in an editor.</p>
+<h2 id="what-i-didnt-do">What I didn’t do</h2>
+<ul>
+<li><strong>No 1080p final.</strong> One draft is all I ran, so I can’t say whether the final fixes the smearing.</li>
+<li><strong>No second run with the same input.</strong> I don’t know whether the scene order repeats or this run was luck.</li>
+<li><strong>No speech recognition on the audio.</strong> “No dialogue” comes from reading the spectrogram by eye.</li>
+<li><strong>No first-plus-last-frame test.</strong> Whether an evil Arceus image as the last frame would separate the two is the next experiment.</li>
+<li><strong>No timing or credit count</strong> for the generation.</li>
+</ul>
+</div><aside class="docfoot" aria-label="Sponsor"><a href="/en/built/moon-studio/">See games made at KKAEMOON-STUDIO →</a><a href="/en/about/sponsor/">Sponsor open-source tools &amp; collaborate →</a></aside></article><footer class="pagefoot"><span>© 2026 AI TRY</span><a class="badge" href="/ko/teardowns/games/kling-45/" hreflang="ko">Machine-assisted translation · Korean original</a><a href="/en/about/privacy/">Privacy</a><a href="/en/about/sponsor/">Sponsor</a><a href="mailto:kkaemoon@aitryed.com">kkaemoon@aitryed.com</a><span>aitryed.com</span></footer></main></div><script type="module">var e=document.querySelector(`.mobile-bar button`),t=document.getElementById(`site-menu`),{searchLang:n,searchNone:r}=t.dataset,i=t=>e.setAttribute(`aria-expanded`,String(t));e.addEventListener(`click`,()=>i(e.getAttribute(`aria-expanded`)!==`true`)),document.addEventListener(`keydown`,t=>{t.key===`Escape`&&t.target!==o&&e.getAttribute(`aria-expanded`)===`true`&&(i(!1),e.focus())});for(let[e,n]of t.querySelectorAll(`[data-menu-label]`).entries()){let t=n.querySelector(`.plist`),r=document.createElement(`button`);r.type=`button`,r.className=`menu-level`,r.textContent=n.dataset.menuLabel,t.id=`menu-level-`+e,r.setAttribute(`aria-controls`,t.id),r.setAttribute(`aria-expanded`,`false`),r.addEventListener(`click`,()=>{r.setAttribute(`aria-expanded`,String(r.getAttribute(`aria-expanded`)!==`true`))}),t.before(r)}var a=document.querySelector(`.find`),o=document.getElementById(`q`),s=document.getElementById(`fres`);if(a&&o&&s){a.hidden=!1;let t=null,c=null,l=-1,u=()=>c??=Promise.all([`/search-index-${n}.json`,`/search-index-${n}-feed.json`].map(e=>fetch(e).then(e=>e.json()))).then(e=>t=e.flat().filter(e=>e.l===n)),d=(e,t)=>{let n=0;for(let r of t){let t=e.t.toLowerCase(),i=(e.d||``).toLowerCase(),a=e.b.toLowerCase();if(t.includes(r))n+=12;else if(i.includes(r))n+=5;else if(a.includes(r))n+=2;else return 0}return n},f=(e,t)=>{let n=e.b.toLowerCase().indexOf(t);return n<0?e.d||``:(n>24?`…`:``)+e.b.slice(Math.max(0,n-24),n+76).trim()+`…`},p=()=>{let e=o.value.trim().toLowerCase();if(l=-1,!e){s.innerHTML=``,s.classList.remove(`on`);return}if(!t){u().then(p);return}let n=e.split(/\s+/).filter(Boolean),i=t.map(e=>[d(e,n),e]).filter(([e])=>e>0).sort((e,t)=>t[0]-e[0]).slice(0,10);s.classList.add(`on`),s.innerHTML=i.length?i.map(([,e])=>`<a href="${e.u}"><span class="fs">${e.s}</span><span class="ft">${e.t}</span><span class="fb">${f(e,n[0]).replace(/[<>&]/g,e=>({"<":`&lt;`,">":`&gt;`,"&":`&amp;`})[e])}</span></a>`).join(``):`<p class="fnone">${r}</p>`};o.addEventListener(`focus`,u,{once:!0}),o.addEventListener(`input`,p),o.addEventListener(`keydown`,e=>{let t=[...s.querySelectorAll(`a`)];if(e.key===`Escape`){o.value=``,p(),o.blur();return}t.length&&(e.key===`ArrowDown`||e.key===`ArrowUp`?(e.preventDefault(),l=(l+(e.key===`ArrowDown`?1:-1)+t.length)%t.length,t.forEach((e,t)=>e.classList.toggle(`sel`,t===l)),t[l].scrollIntoView({block:`nearest`})):e.key===`Enter`&&l>=0&&(e.preventDefault(),t[l].click()))}),document.addEventListener(`keydown`,t=>{t.key===`/`&&document.activeElement!==o&&(t.preventDefault(),e.offsetWidth&&i(!0),o.focus())}),document.addEventListener(`click`,e=>{a.contains(e.target)||(s.innerHTML=``,s.classList.remove(`on`))})}</script><script>(function(){const ep = "https://aitry-views.vercel.app/api/views";
+const one = "{n} views";
+const all = "Pages here have been opened {n} times.";
+const dl = "Downloaded {n} times so far";
+
+  (function () {
+    var nodes = document.querySelectorAll('.dl-n');
+    if (!ep || !nodes.length) return;
+    fetch(ep.replace(/views$/, 'downloads'), { mode: 'cors', credentials: 'omit' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || typeof d.total !== 'number') return;
+        var num = d.total.toLocaleString('en-US');
+        var label = dl.replace('{n}', num);
+        for (var i = 0; i < nodes.length; i++) {
+          var shown = Number((nodes[i].textContent || '').replace(/[^0-9]/g, ''));
+          if (!(d.total > shown)) continue;
+          nodes[i].textContent = num;
+          nodes[i].title = label;
+          nodes[i].setAttribute('aria-label', label);
+        }
+      })
+      .catch(function () {});
+  })();
+
+  (function () {
+    var el = document.getElementById('vw');
+    var elAll = document.getElementById('vwall');
+    if (!ep || (!el && !elAll)) return;
+
+    var path = location.pathname;
+    var key = 'vw:' + path;
+    var seen = false;
+    try { seen = sessionStorage.getItem(key) === '1'; } catch (e) { /* 사생활 모드 — 그냥 센다 */ }
+
+    var url = ep + '?p=' + encodeURIComponent(path) + (seen ? '&peek=1' : '');
+    fetch(url, { mode: 'cors', credentials: 'omit' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d) return;
+        try { sessionStorage.setItem(key, '1'); } catch (e) {}
+        var put = function (node, tmpl, n) {
+          if (!node || n === null || n === undefined) return;
+          var num = Number(n).toLocaleString();
+          var label = tmpl.replace('{n}', num);
+          node.textContent = num;
+          node.title = label;
+          node.setAttribute('role', 'img');
+          node.setAttribute('aria-label', label);
+          node.hidden = false;
+        };
+        put(el, one, d.page);
+        put(elAll, all, d.total);
+      })
+      .catch(function () { /* 카운터가 죽은 것뿐이다. 화면은 그대로 둔다. */ });
+  })();
+})();</script></body></html>

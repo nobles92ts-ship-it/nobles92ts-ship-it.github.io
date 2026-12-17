@@ -9,7 +9,7 @@
 
 ---
 
-**I tore down a well-made commercial game to see what else to build into my own action game. I went looking for things to add and the first thing I found was something I no longer had to build.**
+**I analyzed a well-made commercial game to see what else to build into my own action game. I went looking for things to add and the first thing I found was something I no longer had to build.**
 
 The subject is *Dynasty Warriors Origins*. It's a series about fighting hundreds of enemies at once, and this entry was worth a close look because **the series threw away its own signature.**
 
@@ -26,13 +26,13 @@ This entry **dropped all of it.** One protagonist. And it poured what it saved i
 1. **Depth in one character's action** — it dug into the feel
 2. **A battlefield that behaves like a war** — allies and enemies fight in places you are not
 
-**What a game throws away tells you what it spent on.** That is the first place I look when taking someone's game apart.
+**What a game throws away tells you what it spent on.** That is the first place I look when analyzing someone's game.
 
 ## Nine of twelve were already in my game
 
 I split it into twelve blocks and held each against mine. The result surprised me: **nine were already running in my game.**
 
-Was that wasted effort? The opposite. Before the teardown **I didn't know what was missing.** Confirming the nine made the **three that weren't there** show up precisely. All three were on the **battlefield** side.
+Was that wasted effort? The opposite. Before the analysis **I didn't know what was missing.** Confirming the nine made the **three that weren't there** show up precisely. All three were on the **battlefield** side.
 
 ## Take one — "a tug-of-war bar both fighters push"
 
@@ -87,7 +87,7 @@ A figure floats around about this game: **"10,000 enemies on screen."** I don't 
 
 ## The detailed record starts here
 
-**I went to lengthen the build list and came back having deleted a line.** I took the series reboot apart feature by feature to see what to port into my [wuxia action game](/en/built/moon-studio/wuxia/index.md). Of twelve skeletal systems, **nine were already ported and running**, and the remaining gap was **three battlefield-simulation systems.** But partway through, **something I had believed turned out to be wrong**, and a prerequisite I was sure I had to build **disappeared entirely.**
+**I went to lengthen the build list and came back having deleted a line.** I analyzed the series reboot feature by feature to see what to port into my [wuxia action game](/en/built/moon-studio/wuxia/index.md). Of twelve skeletal systems, **nine were already ported and running**, and the remaining gap was **three battlefield-simulation systems.** But partway through, **something I had believed turned out to be wrong**, and a prerequisite I was sure I had to build **disappeared entirely.**
 
 
 

@@ -1,15 +1,15 @@
 # Making games
 
-> Seven investigations into games and their tools. Code adoption, executed checks, and proposed integrations are recorded separately.
+> Eight investigations into games and their tools. Code adoption, executed checks, and proposed integrations are recorded separately.
 
-- Headline number: 7 pieces · 0 code
+- Headline number: 8 pieces · 0 code
 - Rendered page: https://aitryed.com/en/teardowns/games/
 - Other language: https://aitryed.com/ko/teardowns/games/index.md
 - Site guide for agents: https://aitryed.com/en/llms.txt
 
 ---
 
-"Making games" collects seven pieces where I opened up other people's games, game-making tools, and game research. Taking something apart usually implies copying the good bits over, and with games that almost never worked.
+"Making games" collects eight pieces where I opened up other people's games, game-making tools, and game research. Taking something apart usually implies copying the good bits over, and with games that almost never worked.
 
 ## Game parts don't fit my machine
 
@@ -32,6 +32,10 @@ Looking things up before building can feel like a detour, and once it turned out
 ## The seventh piece is a downloader for reference videos
 
 [yoinks](/en/teardowns/games/yoinks/index.md) is a terminal tool that saves a video link as a file. I did not take its code. On a real video I confirmed that the size shown on screen differed from the file it actually downloads, and I wrote that lesson into my own script.
+
+## The eighth piece is the video model Kling 4.5
+
+[Kling 4.5](/en/teardowns/games/kling-45/index.md) generates up to 45 seconds of video with sound in one pass. I analyzed a 15-second battle made from one prompt line and one picture, scene by scene, and confirmed that the uploaded picture becomes the opening shot rather than a reference.
 
 ## The detailed record starts here
 

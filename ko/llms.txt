@@ -1,6 +1,6 @@
 # AI TRY — 한국어
 
-> QA 12년차인 문형근이 「코드는 AI가 쓰고, 나는 어디서 깨지는지를 찾는다」는 방식으로 만든 것들을 모아 둔 개인 사이트. 직접 만들어 매일 돌리는 도구, 남의 레포·서비스를 뜯어본 기록, 커밋 메시지로는 안 되던 글 240편과 매일 아침 기계가 모으는 AI 소식.
+> QA 12년차인 문형근이 「코드는 AI가 쓰고, 나는 어디서 깨지는지를 찾는다」는 방식으로 만든 것들을 모아 둔 개인 사이트. 직접 만들어 매일 돌리는 도구, 남의 레포·서비스를 뜯어본 기록, 커밋 메시지로는 안 되던 글 241편과 매일 아침 기계가 모으는 AI 소식.
 
 목록을 읽기 전에 알아야 할 것 —
 
@@ -231,14 +231,15 @@
 - [QA 자동화 · phone-harness](https://aitryed.com/ko/teardowns/qa/phone-harness/index.md): Claude Code 같은 AI 에이전트가 실제 스마트폰을 직접 보고 누르게 해 주는 오픈소스 도구입니다. 소개 영상과 저장소 코드를 같이 읽었고, 제 일인 게임 화면은 이 도구도 못 읽어서 보류했습니다. 사용 통계가 기본으로 켜져 있다는 점은 코드로 확인했습니다.
 - [QA 자동화 · Freefall을 뜯어봤습니다 · 윈도우에서 어디까지 눌러 줄까](https://aitryed.com/ko/teardowns/qa/freefall/index.md): 화면을 보고 클릭하는 MIT 오픈소스 에이전트입니다. GitHub 코드에서 화면 캡처, 모델 선택, 입력 경로를 따라가고, 윈도우에서 로컬 모델로 게임 설정 버튼을 찾게 해 봤습니다.
 - [QA 자동화 · optimizerDuck — 윈도우 설정 61개를 한 화면에 모은 무료 최적화 도구](https://aitryed.com/ko/teardowns/qa/optimizer-duck/index.md): 인스타 릴스에서 «무료로 풀린 종결급 최적화 프로그램»으로 소개된 optimizerDuck을 원본까지 열어 봤습니다. 깃허브가 PC를 빠르게 해 주는 게 아니라, 깃허브에서 받은 프로그램이 윈도우 설정을 바꿉니다. 소스 6만 7천 줄을 읽었고, 판정은 «집 PC에서만, 골라서»입니다(2026-11-30).
-- [게임 만들기](https://aitryed.com/ko/teardowns/games/index.md): 게임과 제작 도구 일곱 편을 읽었습니다. 가져온 코드와 실행해 본 범위를 따로 적고, 연결을 확인하는 순서까지 살펴봅니다.
+- [게임 만들기](https://aitryed.com/ko/teardowns/games/index.md): 게임과 제작 도구 여덟 편을 읽었습니다. 가져온 코드와 실행해 본 범위를 따로 적고, 연결을 확인하는 순서까지 살펴봅니다.
 - [게임 만들기 · Elemental Sandbox](https://aitryed.com/ko/teardowns/games/elemental-sandbox/index.md): 이펙트가 가장 안 값나갑니다. 가져올 규칙은 하나 — 기록은 무차원으로, 치수는 매 프레임 해석.
 - [게임 만들기 · OpenMMO](https://aitryed.com/ko/teardowns/games/openmmo/index.md): 1인 개발자가 라이브까지 올린 MMORPG. README만 보고 쓴 제 요약이 코드를 열자 두 군데 틀렸습니다.
 - [게임 만들기 · Hunyuan3D-WorldClaw](https://aitryed.com/ko/teardowns/games/worldclaw/index.md): 프롬프트 한 줄로 편집 가능한 3D 오픈월드를 짓는다는 논문. 레포에 코드가 없고 논문에 수치가 없습니다.
-- [게임 만들기 · 진삼국무쌍 오리진](https://aitryed.com/ko/teardowns/games/dynasty-warriors-origins/index.md): 제 게임에 뭘 더 넣을지 보려고 뜯었는데, 안 만들어도 되는 것 하나를 먼저 찾았습니다.
+- [게임 만들기 · 진삼국무쌍 오리진](https://aitryed.com/ko/teardowns/games/dynasty-warriors-origins/index.md): 제 게임에 뭘 더 넣을지 보려고 분석했는데, 안 만들어도 되는 것 하나를 먼저 찾았습니다.
 - [게임 만들기 · 유니티 최근 업데이트](https://aitryed.com/ko/teardowns/games/unity-releases/index.md): 일주일 치를 정직하게 그으니 릴리스 5건이 전부였습니다. 그런데 그 안에 기능 추가가 아니라 이사가 들어 있었습니다.
 - [게임 만들기 · Unreal Engine Skills](https://aitryed.com/ko/teardowns/games/unreal-engine-skills/index.md): Claude가 언리얼 에디터를 다루는 연결 구조를 뜯었습니다. 스킬 3개와 시작 훅을 확인했고, Windows의 프로젝트 밖 탐색에서 시간 초과도 재현했습니다.
 - [게임 만들기 · yoinks — 보여 주는 크기와 받는 파일이 달랐다](https://aitryed.com/ko/teardowns/games/yoinks/index.md): 주소를 붙여넣으면 영상을 파일로 받아 주는 터미널 도구입니다. 코드를 읽고 그 선택 로직을 실제 영상에 돌려 보니, 화면에 적힌 크기와 실제로 받는 파일이 달랐습니다. 도구는 안 들이고, 쓸 만한 세 가지만 제 스크립트로 옮겼습니다.
+- [게임 만들기 · Kling 4.5를 분석했습니다 · 프롬프트 한 줄로 만든 15초 전투](https://aitryed.com/ko/teardowns/games/kling-45/index.md): 대사·음악·효과음까지 한 번에 최대 45초를 만드는 Kling 4.5 Preview의 기능을 공식 문서로 정리하고, 프롬프트 한 줄과 첫 프레임 이미지 한 장으로 아르세우스 전투 영상을 만들어 장면별로 분석했습니다.
 
 ## 쓴 글
 

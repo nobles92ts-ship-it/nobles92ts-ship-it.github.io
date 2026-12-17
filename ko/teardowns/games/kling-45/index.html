@@ -1,0 +1,240 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Kling 4.5를 분석했습니다 · 프롬프트 한 줄로 만든 15초 전투 — 게임 만들기</title><meta name="description" content="대사·음악·효과음까지 한 번에 최대 45초를 만드는 Kling 4.5 Preview의 기능을 공식 문서로 정리하고, 프롬프트 한 줄과 첫 프레임 이미지 한 장으로 아르세우스 전투 영상을 만들어 장면별로 분석했습니다."><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta property="og:type" content="website"><meta property="og:site_name" content="AI TRY"><meta property="og:title" content="Kling 4.5를 분석했습니다 · 프롬프트 한 줄로 만든 15초 전투 — 게임 만들기"><meta property="og:description" content="대사·음악·효과음까지 한 번에 최대 45초를 만드는 Kling 4.5 Preview의 기능을 공식 문서로 정리하고, 프롬프트 한 줄과 첫 프레임 이미지 한 장으로 아르세우스 전투 영상을 만들어 장면별로 분석했습니다."><meta property="og:url" content="https://aitryed.com/ko/teardowns/games/kling-45/"><meta property="og:image" content="https://aitryed.com/og.ko.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AI TRY — AI랑 같이 잡니다."><meta property="og:locale" content="ko_KR"><meta property="og:locale:alternate" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Kling 4.5를 분석했습니다 · 프롬프트 한 줄로 만든 15초 전투 — 게임 만들기"><meta name="twitter:description" content="대사·음악·효과음까지 한 번에 최대 45초를 만드는 Kling 4.5 Preview의 기능을 공식 문서로 정리하고, 프롬프트 한 줄과 첫 프레임 이미지 한 장으로 아르세우스 전투 영상을 만들어 장면별로 분석했습니다."><meta name="twitter:image" content="https://aitryed.com/og.ko.png"><link rel="canonical" href="https://aitryed.com/ko/teardowns/games/kling-45/"><link rel="alternate" type="text/markdown" href="https://aitryed.com/ko/teardowns/games/kling-45/index.md"><link rel="describedby" href="https://aitryed.com/ko/llms.txt"><link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap"><link rel="alternate" hreflang="ko" href="https://aitryed.com/ko/teardowns/games/kling-45/"><link rel="alternate" hreflang="en" href="https://aitryed.com/en/teardowns/games/kling-45/"><link rel="alternate" hreflang="x-default" href="https://aitryed.com/en/teardowns/games/kling-45/"><link rel="stylesheet" href="/_astro/Shell.C4B3k1br.css"></head><body data-lang="ko"><div class="shell" data-depth="2" data-sec="teardowns" data-cols="4"><div class="mobile-bar"><a href="/ko/" aria-label="AI TRY · 홈">AI TRY</a><button type="button" aria-controls="site-menu" aria-expanded="false"><span>메뉴</span><span>닫기</span></button></div><div id="site-menu" data-search-lang="ko" data-search-none="없음"><nav class="col col-1"><div class="find" hidden><input type="search" id="q" autocomplete="off" spellcheck="false" placeholder="검색" aria-label="검색"><div class="fres" id="fres" role="listbox" aria-label="검색"></div></div><div class="secnav"><a href="/ko/"><span class="n">00</span><span>홈</span></a><a href="/ko/built/" data-sec="built"><span class="n">01</span><span>만든 도구</span></a><a href="/ko/teardowns/" data-sec="teardowns" aria-current="page"><span class="n">02</span><span>뜯어본 생각</span></a><a href="/ko/writing/" data-sec="writing"><span class="n">03</span><span>쓴 글</span></a><a href="/ko/together/" data-sec="together"><span class="n">04</span><span>함께 쓴 글</span></a><a href="/ko/ai-issue/" data-sec="ai-issue"><span class="n">05</span><span>오늘의 AI 소식</span></a></div><div class="foot"><a class="lang" href="/en/teardowns/games/kling-45/" hreflang="en">English</a><a class="lang" href="/ja/built/moon-studio/pixling/" hreflang="ja">日本語</a><a class="gh" href="https://github.com/nobles92ts-ship-it" target="_blank" rel="noopener">GitHub ↗</a><a class="gh" href="/ko/about/sponsor/">후원 · 협업</a></div></nav><nav class="col col-2" data-menu-label="02 뜯어본 생각"><div class="col-head">02 뜯어본 생각</div><div class="plist"><a href="/ko/teardowns/harness/"><span class="t"><span>에이전트 하네스</span><span class="kpi">24편 · 개별 판정</span></span><span class="s">에이전트를 무엇 위에서 돌릴 것인가. 스물네 편의 분석과 각자의 도입 판정을 모았습니다. 과거 21편 당시의 채택 집계도 그 시점의 기록으로 남겼습니다.</span></a><a href="/ko/teardowns/memory/"><span class="t"><span>컨텍스트와 기억</span><span class="kpi">11편 · 코드 0</span></span><span class="s">무엇을 올려보내고 무엇을 남길 것인가. 열한 편 다 코드는 한 줄도 안 넘어왔고 규칙만 남았습니다.</span></a><a href="/ko/teardowns/qa/"><span class="t"><span>QA 자동화</span><span class="kpi">13편 · 기존 적용 4.5 / 7</span></span><span class="s">자동화·원인 조사·데스크톱과 스마트폰 조작 도구와 형식 검증 연구, 판정 모델에 관한 글, 윈도우 설정 도구까지 열세 편입니다. 기존 기법 적용 4.5 / 7, REA 정적 시험 두 종류, 형식 검증에서 옮긴 실험 하나를 구분해 기록합니다.</span></a><a href="/ko/teardowns/games/" aria-current="page"><span class="t"><span>게임 만들기</span><span class="kpi">8편 · 코드 0</span></span><span class="s">게임과 제작 도구 여덟 편을 읽었습니다. 가져온 코드와 실행해 본 범위를 따로 적고, 연결을 확인하는 순서까지 살펴봅니다.</span></a></div></nav><nav class="col col-s" data-menu-label="게임 만들기"><div class="col-head">분석 자료</div><div class="plist"><a href="/ko/teardowns/games/elemental-sandbox/"><span class="t"><span>Elemental Sandbox</span><span class="kpi">규칙 1 → 43곳</span></span><span class="s">이펙트가 가장 안 값나갑니다. 가져올 규칙은 하나 — 기록은 무차원으로, 치수는 매 프레임 해석.</span></a><a href="/ko/teardowns/games/openmmo/"><span class="t"><span>OpenMMO</span><span class="kpi">내 요약 2건 정정</span></span><span class="s">1인 개발자가 라이브까지 올린 MMORPG. README만 보고 쓴 제 요약이 코드를 열자 두 군데 틀렸습니다.</span></a><a href="/ko/teardowns/games/worldclaw/"><span class="t"><span>Hunyuan3D-WorldClaw</span><span class="kpi">코드 0 · 수치 0</span></span><span class="s">프롬프트 한 줄로 편집 가능한 3D 오픈월드를 짓는다는 논문. 레포에 코드가 없고 논문에 수치가 없습니다.</span></a><a href="/ko/teardowns/games/dynasty-warriors-origins/"><span class="t"><span>진삼국무쌍 오리진</span><span class="kpi">골격 12 중 남은 3</span></span><span class="s">제 게임에 뭘 더 넣을지 보려고 분석했는데, 안 만들어도 되는 것 하나를 먼저 찾았습니다.</span></a><a href="/ko/teardowns/games/unity-releases/"><span class="t"><span>유니티 최근 업데이트</span><span class="kpi">breaking 188</span></span><span class="s">일주일 치를 정직하게 그으니 릴리스 5건이 전부였습니다. 그런데 그 안에 기능 추가가 아니라 이사가 들어 있었습니다.</span></a><a href="/ko/teardowns/games/unreal-engine-skills/"><span class="t"><span>Unreal Engine Skills</span><span class="kpi">실구동 미검증</span></span><span class="s">Claude가 언리얼 에디터를 다루는 연결 구조를 뜯었습니다. 스킬 3개와 시작 훅을 확인했고, Windows의 프로젝트 밖 탐색에서 시간 초과도 재현했습니다.</span></a><a href="/ko/teardowns/games/yoinks/"><span class="t"><span>yoinks — 보여 주는 크기와 받는 파일이 달랐다</span><span class="kpi">도구 기각 · 수확 3</span></span><span class="s">주소를 붙여넣으면 영상을 파일로 받아 주는 터미널 도구입니다. 코드를 읽고 그 선택 로직을 실제 영상에 돌려 보니, 화면에 적힌 크기와 실제로 받는 파일이 달랐습니다. 도구는 안 들이고, 쓸 만한 세 가지만 제 스크립트로 옮겼습니다.</span></a><a href="/ko/teardowns/games/kling-45/" aria-current="page"><span class="t"><span>Kling 4.5를 분석했습니다 · 프롬프트 한 줄로 만든 15초 전투</span><span class="kpi">4.5 Preview · 480p 초안 1회</span></span><span class="s">대사·음악·효과음까지 한 번에 최대 45초를 만드는 Kling 4.5 Preview의 기능을 공식 문서로 정리하고, 프롬프트 한 줄과 첫 프레임 이미지 한 장으로 아르세우스 전투 영상을 만들어 장면별로 분석했습니다.</span></a></div></nav></div><main class="col col-3"><style>
+    @media (min-width: 901px) {
+      .doc > :is(h1, .sum, .meta, .docfoot),
+      .doc > .prose > * { max-width: none; }
+    }
+  </style><article class="doc"><div class="eyebrow"><span>뜯어본 생각</span><span class="st">공개</span></div><h1>Kling 4.5를 분석했습니다 · 프롬프트 한 줄로 만든 15초 전투</h1><p class="sum">대사·음악·효과음까지 한 번에 최대 45초를 만드는 Kling 4.5 Preview의 기능을 공식 문서로 정리하고, 프롬프트 한 줄과 첫 프레임 이미지 한 장으로 아르세우스 전투 영상을 만들어 장면별로 분석했습니다.</p><div class="meta"><span>4.5 Preview · 480p 초안 1회</span><a class="src" href="https://kling.ai/feature/kling-4-5-preview" target="_blank" rel="noopener">Kling 4.5 Preview 기능 안내와 FAQ — kling.ai/feature/kling-4-5-preview ↗</a><a class="src" href="https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access" target="_blank" rel="noopener">Kling 4.5 Preview 출시 블로그 — kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access ↗</a><span class="vw" id="vw" hidden></span></div><nav class="onthis" aria-label="이 글의 절"><div class="oh">이 글의 절</div><a href="#kling-45-preview는-한-번에-소리까지-만듭니다">Kling 4.5 Preview는 한 번에 소리까지 만듭니다</a><a href="#넣은-것은-한-줄과-그림-한-장뿐입니다">넣은 것은 한 줄과 그림 한 장뿐입니다</a><a href="#15초-동안-일곱-장면이-이어졌습니다">15초 동안 일곱 장면이 이어졌습니다</a><a href="#잘-된-것과-안-된-것">잘 된 것과 안 된 것</a><a href="#못-한-것">못 한 것</a></nav><div class="prose"><p>Kling 4.5 Preview는 중국 콰이쇼우(Kuaishou)의 영상 생성 서비스 Kling AI가 2026년 12월 14일에 내놓은 영상 모델입니다. 글이나 그림을 넣으면 <strong>대사·음악·효과음이 붙은 영상을 한 번에 3~45초</strong> 만들어 줍니다. 모델은 공개되지 않아 Kling 웹과 데스크톱 앱에서 씁니다. 영상은 Kling 서버에서 만들어집니다.</p>
+<p>이번에는 프롬프트 한 줄과 아르세우스 그림 한 장을 넣었습니다. 무료로 열린 480p 초안으로 한 번 뽑았더니 15초짜리 전투가 나왔습니다. 아래가 그 결과물입니다. 그림이 그대로 비치던 첫 1.08초만 잘라 냈고, 나머지는 손대지 않았습니다.</p>
+<figure style="margin:32px 0 28px;background:var(--card);border:1px solid var(--hair);border-radius:10px;padding:16px 8px 12px">
+  <video controls playsinline preload="metadata" poster="/images/kling45/arceus-battle-poster.webp" width="368" height="448" style="display:block;max-width:100%;width:368px;height:auto;margin-inline:auto;border-radius:6px"><source src="/images/kling45/arceus-battle.mp4" type="video/mp4" />영상을 재생할 수 없는 브라우저입니다.</video>
+  <figcaption style="margin-top:12px;font-size:12px;color:var(--gray);line-height:1.55">Kling 4.5 Preview 480p 초안 · 13.96초 · 소리 있음. 프롬프트: 「아르세우스랑 악한 아르세우스가 치열하게 전투하는 장면」. 아르세우스는 포켓몬 캐릭터이며, 이 영상은 개인 실험입니다.</figcaption>
+</figure>
+<h2 id="kling-45-preview는-한-번에-소리까지-만듭니다">Kling 4.5 Preview는 한 번에 소리까지 만듭니다</h2>
+<p>영상 생성 모델은 보통 그림만 만들고, 소리는 따로 입힙니다. 4.5 Preview는 영상과 함께 대사, 음악, 효과음을 만듭니다. 대사는 한국어를 포함해 수십 개 언어를 지원합니다. 아래는 공식 기능 안내와 FAQ에 적힌 내용입니다.</p>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>공식 안내</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>길이</td>
+<td>한 번에 3~45초, 1초 단위로 고름</td>
+</tr>
+<tr>
+<td>소리</td>
+<td>대사·음악·효과음을 같이 생성, 음악은 2채널 스테레오</td>
+</tr>
+<tr>
+<td>화질</td>
+<td>480p 초안으로 먼저 확인하고, 마음에 들면 1080p 최종본을 다시 생성</td>
+</tr>
+<tr>
+<td>넣을 수 있는 것</td>
+<td>글만 · 첫 프레임 이미지 · 첫 프레임과 마지막 프레임 이미지</td>
+</tr>
+<tr>
+<td>안 되는 것</td>
+<td>중간 키프레임, Omni Reference(인물·물건 참조 이미지)</td>
+</tr>
+<tr>
+<td>쓰는 곳</td>
+<td>웹·데스크톱. 모바일은 준비 중, API는 일부 기업·개발자에게만</td>
+</tr>
+<tr>
+<td>요금</td>
+<td>480p 초안은 유료 구독 없이 가능(크레딧 차감). 구독자는 12월 21일(UTC−8)까지 최대 50% 할인, 초당 $0.014부터</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://kling.ai/feature/kling-4-5-preview">기능 안내와 FAQ</a> · <a href="https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access">출시 블로그</a></p>
+<p>이 표에서 눈여겨볼 줄은 「넣을 수 있는 것」입니다. FAQ에는 이 모델이 영상 생성 화면에서 <strong>키프레임 모드로만</strong> 돈다고 적혀 있습니다. 그림을 넣으면 그 그림이 참고 자료가 아니라 영상의 <strong>첫 장면 그 자체</strong>가 된다는 뜻입니다. 이 차이가 결과물 첫 1초에 그대로 나타났습니다.</p>
+<h2 id="넣은-것은-한-줄과-그림-한-장뿐입니다">넣은 것은 한 줄과 그림 한 장뿐입니다</h2>
+<table>
+<thead>
+<tr>
+<th>넣은 것</th>
+<th>값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>프롬프트</td>
+<td>「아르세우스랑 악한 아르세우스가 치열하게 전투하는 장면」 한 줄</td>
+</tr>
+<tr>
+<td>첫 프레임</td>
+<td>투명 배경의 아르세우스 PNG 한 장</td>
+</tr>
+<tr>
+<td>설정</td>
+<td>480p 초안, 15초</td>
+</tr>
+<tr>
+<td>받은 파일</td>
+<td>368×448, 24fps, 15.04초, AAC 스테레오</td>
+</tr>
+</tbody>
+</table>
+<p>받은 파일에는 AI가 만든 영상이라는 표시가 세 겹으로 붙어 있었습니다. 화면 오른쪽 아래의 「KlingAI 4.5 Preview」 워터마크, 왼쪽 위의 「AI」 글자, 그리고 파일 정보 안의 <code>AIGC</code> 꼬리표(<code>ContentProducer: kling</code>)입니다. 공식 문서는 이 표시를 따로 설명하지 않습니다.</p>
+<h2 id="15초-동안-일곱-장면이-이어졌습니다">15초 동안 일곱 장면이 이어졌습니다</h2>
+<figure style="margin:32px 0 28px;background:var(--card);border:1px solid var(--hair);border-radius:10px;padding:16px 8px 12px">
+  <img src="/images/kling45/arceus-storyboard.webp" alt="잘라 낸 영상에서 0.3초부터 13.4초까지 뽑은 여덟 장면. 격자 무대에 선 두 아르세우스, 파란 빛과 노란 빛의 충돌, 얼음 결정, 금빛 소용돌이, 빛기둥, 흩어지는 조각" width="1490" height="902" style="display:block;max-width:100%;height:auto;margin-inline:auto" />
+  <figcaption style="margin-top:12px;font-size:12px;color:var(--gray);line-height:1.55">잘라 낸 영상 기준 시각. 장면 전환은 모두 모델이 정했습니다.</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th>시각</th>
+<th>장면</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0~1.5초</td>
+<td>카메라가 뒤로 빠지며 디지털 격자 무대가 드러나고, 두 아르세우스가 마주 섭니다</td>
+</tr>
+<tr>
+<td>1.5~3.5초</td>
+<td>파란 빛줄기와 노란 빛줄기가 정면으로 부딪힙니다</td>
+</tr>
+<tr>
+<td>3.5~5.5초</td>
+<td>얼음 결정과 흰 구체가 화면을 가득 채웁니다</td>
+</tr>
+<tr>
+<td>6~7초</td>
+<td>금빛 고리를 두른 아르세우스를 가까이 잡습니다</td>
+</tr>
+<tr>
+<td>7.5~9초</td>
+<td>빈 무대 한가운데에서 빛기둥이 솟습니다</td>
+</tr>
+<tr>
+<td>9~12초</td>
+<td>빛기둥 양쪽에서 다시 맞부딪힙니다</td>
+</tr>
+<tr>
+<td>12.5~14초</td>
+<td>무대가 조각나 흩어지며 끝납니다</td>
+</tr>
+</tbody>
+</table>
+<p>프롬프트에는 장면을 나눠 적지 않았습니다. 그런데도 충돌, 결정, 클로즈업, 빛기둥, 붕괴로 이어지는 순서를 모델이 스스로 짰습니다. 소리를 주파수 그림으로 펼쳐 보면 큰 소리가 튀는 지점이 충돌 장면과 맞습니다. 대사로 보이는 소리는 없었습니다.</p>
+<h2 id="잘-된-것과-안-된-것">잘 된 것과 안 된 것</h2>
+<table>
+<thead>
+<tr>
+<th>잘 된 것</th>
+<th>왜 그렇게 보았나</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장면이 일곱 번 바뀌어도 한 영상으로 이어진다</td>
+<td>무대 색과 빛의 색이 끝까지 유지됐다</td>
+</tr>
+<tr>
+<td>효과음이 화면과 같이 나온다</td>
+<td>소리가 커지는 순간과 충돌 장면의 시각이 맞았다</td>
+</tr>
+<tr>
+<td>멀리 잡은 장면에서는 생김새가 남는다</td>
+<td>흰 몸, 금빛 고리, 초록 보석이 장면을 넘어 유지됐다</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>안 된 것</th>
+<th>왜 그렇게 보았나</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>첫 1초에 넣은 그림이 그대로 나온다</td>
+<td>키프레임 모드라 첫 장면이 곧 그 그림이다. 투명 배경 격자까지 보였다</td>
+</tr>
+<tr>
+<td>「악한 아르세우스」가 구분되지 않는다</td>
+<td>상대도 같은 흰색·금색이다. 두 편을 가르는 건 빛의 색(파랑과 노랑)뿐이었다</td>
+</tr>
+<tr>
+<td>가까이 잡은 장면은 형태가 뭉개진다</td>
+<td>클로즈업과 빠른 동작에서 몸과 다리가 겹쳐 흐려졌다</td>
+</tr>
+<tr>
+<td>승부가 나지 않고 끝난다</td>
+<td>마지막은 흩어지는 조각뿐이다</td>
+</tr>
+</tbody>
+</table>
+<p>배운 것은 하나입니다. <strong>첫 프레임 칸은 참고 그림을 넣는 자리가 아니라 첫 장면을 정하는 자리입니다.</strong> 캐릭터 모양만 알려 주고 싶었다면, 배경까지 그려진 장면을 넣거나 앞부분을 잘라 낼 생각을 해야 합니다. 이번에는 영상 편집으로 26프레임(1.08초)을 잘라 냈습니다.</p>
+<h2 id="못-한-것">못 한 것</h2>
+<ul>
+<li><strong>1080p 최종본은 만들지 않았습니다.</strong> 초안 한 번이 전부라, 최종본에서 뭉개짐이 줄어드는지는 모릅니다.</li>
+<li><strong>같은 입력으로 다시 뽑지 않았습니다.</strong> 장면 순서가 매번 비슷하게 나오는지, 이번 한 번이 운이었는지 모릅니다.</li>
+<li><strong>소리를 음성 인식으로 돌리지 않았습니다.</strong> 대사가 없다는 판단은 주파수 그림을 눈으로 본 것입니다.</li>
+<li><strong>첫·끝 프레임 두 장을 넣는 방식은 시험하지 않았습니다.</strong> 악한 아르세우스 그림을 끝 프레임에 넣었으면 구분이 됐을지는 다음 시험입니다.</li>
+<li><strong>생성 시간과 쓴 크레딧은 재지 않았습니다.</strong></li>
+</ul>
+</div><aside class="docfoot" aria-label="후원 · 협업"><a href="/ko/built/moon-studio/">깨문스튜디오 게임 보러 가기 →</a><a href="/ko/about/sponsor/">오픈소스 후원 · 협업 문의 →</a></aside></article><footer class="pagefoot"><span>© 2026 AI TRY</span><a href="/ko/about/privacy/">개인정보처리방침</a><a href="/ko/about/sponsor/">후원 · 협업</a><a href="mailto:kkaemoon@aitryed.com">kkaemoon@aitryed.com</a><span>aitryed.com</span></footer></main></div><script type="module">var e=document.querySelector(`.mobile-bar button`),t=document.getElementById(`site-menu`),{searchLang:n,searchNone:r}=t.dataset,i=t=>e.setAttribute(`aria-expanded`,String(t));e.addEventListener(`click`,()=>i(e.getAttribute(`aria-expanded`)!==`true`)),document.addEventListener(`keydown`,t=>{t.key===`Escape`&&t.target!==o&&e.getAttribute(`aria-expanded`)===`true`&&(i(!1),e.focus())});for(let[e,n]of t.querySelectorAll(`[data-menu-label]`).entries()){let t=n.querySelector(`.plist`),r=document.createElement(`button`);r.type=`button`,r.className=`menu-level`,r.textContent=n.dataset.menuLabel,t.id=`menu-level-`+e,r.setAttribute(`aria-controls`,t.id),r.setAttribute(`aria-expanded`,`false`),r.addEventListener(`click`,()=>{r.setAttribute(`aria-expanded`,String(r.getAttribute(`aria-expanded`)!==`true`))}),t.before(r)}var a=document.querySelector(`.find`),o=document.getElementById(`q`),s=document.getElementById(`fres`);if(a&&o&&s){a.hidden=!1;let t=null,c=null,l=-1,u=()=>c??=Promise.all([`/search-index-${n}.json`,`/search-index-${n}-feed.json`].map(e=>fetch(e).then(e=>e.json()))).then(e=>t=e.flat().filter(e=>e.l===n)),d=(e,t)=>{let n=0;for(let r of t){let t=e.t.toLowerCase(),i=(e.d||``).toLowerCase(),a=e.b.toLowerCase();if(t.includes(r))n+=12;else if(i.includes(r))n+=5;else if(a.includes(r))n+=2;else return 0}return n},f=(e,t)=>{let n=e.b.toLowerCase().indexOf(t);return n<0?e.d||``:(n>24?`…`:``)+e.b.slice(Math.max(0,n-24),n+76).trim()+`…`},p=()=>{let e=o.value.trim().toLowerCase();if(l=-1,!e){s.innerHTML=``,s.classList.remove(`on`);return}if(!t){u().then(p);return}let n=e.split(/\s+/).filter(Boolean),i=t.map(e=>[d(e,n),e]).filter(([e])=>e>0).sort((e,t)=>t[0]-e[0]).slice(0,10);s.classList.add(`on`),s.innerHTML=i.length?i.map(([,e])=>`<a href="${e.u}"><span class="fs">${e.s}</span><span class="ft">${e.t}</span><span class="fb">${f(e,n[0]).replace(/[<>&]/g,e=>({"<":`&lt;`,">":`&gt;`,"&":`&amp;`})[e])}</span></a>`).join(``):`<p class="fnone">${r}</p>`};o.addEventListener(`focus`,u,{once:!0}),o.addEventListener(`input`,p),o.addEventListener(`keydown`,e=>{let t=[...s.querySelectorAll(`a`)];if(e.key===`Escape`){o.value=``,p(),o.blur();return}t.length&&(e.key===`ArrowDown`||e.key===`ArrowUp`?(e.preventDefault(),l=(l+(e.key===`ArrowDown`?1:-1)+t.length)%t.length,t.forEach((e,t)=>e.classList.toggle(`sel`,t===l)),t[l].scrollIntoView({block:`nearest`})):e.key===`Enter`&&l>=0&&(e.preventDefault(),t[l].click()))}),document.addEventListener(`keydown`,t=>{t.key===`/`&&document.activeElement!==o&&(t.preventDefault(),e.offsetWidth&&i(!0),o.focus())}),document.addEventListener(`click`,e=>{a.contains(e.target)||(s.innerHTML=``,s.classList.remove(`on`))})}</script><script>(function(){const ep = "https://aitry-views.vercel.app/api/views";
+const one = "조회 {n}";
+const all = "여기 있는 글이 지금까지 {n}번 열렸습니다.";
+const dl = "지금까지 {n}번 받았습니다";
+
+  (function () {
+    var nodes = document.querySelectorAll('.dl-n');
+    if (!ep || !nodes.length) return;
+    fetch(ep.replace(/views$/, 'downloads'), { mode: 'cors', credentials: 'omit' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || typeof d.total !== 'number') return;
+        var num = d.total.toLocaleString('en-US');
+        var label = dl.replace('{n}', num);
+        for (var i = 0; i < nodes.length; i++) {
+          var shown = Number((nodes[i].textContent || '').replace(/[^0-9]/g, ''));
+          if (!(d.total > shown)) continue;
+          nodes[i].textContent = num;
+          nodes[i].title = label;
+          nodes[i].setAttribute('aria-label', label);
+        }
+      })
+      .catch(function () {});
+  })();
+
+  (function () {
+    var el = document.getElementById('vw');
+    var elAll = document.getElementById('vwall');
+    if (!ep || (!el && !elAll)) return;
+
+    var path = location.pathname;
+    var key = 'vw:' + path;
+    var seen = false;
+    try { seen = sessionStorage.getItem(key) === '1'; } catch (e) { /* 사생활 모드 — 그냥 센다 */ }
+
+    var url = ep + '?p=' + encodeURIComponent(path) + (seen ? '&peek=1' : '');
+    fetch(url, { mode: 'cors', credentials: 'omit' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d) return;
+        try { sessionStorage.setItem(key, '1'); } catch (e) {}
+        var put = function (node, tmpl, n) {
+          if (!node || n === null || n === undefined) return;
+          var num = Number(n).toLocaleString();
+          var label = tmpl.replace('{n}', num);
+          node.textContent = num;
+          node.title = label;
+          node.setAttribute('role', 'img');
+          node.setAttribute('aria-label', label);
+          node.hidden = false;
+        };
+        put(el, one, d.page);
+        put(elAll, all, d.total);
+      })
+      .catch(function () { /* 카운터가 죽은 것뿐이다. 화면은 그대로 둔다. */ });
+  })();
+})();</script></body></html>
