@@ -2,7 +2,7 @@
 
 > A free Windows game where pixel creatures live in the corner of your screen. Catch them, raise them, send them into gyms. No game window, it runs while you work.
 
-- Headline number: v0.4.7 beta · Windows · Mac · free
+- Headline number: v0.4.8 beta · Windows · Mac · free
 - Rendered page: https://aitryed.com/en/built/moon-studio/pixling/
 - Other language: https://aitryed.com/ko/built/moon-studio/pixling/index.md
 - Site guide for agents: https://aitryed.com/en/llms.txt
@@ -15,7 +15,7 @@
 <div class="k-stage"><img class="k-pet" src="/games/pixling/hero.webp" width="720" height="320" alt="Pikachu and Charizard with a Poké Ball on the Pokémon gym side; Gabumon and WarGreymon with a Digivice on the Digimon arena side — Kkaeal key art"><p class="k-gone" role="status">All hidden. Press \ again to bring them back.</p></div>
 </header>
 <section class="k-getbox" aria-label="Download">
-<div class="k-getl"><p class="k-one">While you work, they wander around, fight and grow on their own. Catch and raise them for free on Windows or Mac.</p><p class="k-info"><span>v0.4.7 beta · about 495 MB · free</span></p></div>
+<div class="k-getl"><p class="k-one">While you work, they wander around, fight and grow on their own. Catch and raise them for free on Windows or Mac.</p><p class="k-info"><span>v0.4.8 beta · about 495 MB · free</span></p></div>
 <div class="k-getr"><a class="k-btn" href="https://github.com/nobles92ts-ship-it/pixling-download/releases/latest/download/Kkaeal.zip">Download free<small>Windows</small></a><a class="k-btn" href="https://github.com/nobles92ts-ship-it/pixling-download-mac/releases/latest/download/Kkaeal-macOS-arm64.dmg">Download for Mac<small>Apple Silicon · macOS 14+</small></a></div>
 <div class="k-phone">The phone version is in progress. For now, <b>open this page on a PC</b> to download.<button type="button" id="k-copy" data-done="Copied">Copy link</button></div>
 </section>
@@ -53,7 +53,7 @@
 <h2>Where to get it, what it runs on</h2>
 <ul class="k-rows">
 <li><div><b>GitHub</b><span>Kkaeal.zip · about 495 MB</span></div><a class="k-rowbtn" href="https://github.com/nobles92ts-ship-it/pixling-download/releases/latest/download/Kkaeal.zip">Download ↓</a></li>
-<li><div><b>Mac</b><span>Kkaeal-macOS-arm64.dmg · v0.4.7 · about 511 MB · Apple Silicon (M1+) · macOS 14 or later</span></div><a class="k-rowbtn" href="https://github.com/nobles92ts-ship-it/pixling-download-mac/releases/latest/download/Kkaeal-macOS-arm64.dmg">Download ↓</a></li>
+<li><div><b>Mac</b><span>Kkaeal-macOS-arm64.dmg · v0.4.8 · about 536 MB · Apple Silicon (M1+) · macOS 14 or later</span></div><a class="k-rowbtn" href="https://github.com/nobles92ts-ship-it/pixling-download-mac/releases/latest/download/Kkaeal-macOS-arm64.dmg">Download ↓</a></li>
 <li><div><b>itch.io</b><span>If the link above doesn't work</span></div><a class="k-rowbtn k-ghost" href="https://nobles92ts-ship-it.itch.io/pixling">Open ↗</a></li>
 </ul>
 <table class="k-env">
@@ -69,7 +69,8 @@
 </table>
 <h3 class="k-h3">Versions</h3>
 <ul class="k-rows k-vers">
-<li><div><b>v0.4.7 <i>Latest</i></b><span>495 MB · 2026-12-16 · Hub and collection updates, plus story fixes</span></div><a class="k-link" href="https://github.com/nobles92ts-ship-it/pixling-download/releases/tag/v0.4.7">What's new ↗</a></li>
+<li><div><b>v0.4.8 <i>Latest</i></b><span>495 MB · 2026-12-17 · Separate ranked decks and story progression fixes</span></div><a class="k-link" href="https://github.com/nobles92ts-ship-it/pixling-download/releases/tag/v0.4.8">What's new ↗</a></li>
+<li><div><b>v0.4.7</b><span>495 MB · 2026-12-16 · Hub and collection updates, plus story fixes</span></div><a class="k-link" href="https://github.com/nobles92ts-ship-it/pixling-download/releases/tag/v0.4.7">What's new ↗</a></li>
 <li><div><b>v0.4.6</b><span>495 MB · 2026-12-14 · Fixed Seoryeong directions for completed Hoenn saves</span></div><a class="k-link" href="https://github.com/nobles92ts-ship-it/pixling-download/releases/tag/v0.4.6">What's new ↗</a></li>
 <li><div><b>v0.4.5</b><span>495 MB · 2026-12-14 · Generation 4 story, activity ledger, and operator inbox</span></div><a class="k-link" href="https://github.com/nobles92ts-ship-it/pixling-download/releases/tag/v0.4.5">What's new ↗</a></li>
 <li><div><b>v0.4.4</b><span>163 MB · 2026-12-10 · Switch your main partner and board links</span></div><a class="k-link" href="https://github.com/nobles92ts-ship-it/pixling-download/releases/tag/v0.4.4">What's new ↗</a></li>
@@ -170,6 +171,7 @@ The [studio coordination update](/en/built/moon-studio/index.md) keeps the direc
 
 | Version | State confirmed on 2026-10-28 |
 |---|---|
+| v0.4.8 | Separate ranked decks and story progression fixes |
 | v0.4.7 | Hub and collection updates, plus story fixes |
 | v0.4.6 | Fixed Seoryeong directions for completed Hoenn saves |
 | v0.4.5 | Generation 4 story, activity ledger, and operator inbox |
