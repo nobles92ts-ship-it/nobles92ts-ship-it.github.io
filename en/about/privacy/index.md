@@ -1,42 +1,34 @@
 # Privacy
 
-> The only thing this site collects from you is how many times a page has been opened. It also fetches fonts from elsewhere, and the host keeps access logs.
+> This site collects page view counts and basic visitor statistics via Google Analytics 4. There are no accounts or comments, and external font, hosting, and analytics services keep their own logs.
 
-- Headline number: one number, nothing else
+- Headline number: view count and analytics
 - Rendered page: https://aitryed.com/en/about/privacy/
 - Other language: https://aitryed.com/ko/about/privacy/index.md
 - Site guide for agents: https://aitryed.com/en/llms.txt
 
 ---
 
-**In one line — the only thing this site takes from you is a count of how many times a page has been opened. Not who opened it. It also fetches fonts from elsewhere, and the company hosting it keeps access logs.**
+**In one line — this site has no sign-ups or comments, and collects page view counts plus traffic statistics through Google Analytics 4. It also fetches fonts from elsewhere, and the hosting and analytics services keep their own logs.**
 
 ⚠ **The actual policy is the text below "The detailed record starts here."** What follows here is that, in plain terms.
 
-## What I collect — one number
+## What I collect — view counts and traffic statistics
 
 | What sites usually have | Here |
 |---|---|
 | Sign-up | **None** |
 | Forms | **None** |
 | Comments | **None** |
-| Cookies | **Not set** |
-| Anything that recognises you | **Not installed** |
-| View count | ⚠ **Counted** — this one thing |
+| Cookies | ⚠ **Used** — for Google Analytics 4 measurement |
+| Traffic analytics | ⚠ **Used** — Google Analytics 4 (pageviews, visitors, device, country) |
+| View count | ⚠ **Counted** — simple per-page counter |
 
-The view count is nothing more than **adding 1 to "how many times has this page been opened."** What goes up is a single number, and **nothing that points at you is stored beside it** — I do not know who opened it, where they came from, or whether the same person came back.
+The built-in view count simply adds 1 to how many times a page has been opened. Since 17 December 2026, this site also uses **Google Analytics 4 (GA4)** to measure pageviews, monthly active users (MAU), desktop vs. mobile usage, and country-level traffic.
 
-⚠ Which means the number is **not an accurate statistic.** Read it as roughly how many times a page has been opened, nothing more.
+**One `sessionStorage` slot is kept in your browser** so refreshing the same page in the same tab does not increment the built-in view count twice; it disappears when you close the tab. GA4 sets browser cookies to distinguish visits and sessions.
 
-**One slot is kept in your browser.** It stops a refresh during the same visit from counting twice, and **it is gone when you close the tab.** It is not a cookie and it is never sent to me.
-
-For a long time even this did not exist, because **this site has no server** — there was no way for it to count itself. Now only the counting lives elsewhere; that is the fourth row in the table below.
-
-## But that does not mean no record exists anywhere
-
-The part that matters. **Me not collecting is not the same as nothing being recorded.**
-
-Opening a page sends requests to **four places.** And each of them **keeps its own records.**
+Opening a page sends requests to **five places.** And each of them **keeps its own records.**
 
 | Where | What is passed | Why it is needed |
 |---|---|---|
@@ -44,8 +36,9 @@ Opening a page sends requests to **four places.** And each of them **keeps its o
 | **Font provider 1** | The same | **Latin typefaces** |
 | **Font provider 2** | The same | **Korean typefaces** |
 | **Where the count is kept** | The same, plus **the address of the page you are reading** | **How many times that page was opened** |
+| **Analytics (Google Analytics 4)** | Connection details, page URL, device/browser, cookie ID | **Visitor and traffic statistics** |
 
-⚠ The fourth is called **only on documents and the front page.** Browsing a section index or AI news today sends no such request at all.
+⚠ The fourth (built-in view count) is called **only on documents and the front page.** The fifth (GA4) runs across **all pages.**
 
 In other words: **to use nice typefaces, a visitor's connection details reach those companies once.**
 
@@ -61,39 +54,36 @@ So **the places I do not control are written down too.**
 
 ## The detailed record starts here
 
-**Updated 17 September 2026**
+**Updated 17 December 2026**
 
-## What this site collects — one view count
+## What this site collects — built-in view counts and Google Analytics 4
 
-It's a static site, so there is no server. No accounts, no forms, no comments. It sets no cookies, assigns no visitor identifier, and installs no general web-analytics tool (Google Analytics and the like).
+It's a static site, so there is no user server. No accounts, no forms, no comments. Since 17 December 2026, it uses **Google Analytics 4 (GA4)** alongside its lightweight view counter.
 
-**What is collected is a per-page view count, and nothing else.** On document pages and the front page a separate counting function (`aitry-views.vercel.app`) is called, which increments the counter for that address by one. **What is stored is a pair — address and cumulative count — with no value that identifies a visitor.** There is no per-visitor separation, no return-visit detection and no behavioural tracking. Where the download count of Kkaeal is shown, the same function only reads the public number on the GitHub release and returns it; it receives and stores nothing about the visitor.
-
-⚠ As a result the figure is **not an accurate visitor statistic.** One person opening a page five times counts five times.
-
-**One `sessionStorage` slot is used in the browser** to avoid counting the same document twice during one visit. It is deleted when the tab closes and is never transmitted. `localStorage` and cookies are not used.
+- **Built-in view counter**: On document pages and the front page a separate counting function (`aitry-views.vercel.app`) increments a cumulative counter for that path. **What is stored is a pair — address and cumulative count — with no visitor identifier.** One `sessionStorage` slot avoids duplicate counts on refresh within the same tab and is deleted when the tab closes. Where Pixling's download count is shown, the same function only reads the public GitHub release count.
+- **Google Analytics 4 (`G-QTDFHGF8M1`)**: Collects aggregated traffic statistics including pageviews, active users (MAU), device and browser breakdown, country/region, and referral sources. Google may set analytics cookies (such as `_ga`) in your browser. You can opt out via your browser's cookie controls or the [Google Analytics Opt-out Browser Add-on](https://tools.google.com/dlpage/gaoptout).
 
 Search runs inside your browser — the index is fetched once from this site and filtered locally. **What you type is never sent anywhere.**
 
-## Where records are kept anyway
+## Five places requests are sent
 
-⚠ My collecting one number does not mean **nothing is recorded anywhere.** Opening a page makes requests to the four places below.
+Opening a page makes requests to the five places below.
 
 | Where | What reaches them | Why |
 |---|---|---|
 | **GitHub Pages** — hosting | IP address · timestamp · browser details | To send you the page |
 | **Google Fonts** | the same | Latin typefaces (Inter · IBM Plex Mono) |
 | **jsDelivr** — CDN | the same | Korean typeface (Pretendard) |
-| **Vercel** — view counting | the same, plus **the page address being viewed** | The view count for that page |
+| **Vercel** — view counting | the same, plus **the page address being viewed** | Cumulative view count for that page |
+| **Google Analytics 4** (`googletagmanager.com`) | connection details · page URL · device/browser · cookies | Site traffic statistics |
 
-All four operate under their own privacy policies. **The records the first three keep, I neither see nor retain.**
+All five operate under their own privacy policies. **The records the first three keep, I neither see nor retain.**
 
-⚠ **The fourth is different — that account is mine.** I deployed the counting function, and request logs exist on that platform. **All I take out of it is the cumulative count**, but this is not a place where I can say "it is recorded somewhere I cannot see," so it is written down here.
+⚠ **The fourth and fifth are my own accounts.** I run the Vercel counting function and the Google Analytics 4 property, and only inspect aggregated statistics and view counts.
 
-⚠ The fourth request happens **only on document pages and the front page.** Section indexes and Just out do not call it.
+⚠ The fourth request happens **only on document pages and the front page.** The fifth (GA4) runs across **all pages.**
 
-⚠ Something else held this fourth slot once — Hugging Face, serving card images in Just out. **It was removed on 20 August 2026** —
-the images are now fetched ahead of time, shrunk, and served from here. After that there were three until 17 September 2026, when the view count made it four again. **Nothing leaves the table above while you are on this site.**
+⚠ Something else held the fourth slot once — Hugging Face, serving card images in Just out. **It was removed on 20 August 2026**, the built-in view count was added on **17 September 2026**, and **Google Analytics 4** was added on **17 December 2026**, making five places. **Nothing leaves the table above while you are on this site.**
 
 ## Ads — none at present
 
@@ -120,7 +110,7 @@ Just out gathers titles and links from public places — arXiv, Hugging Face, Gi
 
 ## When it changes, it changes here
 
-If a tracking tool goes in, ads start, or the list of things fetched from elsewhere grows, this page gets corrected starting with its date. **On 17 September 2026 the view count was added and this page was corrected as promised** — until then it said "three places, no tracking installed." If this document disagrees with what the site actually does, that is my fault.
+If a tracking tool goes in, ads start, or the list of things fetched from elsewhere grows, this page gets corrected starting with its date. **The built-in view count on 17 September 2026 and Google Analytics 4 on 17 December 2026 were both documented here as promised.** If this document disagrees with what the site actually does, that is my fault.
 
 ## Contact
 
