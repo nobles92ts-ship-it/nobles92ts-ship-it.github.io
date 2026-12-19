@@ -2,7 +2,7 @@
 
 > The other side — loops, guards, and the things I decided not to automate.
 
-- Headline number: 5 posts
+- Headline number: 6 posts
 - Rendered page: https://aitryed.com/en/writing/agents/
 - Other language: https://aitryed.com/ko/writing/agents/index.md
 - Site guide for agents: https://aitryed.com/en/llms.txt
@@ -70,6 +70,7 @@ So what this category cares about isn't making them smarter, it's **making failu
 | [Where a local LLM fits](/en/writing/agents/local-llm/index.md) | How to run a small QA log check on your own PC |
 | [How Qwen4 and Jev handle one question](/en/writing/agents/qwen4-jev/index.md) | From model selection to checking a synthetic QA answer |
 | [Brain 2.0 first build — subscription fallback and excerpt checks](/en/writing/agents/brain-wiki/index.md) | Subscription fallback without Managed Agents API and 243-excerpt verification |
+| [I turned on speculative decoding for a local LLM — excerpts got faster, questions got slower](/en/writing/agents/speculative-decoding/index.md) | A small experiment that helped only on repetitive work, and the redesign that stops the model writing sentences |
 
 ## Not written yet
 

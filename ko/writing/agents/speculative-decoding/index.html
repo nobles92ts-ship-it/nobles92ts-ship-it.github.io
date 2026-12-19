@@ -1,0 +1,241 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>로컬 LLM에 추측 디코딩을 켰더니, 발췌는 빨라지고 질문은 느려졌다 — 부리기</title><meta name="description" content="앞에 나온 글을 다시 옮겨 적는 일에는 n-gram 추측 디코딩이 도움이 됐고, 새 질문을 짓는 일에는 오히려 느려졌습니다. 작은 실험 두 묶음과, 그 뒤 모델이 문장을 짓지 않고 고르기만 하게 바꾼 설계를 기록합니다."><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta property="og:type" content="website"><meta property="og:site_name" content="AI TRY"><meta property="og:title" content="로컬 LLM에 추측 디코딩을 켰더니, 발췌는 빨라지고 질문은 느려졌다 — 부리기"><meta property="og:description" content="앞에 나온 글을 다시 옮겨 적는 일에는 n-gram 추측 디코딩이 도움이 됐고, 새 질문을 짓는 일에는 오히려 느려졌습니다. 작은 실험 두 묶음과, 그 뒤 모델이 문장을 짓지 않고 고르기만 하게 바꾼 설계를 기록합니다."><meta property="og:url" content="https://aitryed.com/ko/writing/agents/speculative-decoding/"><meta property="og:image" content="https://aitryed.com/og.ko.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AI TRY — AI랑 같이 잡니다."><meta property="og:locale" content="ko_KR"><meta property="og:locale:alternate" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="로컬 LLM에 추측 디코딩을 켰더니, 발췌는 빨라지고 질문은 느려졌다 — 부리기"><meta name="twitter:description" content="앞에 나온 글을 다시 옮겨 적는 일에는 n-gram 추측 디코딩이 도움이 됐고, 새 질문을 짓는 일에는 오히려 느려졌습니다. 작은 실험 두 묶음과, 그 뒤 모델이 문장을 짓지 않고 고르기만 하게 바꾼 설계를 기록합니다."><meta name="twitter:image" content="https://aitryed.com/og.ko.png"><link rel="canonical" href="https://aitryed.com/ko/writing/agents/speculative-decoding/"><link rel="alternate" type="text/markdown" href="https://aitryed.com/ko/writing/agents/speculative-decoding/index.md"><link rel="describedby" href="https://aitryed.com/ko/llms.txt"><link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap"><link rel="alternate" hreflang="ko" href="https://aitryed.com/ko/writing/agents/speculative-decoding/"><link rel="alternate" hreflang="en" href="https://aitryed.com/en/writing/agents/speculative-decoding/"><link rel="alternate" hreflang="x-default" href="https://aitryed.com/en/writing/agents/speculative-decoding/"><script async src="https://www.googletagmanager.com/gtag/js?id=G-QTDFHGF8M1"></script><script>(function(){const gaId = "G-QTDFHGF8M1";
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',gaId);})();</script><link rel="stylesheet" href="/_astro/Shell.C4B3k1br.css"></head><body data-lang="ko"><div class="shell" data-depth="2" data-sec="writing" data-cols="4"><div class="mobile-bar"><a href="/ko/" aria-label="AI TRY · 홈">AI TRY</a><button type="button" aria-controls="site-menu" aria-expanded="false"><span>메뉴</span><span>닫기</span></button></div><div id="site-menu" data-search-lang="ko" data-search-none="없음"><nav class="col col-1"><div class="find" hidden><input type="search" id="q" autocomplete="off" spellcheck="false" placeholder="검색" aria-label="검색"><div class="fres" id="fres" role="listbox" aria-label="검색"></div></div><div class="secnav"><a href="/ko/"><span class="n">00</span><span>홈</span></a><a href="/ko/built/" data-sec="built"><span class="n">01</span><span>만든 도구</span></a><a href="/ko/teardowns/" data-sec="teardowns"><span class="n">02</span><span>뜯어본 생각</span></a><a href="/ko/writing/" data-sec="writing" aria-current="page"><span class="n">03</span><span>쓴 글</span></a><a href="/ko/together/" data-sec="together"><span class="n">04</span><span>함께 쓴 글</span></a><a href="/ko/ai-issue/" data-sec="ai-issue"><span class="n">05</span><span>오늘의 AI 소식</span></a></div><div class="foot"><a class="lang" href="/en/writing/agents/speculative-decoding/" hreflang="en">English</a><a class="lang" href="/ja/built/moon-studio/pixling/" hreflang="ja">日本語</a><a class="gh" href="https://github.com/nobles92ts-ship-it" target="_blank" rel="noopener">GitHub ↗</a><a class="gh" href="/ko/about/sponsor/">후원 · 협업</a></div></nav><nav class="col col-2" data-menu-label="03 쓴 글"><div class="col-head">03 쓴 글</div><div class="plist"><a href="/ko/writing/verdicts/"><span class="t"><span>판정</span><span class="kpi">글 5</span></span><span class="s">PASS와 FAIL 사이. 무엇을 증거로 칠지, 기계가 혼자 단정해도 되는 범위는 어디까지인지.</span></a><a href="/ko/writing/measurement/"><span class="t"><span>측정</span><span class="kpi">글 1</span></span><span class="s">어디에 시간이 갔나. 추정과 실측을 갈라 적는 법. 그리고 잰 값을 무엇과 비교할지 정하는 일.</span></a><a href="/ko/writing/agents/" aria-current="page"><span class="t"><span>부리기</span><span class="kpi">글 6</span></span><span class="s">AI에 일을 시키는 쪽 이야기. 루프, 가드, 그리고 자동화하지 않기로 한 것들.</span></a><a href="/ko/writing/choosing/"><span class="t"><span>고르기</span><span class="kpi">글 2</span></span><span class="s">남의 것을 들일지 정하는 자리. 무엇을 근거로 기각하고, 그 기각을 언제 다시 여는가.</span></a><a href="/ko/writing/ai-foldering/"><span class="t"><span>AI 폴더링</span><span class="kpi">질문 4 · 출처 7</span></span><span class="s">AI와 같이 쓰는 폴더는 프로그램이 «주소»로 파일을 찾습니다. 그래서 저는 폴더 모양을 그리지 않고, 새 파일이 어디로 갈지 묻는 질문 넷으로 정리합니다.</span></a><a href="/ko/writing/sync-backup/"><span class="t"><span>동기화와 백업</span><span class="kpi">PC 2 · 층 3</span></span><span class="s">회사 PC와 집 PC는 Syncthing으로 같은 폴더를 실시간으로 맞추고, AWS S3에는 하루 한 번 백업을 올립니다. 동기화는 실수까지 복사하기 때문에 백업이 따로 있어야 합니다.</span></a></div></nav><nav class="col col-s" data-menu-label="부리기"><div class="col-head">안에 든 것</div><div class="plist"><a href="/ko/writing/agents/silent-success/"><span class="t"><span>에이전트는 실패할 때 조용하다</span><span class="kpi">손실 88.3분</span></span><span class="s">무인으로 굴릴 때 무서운 건 틀린 답이 아니다. 틀린 답은 읽으면 보인다. 무서운 건 종료 코드 0이다.</span></a><a href="/ko/writing/agents/unattended-regression/"><span class="t"><span>무인 회귀는 성능이 아니라 복구 구조가 만든다</span><span class="kpi">밤 하나 300사이클 유지</span></span><span class="s">실기기를 밤새 물려 300 사이클을 무인으로 완주했다. 완주를 만든 것은 빠른 코드가 아니라 끊는 법이었다.</span></a><a href="/ko/writing/agents/local-llm/"><span class="t"><span>로컬 LLM은 어디에 쓰나</span><span class="kpi">합성 로그로 로컬 실행 확인</span></span><span class="s">내 PC에서 AI에게 실패 기록을 읽히고, 화면과 숫자는 원본으로 확인합니다. 작은 QA 예제로 시작해 모델 선택, 전송 범위, 실행 결과를 읽는 법까지 다룹니다.</span></a><a href="/ko/writing/agents/qwen4-jev/"><span class="t"><span>Qwen4와 Jev가 질문 하나를 처리하는 법</span><span class="kpi">합성 QA 기록으로 분기 확인</span></span><span class="s">Jev는 모델을 고르고 Qwen4는 내 PC에서 답합니다. 가상 QA 로그를 비교해 모델 선택부터 원본 대조까지 따라갑니다.</span></a><a href="/ko/writing/agents/brain-wiki/"><span class="t"><span>브레인 2.0 첫 구현 — 구독 전환과 발췌 검증</span><span class="kpi">20개 문서 · 243개 발췌 대조</span></span><span class="s">Managed Agents API 없이 기존 Claude·Codex 구독과 로컬 Ollama를 묶어 Knowledge Wiki 방식으로 첫 모듈을 만들고, 전환과 발췌 대조까지 확인한 기록입니다.</span></a><a href="/ko/writing/agents/speculative-decoding/" aria-current="page"><span class="t"><span>로컬 LLM에 추측 디코딩을 켰더니, 발췌는 빨라지고 질문은 느려졌다</span><span class="kpi">발췌 약 24% 단축 · 질문 생성 약 16% 증가</span></span><span class="s">앞에 나온 글을 다시 옮겨 적는 일에는 n-gram 추측 디코딩이 도움이 됐고, 새 질문을 짓는 일에는 오히려 느려졌습니다. 작은 실험 두 묶음과, 그 뒤 모델이 문장을 짓지 않고 고르기만 하게 바꾼 설계를 기록합니다.</span></a></div></nav></div><main class="col col-3"><style>
+    @media (min-width: 901px) {
+      .doc > :is(h1, .sum, .meta, .docfoot),
+      .doc > .prose > * { max-width: none; }
+    }
+  </style><article class="doc"><div class="eyebrow"><span>쓴 글</span><span class="st">공개</span></div><h1>로컬 LLM에 추측 디코딩을 켰더니, 발췌는 빨라지고 질문은 느려졌다</h1><p class="sum">앞에 나온 글을 다시 옮겨 적는 일에는 n-gram 추측 디코딩이 도움이 됐고, 새 질문을 짓는 일에는 오히려 느려졌습니다. 작은 실험 두 묶음과, 그 뒤 모델이 문장을 짓지 않고 고르기만 하게 바꾼 설계를 기록합니다.</p><div class="meta"><span>발췌 약 24% 단축 · 질문 생성 약 16% 증가</span><a class="src" href="https://youtube.com/shorts/fXaK-tzDMNk" target="_blank" rel="noopener">영상 (YouTube Shorts) — 「LLM의 Fast Mode원리 (?)」, 이번 실험의 아이디어를 얻은 곳 — youtube.com/shorts/fXaK-tzDMNk ↗</a><a class="src" href="https://github.com/ggml-org/llama.cpp/blob/master/docs/speculative.md" target="_blank" rel="noopener">llama.cpp 문서 — Speculative Decoding — github.com/ggml-org/llama.cpp/blob/master/docs/speculative.md ↗</a><a class="src" href="https://proceedings.mlr.press/v202/leviathan23a.html" target="_blank" rel="noopener">논문 — Fast Inference from Transformers via Speculative Decoding (Leviathan 외, ICML 2023) — proceedings.mlr.press/v202/leviathan23a.html ↗</a><span class="vw" id="vw" hidden></span></div><nav class="onthis" aria-label="이 글의 절"><div class="oh">이 글의 절</div><a href="#먼저-받아쓰기를-빨리-하는-법">먼저, 받아쓰기를 빨리 하는 법</a><a href="#켜-보니-일에-따라-반대로-움직였습니다">켜 보니 일에 따라 반대로 움직였습니다</a><a href="#그래서-모델이-문장을-쓰지-않게-바꿨습니다">그래서 모델이 문장을 쓰지 않게 바꿨습니다</a><a href="#여기부터는-자세한-기록입니다">여기부터는 자세한 기록입니다</a><a href="#1-설정과-측정-조건">1. 설정과 측정 조건</a><a href="#2-두-묶음의-숫자">2. 두 묶음의 숫자</a><a href="#3-질문이-뒤집힌-일과-바꾼-설계">3. 질문이 뒤집힌 일과 바꾼 설계</a><a href="#4-바꾼-뒤의-확인">4. 바꾼 뒤의 확인</a><a href="#5-아직-확인하지-못한-것">5. 아직 확인하지 못한 것</a></nav><div class="prose"><p><strong>한 줄로 하면 — 내 PC에서 돌리는 AI에 “앞에 나온 글을 먼저 짐작해서 적어 두는” 기능(추측 디코딩)을 켜 봤더니, 원문을 다시 옮겨 적는 일은 약 24% 빨라지고 새 질문을 짓는 일은 약 16% 느려졌습니다. 그래서 다음 설계에서는 AI가 문장을 짓는 대신 고르기만 하게 바꿨습니다.</strong></p>
+<h2 id="먼저-받아쓰기를-빨리-하는-법">먼저, 받아쓰기를 빨리 하는 법</h2>
+<p>선생님이 같은 문장을 되풀이해서 읽어 주는 받아쓰기를 떠올려 보세요. 옆자리 친구가 “이 줄은 아까 쓴 거네” 하고 다음 여덟 글자를 미리 적어 둡니다. 선생님은 그 여덟 글자가 맞는지만 훑어봅니다. 맞으면 여덟 글자를 한 번에 얻고, 틀리면 틀린 자리부터 제대로 다시 씁니다.</p>
+<p><strong>추측 디코딩이 이 방식입니다.</strong> AI는 글을 조각 단위로 이어 씁니다. 그 조각을 토큰이라고 부르고, 한글로는 글자 한두 개쯤 되는 크기입니다. 보통은 토큰 하나를 쓸 때마다 큰 모델이 계산을 한 번씩 합니다. 추측 디코딩에서는 먼저 “추측 담당”이 다음 토큰 몇 개를 제안하고, 큰 모델이 그 제안을 한꺼번에 검사합니다. 맞은 만큼은 계산 한 번으로 끝납니다. <a href="https://proceedings.mlr.press/v202/leviathan23a.html">논문</a>은 검사를 큰 모델이 맡기 때문에 결과를 흐리지 않으면서 속도만 올리는 방법으로 설명합니다.</p>
+<p>이번에 쓴 방식에는 추측 담당이 따로 없습니다. llama.cpp의 <code>ngram-simple</code>은 앞에 나온 토큰 기록에서 방금 쓴 토큰 4개와 같은 줄을 찾고, 있으면 그 뒤에 이어졌던 토큰을 최대 8개 제안합니다. 공책을 뒤로 넘기며 “아까 이 말 다음에 뭐라고 썼더라” 하고 찾는 셈입니다. 작은 초안 모델은 쓰지 않았습니다. <a href="https://github.com/ggml-org/llama.cpp/blob/master/docs/speculative.md">llama.cpp 문서</a>가 이 방식을 가장 단순하게 스스로 추측하는 방법이라고 소개합니다.</p>
+<h2 id="켜-보니-일에-따라-반대로-움직였습니다">켜 보니 일에 따라 반대로 움직였습니다</h2>
+<p>QA 결과를 검토하는 로컬 AI 작업 두 묶음을 같은 순서의 입력으로 돌려 봤습니다. 모델은 이미 올려 둔 상태였고, 요청마다 걸린 왕복 시간을 묶음별로 더했습니다.</p>
+<table>
+<thead>
+<tr>
+<th>작업</th>
+<th style="text-align: right">일반 실행</th>
+<th style="text-align: right">추측 디코딩</th>
+<th>변화</th>
+<th style="text-align: right">제안 → 채택</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>원문 발췌와 추가 질문 8건</td>
+<td style="text-align: right">5.31초</td>
+<td style="text-align: right">4.03초</td>
+<td>약 24% 단축</td>
+<td style="text-align: right">1,032개 → 700개</td>
+</tr>
+<tr>
+<td>짧은 검토 질문 생성 12건</td>
+<td style="text-align: right">2.58초</td>
+<td style="text-align: right">2.99초</td>
+<td>약 16% 증가</td>
+<td style="text-align: right">272개 → 49개</td>
+</tr>
+</tbody>
+</table>
+<p>앞의 일은 입력에 있던 글을 다시 옮겨 적는 일이라 제안이 많이 맞았습니다. 뒤의 일은 새 질문을 짓는 일이라 거의 맞지 않았습니다. 제안이 거의 맞지 않은 쪽에서 오히려 느려졌고, 틀린 제안을 만들고 검사하는 몫이 늘어서라고 짐작합니다. 그 몫은 따로 쪼개서 재지 않았습니다.</p>
+<p>여기서 읽을 수 있는 것은 하나입니다. <strong>반복이 많은 작업에서 채택률이 높았다</strong>는 관찰입니다. 이 값을 전체 작업의 속도나 정확도가 좋아졌다는 증거로 읽으면 안 됩니다.</p>
+<h2 id="그래서-모델이-문장을-쓰지-않게-바꿨습니다">그래서 모델이 문장을 쓰지 않게 바꿨습니다</h2>
+<p>이 실험을 하는 동안 더 큰 문제가 눈에 띄었습니다. 질문을 AI가 자유롭게 쓰게 하자, 원문의 부정 조건을 긍정으로 뒤집은 질문이 나온 적이 있습니다. 같은 모양의 가상 문장으로 다시 만들면 이렇습니다.</p>
+<div class="ex">
+  <div><b>모델이 질문을 자유롭게 쓸 때</b><p>원문: “임시 비밀번호는 발급 10분 뒤에는 쓸 수 없다.” → 질문: “발급 10분 뒤에도 쓸 수 있다는 점을 확인했나요?”</p></div>
+  <div class="o"><b>코드가 원문에서 강조 위치를 고를 때</b><p>“임시 비밀번호는 발급 <strong>10분 뒤에는 쓸 수 없다.</strong>” — 강조되는 글이 원문 그대로입니다.</p></div>
+</div>
+<p>속도를 올려도 틀린 질문이 빨리 나올 뿐입니다. 그래서 일을 나눴습니다. 코드가 원문에서 강조 후보를 먼저 만들고, 후보가 여럿일 때만 모델이 시작 위치 하나를 고릅니다. 모델이 하는 일은 거기서 끝납니다. 시험이 통과했는지는 모델이 정하지 않습니다.</p>
+<p>기존 검토 기록 78건에 새 방식을 적용하자 24건은 규칙만으로 정해졌고, 5건은 같은 요청의 선택을 다시 썼습니다. 실제로 모델을 부른 것은 49번이고, 모델이 준비된 상태에서 78건을 모두 끝내는 데 12.592초가 걸렸습니다. 이 단계에서는 추측 디코딩을 껐습니다.</p>
+<h2 id="여기부터는-자세한-기록입니다">여기부터는 자세한 기록입니다</h2>
+<p><strong>기록일 2026-12-20.</strong> 한 대의 PC에서 잰 작은 실험입니다. 제품 비교나 성능 평가가 아니라 “내 작업에서 이 기능이 도움이 되는가”를 본 기록입니다.</p>
+<h2 id="1-설정과-측정-조건">1. 설정과 측정 조건</h2>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>그래픽 카드</td>
+<td>RTX 5070 Ti 16GB</td>
+</tr>
+<tr>
+<td>모델</td>
+<td>MiniCPM5-15B-A2.5B, Q4_K_M(용량을 줄이려고 압축한 판)</td>
+</tr>
+<tr>
+<td>실행기</td>
+<td>llama.cpp b13043, CUDA 13.5</td>
+</tr>
+<tr>
+<td>문맥 길이</td>
+<td>4,096토큰(질문·원문·답이 함께 쓰는 공간)</td>
+</tr>
+<tr>
+<td>온도</td>
+<td>0(매번 가장 그럴듯한 토큰만 고르는 설정)</td>
+</tr>
+<tr>
+<td>슬롯</td>
+<td>1(한 번에 한 요청만 처리)</td>
+</tr>
+<tr>
+<td>추측 디코딩</td>
+<td><code>ngram-simple</code> · 찾는 문맥 4토큰 · 최대 8토큰 제안 · 별도 초안 모델 없음</td>
+</tr>
+<tr>
+<td>비교</td>
+<td>일반 실행 2회 평균 대 추측 디코딩 1회</td>
+</tr>
+<tr>
+<td>시간</td>
+<td>모델을 올린 뒤, 묶음별로 요청마다 걸린 왕복 시간의 합계</td>
+</tr>
+</tbody>
+</table>
+<p>llama.cpp 문서의 기본값은 찾는 문맥 12토큰, 제안 길이 48토큰입니다. 이번에는 둘 다 낮춰 4와 8로 잡았습니다. 기본으로 둔 값과 비교한 것은 아닙니다.</p>
+<p>기본 환경은 <a href="/ko/writing/agents/local-llm/">로컬 LLM은 어디에 쓰나</a>와 같은 계열입니다. 그 글은 로컬 실행 자체를, 이 글은 거기에 추측 디코딩 한 가지를 더했을 때를 다룹니다.</p>
+<h2 id="2-두-묶음의-숫자">2. 두 묶음의 숫자</h2>
+<p><strong>원문 발췌와 추가 질문 8건</strong>은 5.31초에서 4.03초로 줄었습니다. 약 24% 단축입니다. 제안한 토큰 1,032개 중 700개가 채택됐고, 비율로는 약 68%입니다.</p>
+<p><strong>짧은 검토 질문 생성 12건</strong>은 2.58초에서 2.99초로 늘었습니다. 약 16% 증가입니다. 제안한 272개 중 채택은 49개, 약 18%였습니다.</p>
+<p>두 묶음은 같은 방향의 증거가 아닙니다. 하나는 이득이 났고 하나는 손해가 났으니, 이 기능을 켜는 기준은 “작업이 앞의 글을 얼마나 되풀이하는가”라는 가설로 남습니다. 어느 채택률에서 이득과 손해가 갈리는지는 두 점만으로는 말할 수 없습니다. 출력 길이와 문구가 실행마다 달랐고, 그 이유는 확인하지 않았습니다. 그래서 정확히 같은 일을 비교한 것이 아니라 비슷한 일을 비교한 값입니다.</p>
+<h2 id="3-질문이-뒤집힌-일과-바꾼-설계">3. 질문이 뒤집힌 일과 바꾼 설계</h2>
+<p>질문 생성을 모델에게 맡긴 상태에서, 원문이 “~할 수 없다”로 끝나는 조건을 “~할 수 있다”로 바꿔 쓴 질문이 나왔습니다. 읽는 사람이 질문을 따라 확인하면 정반대 동작을 찾게 됩니다. 속도가 느린 것보다 이쪽이 더 위험했습니다. 틀린 질문은 틀렸다는 표시 없이 그럴듯하게 나오기 때문입니다.</p>
+<p>고친 방식은 모델이 문장을 쓰는 일을 없애는 것입니다.</p>
+<ol>
+<li>코드가 원문을 읽고 강조할 후보를 만듭니다.</li>
+<li>후보가 하나뿐이거나 규칙으로 정해지면 모델을 부르지 않습니다.</li>
+<li>후보가 여럿이면 모델이 시작 위치 하나만 고릅니다.</li>
+<li>강조되는 글은 원문에서 그대로 가져옵니다.</li>
+</ol>
+<p>모델은 후보 가운데 하나를 고를 뿐이라 부정을 긍정으로 바꿔 쓸 자리가 없습니다.</p>
+<h2 id="4-바꾼-뒤의-확인">4. 바꾼 뒤의 확인</h2>
+<p>기존 검토 기록 78건에 새 방식을 돌렸습니다.</p>
+<table>
+<thead>
+<tr>
+<th>처리 방식</th>
+<th style="text-align: right">건수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>규칙만으로 처리</td>
+<td style="text-align: right">24</td>
+</tr>
+<tr>
+<td>같은 요청의 선택을 재사용</td>
+<td style="text-align: right">5</td>
+</tr>
+<tr>
+<td>모델을 실제로 호출</td>
+<td style="text-align: right">49</td>
+</tr>
+<tr>
+<td>합계</td>
+<td style="text-align: right">78</td>
+</tr>
+</tbody>
+</table>
+<p>모델이 준비된 상태에서 전체 처리에 12.592초가 걸렸습니다. 결과는 원문과 기존 기록 78건에 맞춰 일치를 확인했습니다. 이 단계에서는 추측 디코딩을 껐고, 켠 상태와의 비교는 이 글에 싣지 않았습니다.</p>
+<h2 id="5-아직-확인하지-못한-것">5. 아직 확인하지 못한 것</h2>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th>현재 상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>추측 디코딩 측정 횟수</td>
+<td>일반 실행은 2회 평균이고 추측 디코딩은 한 차례입니다. 흔들림 폭은 모릅니다.</td>
+</tr>
+<tr>
+<td>표본</td>
+<td>8건과 12건입니다. 작은 표본입니다.</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>길이와 문구가 실행마다 달랐고 이유를 확인하지 않았습니다.</td>
+</tr>
+<tr>
+<td>손익분기</td>
+<td>채택률이 얼마부터 이득인지 재지 않았습니다.</td>
+</tr>
+<tr>
+<td>초안 모델 방식</td>
+<td>쓰지 않았습니다. 이 글의 결과는 <code>ngram-simple</code> 한 가지에만 해당합니다.</td>
+</tr>
+<tr>
+<td>강조 위치 선택</td>
+<td>모델이 고른 위치가 가장 좋은 위치인지는 별도로 검증하지 않았습니다. 확인한 것은 문장이 원문 그대로라는 점까지입니다.</td>
+</tr>
+<tr>
+<td>상용 서비스</td>
+<td>영상에서 아이디어를 얻었을 뿐, 상용 서비스의 빠른 모드가 내부에서 무엇을 하는지는 알지 못하고 단정하지 않습니다.</td>
+</tr>
+</tbody>
+</table>
+<p>이 글의 숫자는 작은 실험 두 번에서 나온 관찰입니다. 속도나 정확도가 전체적으로 좋아졌다는 수치로 인용하지 않기를 바랍니다.</p>
+</div><aside class="docfoot" aria-label="후원 · 협업"><a href="/ko/built/moon-studio/">깨문스튜디오 게임 보러 가기 →</a><a href="/ko/about/sponsor/">오픈소스 후원 · 협업 문의 →</a></aside></article><footer class="pagefoot"><span>© 2026 AI TRY</span><a href="/ko/about/privacy/">개인정보처리방침</a><a href="/ko/about/sponsor/">후원 · 협업</a><a href="mailto:kkaemoon@aitryed.com">kkaemoon@aitryed.com</a><span>aitryed.com</span></footer></main></div><script type="module">var e=document.querySelector(`.mobile-bar button`),t=document.getElementById(`site-menu`),{searchLang:n,searchNone:r}=t.dataset,i=t=>e.setAttribute(`aria-expanded`,String(t));e.addEventListener(`click`,()=>i(e.getAttribute(`aria-expanded`)!==`true`)),document.addEventListener(`keydown`,t=>{t.key===`Escape`&&t.target!==o&&e.getAttribute(`aria-expanded`)===`true`&&(i(!1),e.focus())});for(let[e,n]of t.querySelectorAll(`[data-menu-label]`).entries()){let t=n.querySelector(`.plist`),r=document.createElement(`button`);r.type=`button`,r.className=`menu-level`,r.textContent=n.dataset.menuLabel,t.id=`menu-level-`+e,r.setAttribute(`aria-controls`,t.id),r.setAttribute(`aria-expanded`,`false`),r.addEventListener(`click`,()=>{r.setAttribute(`aria-expanded`,String(r.getAttribute(`aria-expanded`)!==`true`))}),t.before(r)}var a=document.querySelector(`.find`),o=document.getElementById(`q`),s=document.getElementById(`fres`);if(a&&o&&s){a.hidden=!1;let t=null,c=null,l=-1,u=()=>c??=Promise.all([`/search-index-${n}.json`,`/search-index-${n}-feed.json`].map(e=>fetch(e).then(e=>e.json()))).then(e=>t=e.flat().filter(e=>e.l===n)),d=(e,t)=>{let n=0;for(let r of t){let t=e.t.toLowerCase(),i=(e.d||``).toLowerCase(),a=e.b.toLowerCase();if(t.includes(r))n+=12;else if(i.includes(r))n+=5;else if(a.includes(r))n+=2;else return 0}return n},f=(e,t)=>{let n=e.b.toLowerCase().indexOf(t);return n<0?e.d||``:(n>24?`…`:``)+e.b.slice(Math.max(0,n-24),n+76).trim()+`…`},p=()=>{let e=o.value.trim().toLowerCase();if(l=-1,!e){s.innerHTML=``,s.classList.remove(`on`);return}if(!t){u().then(p);return}let n=e.split(/\s+/).filter(Boolean),i=t.map(e=>[d(e,n),e]).filter(([e])=>e>0).sort((e,t)=>t[0]-e[0]).slice(0,10);s.classList.add(`on`),s.innerHTML=i.length?i.map(([,e])=>`<a href="${e.u}"><span class="fs">${e.s}</span><span class="ft">${e.t}</span><span class="fb">${f(e,n[0]).replace(/[<>&]/g,e=>({"<":`&lt;`,">":`&gt;`,"&":`&amp;`})[e])}</span></a>`).join(``):`<p class="fnone">${r}</p>`};o.addEventListener(`focus`,u,{once:!0}),o.addEventListener(`input`,p),o.addEventListener(`keydown`,e=>{let t=[...s.querySelectorAll(`a`)];if(e.key===`Escape`){o.value=``,p(),o.blur();return}t.length&&(e.key===`ArrowDown`||e.key===`ArrowUp`?(e.preventDefault(),l=(l+(e.key===`ArrowDown`?1:-1)+t.length)%t.length,t.forEach((e,t)=>e.classList.toggle(`sel`,t===l)),t[l].scrollIntoView({block:`nearest`})):e.key===`Enter`&&l>=0&&(e.preventDefault(),t[l].click()))}),document.addEventListener(`keydown`,t=>{t.key===`/`&&document.activeElement!==o&&(t.preventDefault(),e.offsetWidth&&i(!0),o.focus())}),document.addEventListener(`click`,e=>{a.contains(e.target)||(s.innerHTML=``,s.classList.remove(`on`))})}</script><script>(function(){const ep = "https://aitry-views.vercel.app/api/views";
+const one = "조회 {n}";
+const all = "여기 있는 글이 지금까지 {n}번 열렸습니다.";
+const dl = "지금까지 {n}번 받았습니다";
+
+  (function () {
+    var nodes = document.querySelectorAll('.dl-n');
+    if (!ep || !nodes.length) return;
+    fetch(ep.replace(/views$/, 'downloads'), { mode: 'cors', credentials: 'omit' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || typeof d.total !== 'number') return;
+        var num = d.total.toLocaleString('en-US');
+        var label = dl.replace('{n}', num);
+        for (var i = 0; i < nodes.length; i++) {
+          var shown = Number((nodes[i].textContent || '').replace(/[^0-9]/g, ''));
+          if (!(d.total > shown)) continue;
+          nodes[i].textContent = num;
+          nodes[i].title = label;
+          nodes[i].setAttribute('aria-label', label);
+        }
+      })
+      .catch(function () {});
+  })();
+
+  (function () {
+    var el = document.getElementById('vw');
+    var elAll = document.getElementById('vwall');
+    if (!ep || (!el && !elAll)) return;
+
+    var path = location.pathname;
+    var key = 'vw:' + path;
+    var seen = false;
+    try { seen = sessionStorage.getItem(key) === '1'; } catch (e) { /* 사생활 모드 — 그냥 센다 */ }
+
+    var url = ep + '?p=' + encodeURIComponent(path) + (seen ? '&peek=1' : '');
+    fetch(url, { mode: 'cors', credentials: 'omit' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d) return;
+        try { sessionStorage.setItem(key, '1'); } catch (e) {}
+        var put = function (node, tmpl, n) {
+          if (!node || n === null || n === undefined) return;
+          var num = Number(n).toLocaleString();
+          var label = tmpl.replace('{n}', num);
+          node.textContent = num;
+          node.title = label;
+          node.setAttribute('role', 'img');
+          node.setAttribute('aria-label', label);
+          node.hidden = false;
+        };
+        put(el, one, d.page);
+        put(elAll, all, d.total);
+      })
+      .catch(function () { /* 카운터가 죽은 것뿐이다. 화면은 그대로 둔다. */ });
+  })();
+})();</script></body></html>

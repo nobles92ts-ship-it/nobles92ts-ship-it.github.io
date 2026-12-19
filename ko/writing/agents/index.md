@@ -2,7 +2,7 @@
 
 > AI에 일을 시키는 쪽 이야기. 루프, 가드, 그리고 자동화하지 않기로 한 것들.
 
-- 수치: 글 5
+- 수치: 글 6
 - 사람이 보는 화면: https://aitryed.com/ko/writing/agents/
 - 반대 언어: https://aitryed.com/en/writing/agents/index.md
 - 이 사이트 안내(AI용): https://aitryed.com/ko/llms.txt
@@ -70,6 +70,7 @@ AI를 사람 없이 돌려 두면, 문제가 생길 때 **빨간 오류로 오�
 | [로컬 LLM은 어디에 쓰나](/ko/writing/agents/local-llm/index.md) | 가상 QA 로그를 내 PC에서 읽히고 결과를 검증하는 법 |
 | [Qwen4와 Jev가 질문 하나를 처리하는 법](/ko/writing/agents/qwen4-jev/index.md) | 모델 선택부터 가상 QA 결과 검증까지 |
 | [브레인 2.0 첫 구현 — 구독 전환과 발췌 검증](/ko/writing/agents/brain-wiki/index.md) | Managed Agents API 없이 구독 전환과 243개 발췌 대조까지 |
+| [로컬 LLM에 추측 디코딩을 켰더니, 발췌는 빨라지고 질문은 느려졌다](/ko/writing/agents/speculative-decoding/index.md) | 반복이 많은 일에만 이득이었던 작은 실험과, 모델이 문장을 쓰지 않게 바꾼 설계 |
 
 ## 아직 안 쓴 것
 
