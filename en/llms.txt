@@ -297,3 +297,5 @@ Ep.101 · Path Through the Storm](https://aitryed.com/en/built/moon-studio/pixli
 
 - [한국어 색인](https://aitryed.com/ko/llms.txt): 같은 목록의 한국어판. 이쪽이 원문이다.
 - [sitemap.xml](https://aitryed.com/sitemap.xml): Every URL in both languages, with lastmod.
+- [llms-full.txt](https://aitryed.com/en/llms-full.txt): Every document in this language as one Markdown file.
+- [RSS](https://aitryed.com/en/rss.xml): Feed of new documents, newest first.

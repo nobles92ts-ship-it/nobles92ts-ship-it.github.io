@@ -22,5 +22,7 @@ Three things about these pages that the pages themselves do not announce:
 ## Optional
 
 - [sitemap.xml](https://aitryed.com/sitemap.xml): Every URL on the site in both languages, with lastmod.
-- [Privacy](https://aitryed.com/en/about/privacy/index.md): Nothing is collected here; the page says which third parties still see a visitor.
+- [llms-full.txt](https://aitryed.com/llms-full.txt): Every English document in one Markdown file (Korean: /ko/llms-full.txt).
+- [RSS](https://aitryed.com/en/rss.xml): New documents, newest first (Korean: /ko/rss.xml).
+- [Privacy](https://aitryed.com/en/about/privacy/index.md): No sign-ups or comments; page view counts and Google Analytics 4 statistics are collected, and the page lists every third party a visitor reaches.
 - [Sponsor & Collaborate](https://aitryed.com/en/about/sponsor/index.md): Open-source sponsorship, direct placements, and hands-on tool verification inquiries.

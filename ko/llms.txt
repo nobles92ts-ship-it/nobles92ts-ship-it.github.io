@@ -293,3 +293,5 @@
 
 - [English index](https://aitryed.com/en/llms.txt): The same list in English (machine-assisted translation of this one).
 - [sitemap.xml](https://aitryed.com/sitemap.xml): 두 언어의 모든 주소와 마지막 수정 시각.
+- [llms-full.txt](https://aitryed.com/ko/llms-full.txt): 이 언어의 문서 전부를 마크다운 한 파일로.
+- [RSS](https://aitryed.com/ko/rss.xml): 새 문서 피드, 최신순.
