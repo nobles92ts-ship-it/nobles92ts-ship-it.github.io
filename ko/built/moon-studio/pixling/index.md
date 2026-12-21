@@ -2,7 +2,7 @@
 
 > 모니터 구석에 사는 픽셀 생물을 잡고, 키우고, 체육관에서 싸우게 하는 Windows 게임. 창 없이 일하는 내내 켜 두는 무료 육성 게임입니다.
 
-- 수치: v0.5.0 베타 · Windows · Mac · 무료
+- 수치: v0.5.1 베타 · Windows · Mac · 무료
 - 사람이 보는 화면: https://aitryed.com/ko/built/moon-studio/pixling/
 - 반대 언어: https://aitryed.com/en/built/moon-studio/pixling/index.md
 - 이 사이트 안내(AI용): https://aitryed.com/ko/llms.txt
@@ -15,7 +15,7 @@
 <div class="k-stage"><img class="k-pet" src="/games/pixling/hero.webp" width="720" height="320" alt="포켓몬 체육관 쪽의 피카츄·리자몽과 몬스터볼, 디지몬 경기장 쪽의 파피몬·워그레이몬과 디지바이스 — 깨알 대표 그림"><p class="k-gone" role="status">다 숨었습니다. ₩ 를 한 번 더 누르면 돌아옵니다.</p></div>
 </header>
 <section class="k-getbox" aria-label="받기">
-<div class="k-getl"><p class="k-one">일하는 동안 알아서 돌아다니고, 싸우고, 자랍니다. Windows와 Mac에서 즐기는 무료 게임이에요.</p><p class="k-info"><span>v0.5.0 베타 · 약 495MB · 무료</span></p></div>
+<div class="k-getl"><p class="k-one">일하는 동안 알아서 돌아다니고, 싸우고, 자랍니다. Windows와 Mac에서 즐기는 무료 게임이에요.</p><p class="k-info"><span>v0.5.1 베타 · 약 495MB · 무료</span></p></div>
 <div class="k-getr"><a class="k-btn" href="https://github.com/nobles92ts-ship-it/pixling-download/releases/latest/download/Kkaeal.zip">무료로 받기<small>Windows</small></a><a class="k-btn" href="https://github.com/nobles92ts-ship-it/pixling-download-mac/releases/latest/download/Kkaeal-macOS-arm64.dmg">Mac 받기<small>Apple Silicon · macOS 14+</small></a></div>
 <div class="k-phone">휴대폰판은 작업 중이에요. 지금은 <b>PC에서 이 주소로</b> 와 주세요.<button type="button" id="k-copy" data-done="복사했어요">주소 복사</button></div>
 </section>
@@ -53,7 +53,7 @@
 <h2>받기와 지원 환경</h2>
 <ul class="k-rows">
 <li><div><b>GitHub</b><span>Kkaeal.zip · 약 495MB</span></div><a class="k-rowbtn" href="https://github.com/nobles92ts-ship-it/pixling-download/releases/latest/download/Kkaeal.zip">받기 ↓</a></li>
-<li><div><b>Mac</b><span>Kkaeal-macOS-arm64.dmg · v0.5.0 · 약 512MB · Apple Silicon(M1 이상) · macOS 14 이상</span></div><a class="k-rowbtn" href="https://github.com/nobles92ts-ship-it/pixling-download-mac/releases/latest/download/Kkaeal-macOS-arm64.dmg">받기 ↓</a></li>
+<li><div><b>Mac</b><span>Kkaeal-macOS-arm64.dmg · v0.5.1 · 약 547MB · Apple Silicon(M1 이상) · macOS 14 이상</span></div><a class="k-rowbtn" href="https://github.com/nobles92ts-ship-it/pixling-download-mac/releases/latest/download/Kkaeal-macOS-arm64.dmg">받기 ↓</a></li>
 <li><div><b>itch.io</b><span>위 링크가 안 받아질 때</span></div><a class="k-rowbtn k-ghost" href="https://nobles92ts-ship-it.itch.io/pixling">열기 ↗</a></li>
 </ul>
 <table class="k-env">
@@ -69,7 +69,8 @@
 </table>
 <h3 class="k-h3">판 내역</h3>
 <ul class="k-rows k-vers">
-<li><div><b>v0.5.0 <i>최신</i></b><span>495MB · 2026-12-18 · 마이너리그 덱 후보 넓힘</span></div><a class="k-link" href="https://github.com/nobles92ts-ship-it/pixling-download/releases/tag/v0.5.0">바뀐 점 ↗</a></li>
+<li><div><b>v0.5.1 <i>최신</i></b><span>496MB · 2026-12-21 · 이로치 · 집중 원정 · 5세대 스토리</span></div><a class="k-link" href="https://github.com/nobles92ts-ship-it/pixling-download/releases/tag/v0.5.1">바뀐 점 ↗</a></li>
+<li><div><b>v0.5.0</b><span>495MB · 2026-12-18 · 마이너리그 덱 후보 넓힘</span></div><a class="k-link" href="https://github.com/nobles92ts-ship-it/pixling-download/releases/tag/v0.5.0">바뀐 점 ↗</a></li>
 <li><div><b>v0.4.9</b><span>495MB · 2026-12-18 · 마이너리그 랭킹전 · 티어 뽑기 · 황금 미믹</span></div><a class="k-link" href="https://github.com/nobles92ts-ship-it/pixling-download/releases/tag/v0.4.9">바뀐 점 ↗</a></li>
 <li><div><b>v0.4.8</b><span>495MB · 2026-12-17 · 랭킹 덱 분리와 스토리 진행 수정</span></div><a class="k-link" href="https://github.com/nobles92ts-ship-it/pixling-download/releases/tag/v0.4.8">바뀐 점 ↗</a></li>
 <li><div><b>v0.4.7</b><span>495MB · 2026-12-16 · 허브 홈·도감 편성 개선 및 스토리 수정</span></div><a class="k-link" href="https://github.com/nobles92ts-ship-it/pixling-download/releases/tag/v0.4.7">바뀐 점 ↗</a></li>
@@ -173,6 +174,7 @@
 
 | 판 | 2026-10-28에 확인한 상태 |
 |---|---|
+| v0.5.1 | 이로치 · 집중 원정 · 5세대 스토리 |
 | v0.5.0 | 마이너리그 덱 후보 넓힘 |
 | v0.4.9 | 마이너리그 랭킹전 · 티어 뽑기 · 황금 미믹 |
 | v0.4.8 | 랭킹 덱 분리와 스토리 진행 수정 |
