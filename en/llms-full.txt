@@ -9542,7 +9542,7 @@ Did the **?** button in Session Deck bring you here? Then it is already installe
 You need Paseo 0.21.3 or later. On the computer where Paseo runs, open a terminal (the window where you type commands) and paste this line.
 
 ```sh
-paseo plugin add git:nobles92ts-ship-it/session-deck --ref v0.3.0
+paseo plugin add git:nobles92ts-ship-it/session-deck --ref v0.3.1
 ```
 
 **Session Deck** then appears in the Paseo sidebar. Even if you use several computers, run this on only one of them.
@@ -9618,7 +9618,7 @@ The computer where you installed Session Deck (the host) stores your layouts and
 The helper renames chat tabs and lists subagents on a computer that does **not** have Session Deck itself. Run this there.
 
 ```sh
-paseo plugin add git:nobles92ts-ship-it/session-deck:companion --ref v0.3.0
+paseo plugin add git:nobles92ts-ship-it/session-deck:companion --ref v0.3.1
 ```
 
 ### When a workspace holds several sessions, the first one matches

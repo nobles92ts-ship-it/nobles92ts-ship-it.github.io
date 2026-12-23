@@ -34,7 +34,7 @@ Session Deck은 여러 AI 채팅을 한 화면에 나란히 놓고 보는 도구
 Paseo 0.21.3 이상이 필요합니다. Paseo가 켜져 있는 PC에서 터미널(명령을 글자로 입력하는 창)을 열고 아래 줄을 붙여 넣으세요.
 
 ```sh
-paseo plugin add git:nobles92ts-ship-it/session-deck --ref v0.3.0
+paseo plugin add git:nobles92ts-ship-it/session-deck --ref v0.3.1
 ```
 
 설치가 끝나면 Paseo 왼쪽 사이드바에 <strong>Session Deck</strong>이 생깁니다. PC가 여러 대여도 이 명령은 한 대에서만 실행합니다.
@@ -110,7 +110,7 @@ Paseo 사이드바에서 부르는 이름과 덱 안에서 부르는 이름이 �
 도우미는 다른 PC에 있는 채팅의 탭 이름을 바꾸고 하위 에이전트 목록을 읽어 오는 작은 플러그인입니다. Session Deck 본체를 설치하지 <strong>않은</strong> PC에서 실행하세요.
 
 ```sh
-paseo plugin add git:nobles92ts-ship-it/session-deck:companion --ref v0.3.0
+paseo plugin add git:nobles92ts-ship-it/session-deck:companion --ref v0.3.1
 ```
 
 ### 한 워크스페이스에 세션이 여럿이면 첫 세션이 이름을 맞춥니다
