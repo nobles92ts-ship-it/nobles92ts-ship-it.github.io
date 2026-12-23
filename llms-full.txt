@@ -2079,7 +2079,7 @@ Install Git and Python and run the repository's first-card example. It walks thr
 
 > A free Windows game where pixel creatures live in the corner of your screen. Catch them, raise them, send them into gyms. No game window, it runs while you work.
 
-- Headline number: v0.5.0 beta · Windows · Mac · free
+- Headline number: v0.5.2 beta · Windows · Mac · free
 - Rendered page: https://aitryed.com/en/built/moon-studio/pixling/
 - Other language: https://aitryed.com/ko/built/moon-studio/pixling/index.md
 - Site guide for agents: https://aitryed.com/en/llms.txt
@@ -2092,7 +2092,7 @@ Install Git and Python and run the repository's first-card example. It walks thr
 <div class="k-stage"><img class="k-pet" src="/games/pixling/hero.webp" width="720" height="320" alt="Pikachu and Charizard with a Poké Ball on the Pokémon gym side; Gabumon and WarGreymon with a Digivice on the Digimon arena side — Kkaeal key art"><p class="k-gone" role="status">All hidden. Press \ again to bring them back.</p></div>
 </header>
 <section class="k-getbox" aria-label="Download">
-<div class="k-getl"><p class="k-one">While you work, they wander around, fight and grow on their own. Catch and raise them for free on Windows or Mac.</p><p class="k-info"><span>v0.5.0 beta · about 495 MB · free</span></p></div>
+<div class="k-getl"><p class="k-one">While you work, they wander around, fight and grow on their own. Catch and raise them for free on Windows or Mac.</p><p class="k-info"><span>v0.5.2 beta · about 495 MB · free</span></p></div>
 <div class="k-getr"><a class="k-btn" href="https://github.com/nobles92ts-ship-it/pixling-download/releases/latest/download/Kkaeal.zip">Download free<small>Windows</small></a><a class="k-btn" href="https://github.com/nobles92ts-ship-it/pixling-download-mac/releases/latest/download/Kkaeal-macOS-arm64.dmg">Download for Mac<small>Apple Silicon · macOS 14+</small></a></div>
 <div class="k-phone">The phone version is in progress. For now, <b>open this page on a PC</b> to download.<button type="button" id="k-copy" data-done="Copied">Copy link</button></div>
 </section>
@@ -2130,7 +2130,7 @@ Install Git and Python and run the repository's first-card example. It walks thr
 <h2>Where to get it, what it runs on</h2>
 <ul class="k-rows">
 <li><div><b>GitHub</b><span>Kkaeal.zip · about 495 MB</span></div><a class="k-rowbtn" href="https://github.com/nobles92ts-ship-it/pixling-download/releases/latest/download/Kkaeal.zip">Download ↓</a></li>
-<li><div><b>Mac</b><span>Kkaeal-macOS-arm64.dmg · v0.5.0 · about 512 MB · Apple Silicon (M1+) · macOS 14 or later</span></div><a class="k-rowbtn" href="https://github.com/nobles92ts-ship-it/pixling-download-mac/releases/latest/download/Kkaeal-macOS-arm64.dmg">Download ↓</a></li>
+<li><div><b>Mac</b><span>Kkaeal-macOS-arm64.dmg · v0.5.2 · about 532 MB · Apple Silicon (M1+) · macOS 14 or later</span></div><a class="k-rowbtn" href="https://github.com/nobles92ts-ship-it/pixling-download-mac/releases/latest/download/Kkaeal-macOS-arm64.dmg">Download ↓</a></li>
 <li><div><b>itch.io</b><span>If the link above doesn't work</span></div><a class="k-rowbtn k-ghost" href="https://nobles92ts-ship-it.itch.io/pixling">Open ↗</a></li>
 </ul>
 <table class="k-env">
@@ -2146,7 +2146,9 @@ Install Git and Python and run the repository's first-card example. It walks thr
 </table>
 <h3 class="k-h3">Versions</h3>
 <ul class="k-rows k-vers">
-<li><div><b>v0.5.0 <i>Latest</i></b><span>495 MB · 2026-12-18 · Wider Minor League deck choices</span></div><a class="k-link" href="https://github.com/nobles92ts-ship-it/pixling-download/releases/tag/v0.5.0">What's new ↗</a></li>
+<li><div><b>v0.5.2 <i>Latest</i></b><span>496 MB · 2026-12-22 · Fixed a crash when entering the story starter house</span></div><a class="k-link" href="https://github.com/nobles92ts-ship-it/pixling-download/releases/tag/v0.5.2">What's new ↗</a></li>
+<li><div><b>v0.5.1</b><span>496 MB · 2026-12-21 · Shiny monsters, focus expeditions and the fifth story region</span></div><a class="k-link" href="https://github.com/nobles92ts-ship-it/pixling-download/releases/tag/v0.5.1">What's new ↗</a></li>
+<li><div><b>v0.5.0</b><span>495 MB · 2026-12-18 · Wider Minor League deck choices</span></div><a class="k-link" href="https://github.com/nobles92ts-ship-it/pixling-download/releases/tag/v0.5.0">What's new ↗</a></li>
 <li><div><b>v0.4.9</b><span>495 MB · 2026-12-18 · Minor League ranked play, tier gacha and Golden Mimic</span></div><a class="k-link" href="https://github.com/nobles92ts-ship-it/pixling-download/releases/tag/v0.4.9">What's new ↗</a></li>
 <li><div><b>v0.4.8</b><span>495 MB · 2026-12-17 · Separate ranked decks and story progression fixes</span></div><a class="k-link" href="https://github.com/nobles92ts-ship-it/pixling-download/releases/tag/v0.4.8">What's new ↗</a></li>
 <li><div><b>v0.4.7</b><span>495 MB · 2026-12-16 · Hub and collection updates, plus story fixes</span></div><a class="k-link" href="https://github.com/nobles92ts-ship-it/pixling-download/releases/tag/v0.4.7">What's new ↗</a></li>
@@ -2250,6 +2252,8 @@ The [studio coordination update](/en/built/moon-studio/index.md) keeps the direc
 
 | Version | State confirmed on 2026-10-28 |
 |---|---|
+| v0.5.2 | Fixed a crash when entering the story starter house |
+| v0.5.1 | Shiny monsters, focus expeditions and the fifth story region |
 | v0.5.0 | Wider Minor League deck choices |
 | v0.4.9 | Minor League ranked play, tier gacha and Golden Mimic |
 | v0.4.8 | Separate ranked decks and story progression fixes |
@@ -9504,7 +9508,7 @@ Multi-machine handling lives here too. It's registered on both machines but **on
 
 # Session Deck
 
-> View Paseo sessions from different workspaces and hosts side by side.
+> See several AI chats side by side and group them like folders.
 
 - Headline number: Paseo v0.21.3+
 - Rendered page: https://aitryed.com/en/built/session-deck/
@@ -9514,41 +9518,124 @@ Multi-machine handling lives here too. It's registered on both machines but **on
 
 ---
 
-Session Deck is a Paseo plugin that puts chats from several computers into one view. Put a desktop coding session and a laptop test session in the same deck, then split the screen to follow both. Indicators on the deck show when a session is running or needs attention.
+Session Deck lets you see several AI chats on one screen. It is a plugin, a small add-on, for **Paseo**, the app you use to give work to AI agents.
+
+Think of a desk. Instead of pulling papers out of a drawer one at a time, you spread out everything one job needs. When you move to another job, you switch desks. Each of those desks is a **deck**.
 
 <figure style="margin:24px 0">
-  <a href="/images/session-deck/add-session.png"><img src="/images/session-deck/add-session.png" width="1160" height="744" style="display:block;max-width:100%;height:auto" alt="The Session Deck picker showing sessions from a desktop and a laptop"></a>
-  <figcaption style="margin-top:8px;font-size:0.875em">The Add to deck picker uses sample data. Open the image to see it at full size.</figcaption>
+  <a href="/images/session-deck/overview-en.png"><img src="/images/session-deck/overview-en.png" width="1280" height="860" style="display:block;max-width:100%;height:auto" alt="Website and Game decks at the top, with the Fix login and Home page chats side by side below."></a>
+  <figcaption style="margin-top:8px;font-size:0.875em">1 is a deck, 2 is a session, and 3 is another session beside it. These are sample chats; select the picture to enlarge it.</figcaption>
 </figure>
 
-## Install on the host that will store your decks
+## Three words are enough
 
-Use Paseo 0.21.3 or later on desktop or web. Run this command on the host where you want to save your layouts.
+| Word | In plain terms | Where to look |
+|---|---|---|
+| **Session** | One chat with an AI | The name tab above a chat |
+| **Deck** | A desk holding related chats | The names along the top |
+| **View** | One part of a split screen | The box a chat sits in |
+
+## Installing takes one command
+
+Did the **?** button in Session Deck bring you here? Then it is already installed, and you can skip to the next section.
+
+You need Paseo 0.21.3 or later. On the computer where Paseo runs, open a terminal (the window where you type commands) and paste this line.
 
 ```sh
-paseo plugin add git:nobles92ts-ship-it/session-deck --ref v0.1.0
+paseo plugin add git:nobles92ts-ship-it/session-deck --ref v0.3.0
 ```
 
-1. Open **Session Deck** in the Paseo sidebar.
-2. Select **+** next to the deck name to create a deck.
-3. Select **+** in the session strip, then choose a session in **Add to deck**.
-4. Drag a session title to an edge to split the view. Drag the divider to resize the panes.
+**Session Deck** then appears in the Paseo sidebar. Even if you use several computers, run this on only one of them.
 
-Installation and launch were verified from the GitHub tag. Paseo has also accepted v0.1.0 into its official plugin registry. [Registry pull request](https://github.com/getpaseo/plugins/pull/5831)
+## Your first deck takes four steps
+
+1. **Make a desk.** Open Session Deck in the sidebar and press **+** beside the deck names at the top.
+2. **Put a chat on it.** Press **+** on the row with the chat names. The Add to deck window opens; pick a chat from the list.
+3. **Place another beside it.** Drag a chat's name to the right edge of the screen and let go. The screen splits in two. The other three edges work the same way.
+4. **Adjust the sizes.** Drag the line between the two views, or double-click it to make them equal again.
+
+To move a chat to another desk, drag its name onto that deck's name at the top.
+
+## You can start a new chat without leaving the deck
+
+Press **+** on the chat row and choose **New session**. Pick a folder, type a name, choose the AI you want, then press **Start in this deck**.
+
+<figure style="margin:24px 0">
+  <a href="/images/session-deck/create-en.png"><img src="/images/session-deck/create-en.png" width="1280" height="860" loading="lazy" style="display:block;max-width:100%;height:auto" alt="The Start a session window with a project folder, a name, a provider and a model."></a>
+  <figcaption style="margin-top:8px;font-size:0.875em">1 is the folder the AI will work in, 2 is the chat name, and 3 is the AI. The provider is the service behind it, such as Claude.</figcaption>
+</figure>
+
+## Dots and rings show who is waiting for you
+
+There is no need to open every chat to check on it. Look at the mark beside its name.
+
+| Mark | Meaning | What to do |
+|---|---|---|
+| Spinning ring | The AI is working | Wait |
+| Red dot | Finished but unread, or waiting for your answer | Open it |
+| No mark | Nothing new | Leave it |
+
+Deck names carry the same marks, so you will notice even while you are looking at a different deck.
+
+<figure style="margin:24px 0">
+  <a href="/images/session-deck/buttons-en.png"><img src="/images/session-deck/buttons-en.png" width="1280" height="860" loading="lazy" style="display:block;max-width:100%;height:auto" alt="Pencil edits the look, plus adds a chat, two icons split the view, and the diagonal arrow enlarges it."></a>
+  <figcaption style="margin-top:8px;font-size:0.875em">What the buttons above a chat do. Point at one to see its name.</figcaption>
+</figure>
+
+## A chat and its session always share one name
+
+It would be confusing if the Paseo sidebar called a chat one thing and the deck called it another. So they stay matched: rename either one and the other follows.
+
+<figure style="margin:24px 0">
+  <a href="/images/session-deck/names-en.png"><img src="/images/session-deck/names-en.png" width="1280" height="860" loading="lazy" style="display:block;max-width:100%;height:auto" alt="The Fix login chat in the sidebar and the Fix login session in the deck have the same name."></a>
+  <figcaption style="margin-top:8px;font-size:0.875em">The chat name in the sidebar (1) and the session name in the deck (2) are the same.</figcaption>
+</figure>
+
+**Deck names are separate.** A deck name is a label for the desk, so call it "Website" or "This week" or anything you like. Double-click the name to change it.
+
+## Common questions
+
+**Does closing a session delete the chat?**<br>No. You are only clearing it off the desk. The conversation stays in Paseo.
+
+**Can I see chats on another computer?**<br>Yes, as long as that computer is on and connected to Paseo. Add the small helper described below if you also want to rename its chats.
+
+**Does it work on a phone?**<br>The Paseo mobile app is not supported. Use the desktop app or the web.
+
+**How do I enlarge one chat?**<br>Press the diagonal arrow at the right end of its row. Press it again to go back.
+
+**Is there a faster way to switch?**<br>`Ctrl+1–9` switches decks and `Alt+1–9` switches sessions. You can change the keys in Paseo under Settings → Shortcuts.
+
+**Why do pictures load again?**<br>Chats you viewed recently stay open while you move between decks. If you leave the Session Deck screen and come back, pictures load again. I have not solved that yet.
 
 ## The detailed record starts here
 
 ### Layouts follow the installation host
 
-The host stores your deck layouts and appearance settings. Connect each client to that installation to use the same arrangement across computers. You also need an active connection to the host of any remote chat you open. On the web, use HTTPS or localhost.
+The computer where you installed Session Deck (the host) stores your layouts and appearance settings. Connect your other computers to that host to see the same decks. You also need an active connection to the host of any remote chat you open. On the web, use HTTPS or localhost.
 
-Use `Ctrl+1–9` to switch decks and `Alt+1–9` to select a session in layout order. These bindings are configurable in Paseo. Removing a session from a deck keeps the original conversation in Paseo.
+### Other computers get a small helper
+
+The helper renames chat tabs and lists subagents on a computer that does **not** have Session Deck itself. Run this there.
+
+```sh
+paseo plugin add git:nobles92ts-ship-it/session-deck:companion --ref v0.3.0
+```
+
+### When a workspace holds several sessions, the first one matches
+
+A workspace is one row in the Paseo sidebar. If it holds several sessions, the first follows the sidebar name and the others keep their own tab names.
+
+### How images and data are handled
+
+You can decorate decks with PNG, JPEG and WebP images up to 10 MB; they are resized before being saved. Deck names, session and computer identifiers, titles and those images live in the plugin settings on the host, where anyone with access to the settings can see them. Conversations and sign-in details are not copied.
+
+Renaming a tab runs the Paseo command-line tool on the computer that owns the chat. The subagent list is read from the Paseo database file on that computer.
 
 ### Sidebar plugins need a compatible integration
 
-The picker lists enabled sidebar plugins that support Session Deck integration. Install those separately. Version 0.1.0 supports desktop and web.
+The picker lists enabled sidebar plugins that support Session Deck integration. Install those separately.
 
-[GitHub repository](https://github.com/nobles92ts-ship-it/session-deck) · [v0.1.0 English guide](https://github.com/nobles92ts-ship-it/session-deck/blob/v0.1.0/OVERVIEW.md) · [Korean guide](https://github.com/nobles92ts-ship-it/session-deck/blob/v0.1.0/OVERVIEW.ko.md) · [Paseo submission](https://github.com/getpaseo/plugins/issues/5830)
+[GitHub repository](https://github.com/nobles92ts-ship-it/session-deck) · [Registry pull request](https://github.com/getpaseo/plugins/pull/5831) · [Paseo submission](https://github.com/getpaseo/plugins/issues/5830)
 
 ===
 

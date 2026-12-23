@@ -172,7 +172,7 @@ Ep.101 · Path Through the Storm](https://aitryed.com/en/built/moon-studio/pixli
 - [KKAEMOON-STUDIO · Wuxia Unity prototype · Art](https://aitryed.com/en/built/moon-studio/wuxia/art/index.md): The data was complete and the visual assets were zero. And the gate I added to fix readability made readability worse.
 - [KKAEMOON-STUDIO · Wuxia Unity prototype · QA](https://aitryed.com/en/built/moon-studio/wuxia/qa/index.md): What a passing test isn't looking at. When zero means two different things, the test passes a broken build.
 - [Second brain](https://aitryed.com/en/built/second-brain/index.md): My own documents in one index that any AI session can search with the same command. tc-team runs fully only when it is connected.
-- [Session Deck](https://aitryed.com/en/built/session-deck/index.md): View Paseo sessions from different workspaces and hosts side by side.
+- [Session Deck](https://aitryed.com/en/built/session-deck/index.md): See several AI chats side by side and group them like folders.
 
 ## What I took apart
 
