@@ -26,6 +26,8 @@
 
 The built-in view count simply adds 1 to how many times a page has been opened. Since 17 December 2026, this site also uses **Google Analytics 4 (GA4)** to measure pageviews, monthly active users (MAU), desktop vs. mobile usage, and country-level traffic.
 
+When you choose a language, this browser saves it in `localStorage` for your next visit. Clearing site data resets your choice.
+
 **One `sessionStorage` slot is kept in your browser** so refreshing the same page in the same tab does not increment the built-in view count twice; it disappears when you close the tab. GA4 sets browser cookies to distinguish visits and sessions.
 
 Opening a page sends requests to **five places.** And each of them **keeps its own records.**
